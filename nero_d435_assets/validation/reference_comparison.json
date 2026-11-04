@@ -1,0 +1,83 @@
+{
+  "reference_url": "https://github.com/JJLin00001/Model_assets",
+  "reference_main_commit": "a87331b805feaea087477154d8a1f266e394345a",
+  "reference_baseline": "piper_d435_assets, fixed base, one wrist D435",
+  "audit_date": "2026-11-04",
+  "model_asset_formats_complete": true,
+  "all_runtime_uses_verified": false,
+  "formats": [
+    {
+      "format": "URDF / ROS 2",
+      "files": [
+        "urdf/nero_d435.urdf",
+        "urdf/nero_d435.ros.urdf",
+        "launch/display.launch.py"
+      ],
+      "validation": "native parser, colcon build and ROS preview startup"
+    },
+    {
+      "format": "MuJoCo",
+      "files": [
+        "mujoco/nero_d435.xml",
+        "mujoco/scene.xml",
+        "mujoco/preview_scene.xml"
+      ],
+      "validation": "compile, FK, short stepping, actual render"
+    },
+    {
+      "format": "Gazebo Sim",
+      "files": [
+        "gazebo/model.sdf",
+        "gazebo/preview.sdf",
+        "gazebo/world.sdf"
+      ],
+      "validation": "XML/resource closure and FK; engine not installed"
+    },
+    {
+      "format": "OpenUSD / Isaac Sim",
+      "files": [
+        "isaac_sim/nero_d435.usd",
+        "isaac_sim/nero_d435.usda"
+      ],
+      "validation": "OpenUSD and FK; PhysX application not tested"
+    },
+    {
+      "format": "Isaac Lab",
+      "files": [
+        "isaac_sim/model_cfg.py",
+        "isaac_lab/model_cfg.py"
+      ],
+      "validation": "reference configuration; SDK runtime not tested"
+    }
+  ],
+  "fixed_delivery_gaps": [
+    "Gazebo preview is now a complete world",
+    "standard-library default validator checks hashes and manifest",
+    "physics and USD dependencies separated into explicit options",
+    "full nine-joint limits added to metadata",
+    "Isaac Lab entry added at reference-compatible path",
+    "portable preview helper fallbacks",
+    "README.md and VALIDATION.md supplied",
+    "ROS install includes licenses, provenance and complete checksum resources"
+  ],
+  "additional_assets": [
+    "Gazebo Classic SDF 1.7",
+    "visual/collision STL and compiled OBJ",
+    "bracket OBJ/GLB",
+    "source CAD and faceted STEP for archived round connector",
+    "SRDF and nominal camera transforms"
+  ],
+  "unverified_or_application_work": [
+    "Gazebo Sim native runtime",
+    "Isaac Sim GUI / PhysX stepping",
+    "Isaac Lab environment loading and training",
+    "RGB-D render-product / ROS-bridge integration",
+    "EdgeGrasp end-to-end grasp execution",
+    "hardware assembly and actual hand-eye calibration"
+  ],
+  "not_required_from_mobile_reference": [
+    "Go2 floating base and legs",
+    "head-mounted second D435"
+  ],
+  "publication_status": "LOCAL_ONLY_USER_ACCEPTANCE_PENDING"
+}

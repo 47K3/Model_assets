@@ -1,0 +1,10 @@
+{
+  "openusd_version": [
+    0,
+    26,
+    8
+  ],
+  "validator_count": 28,
+  "errors": [],
+  "isaac_sim_physx_runtime_tested": false
+}

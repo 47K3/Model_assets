@@ -1,0 +1,88 @@
+{
+  "assembly_status": "NOMINAL_GEOMETRY_FIT_PENDING_USER_ACCEPTANCE",
+  "structure": "reference bracket, round connector archived",
+  "camera_bracket_transform": "preserved source nominal D435 B-row assembly",
+  "hole_registration_verified": true,
+  "mount_to_nero_registration_verified": true,
+  "non_mating_pairs_interference_free": true,
+  "mating_interface_actual_mesh_check": "PASS_NOMINAL_MATING_PLANE_CONTACT",
+  "mating_pair_collision_proxy_overlap_is_not_physical_penetration": true,
+  "allowed_mating_contact_pair": [
+    "nero_camera_mount",
+    "gripper_base"
+  ],
+  "finger_opening_samples": [
+    {
+      "opening_m": 0.0,
+      "min_clearance_m": 0.014116758121113298,
+      "no_point_means_clearance_at_least_m": 0.05
+    },
+    {
+      "opening_m": 0.01,
+      "min_clearance_m": 0.014114047743788412,
+      "no_point_means_clearance_at_least_m": 0.05
+    },
+    {
+      "opening_m": 0.02,
+      "min_clearance_m": 0.014114047761559183,
+      "no_point_means_clearance_at_least_m": 0.05
+    },
+    {
+      "opening_m": 0.03,
+      "min_clearance_m": 0.014114047787890773,
+      "no_point_means_clearance_at_least_m": 0.05
+    },
+    {
+      "opening_m": 0.04,
+      "min_clearance_m": 0.014114047814222474,
+      "no_point_means_clearance_at_least_m": 0.05
+    },
+    {
+      "opening_m": 0.05,
+      "min_clearance_m": 0.014114047840554063,
+      "no_point_means_clearance_at_least_m": 0.05
+    },
+    {
+      "opening_m": 0.06,
+      "min_clearance_m": 0.014231814616777973,
+      "no_point_means_clearance_at_least_m": 0.05
+    },
+    {
+      "opening_m": 0.07,
+      "min_clearance_m": 0.015388607972525845,
+      "no_point_means_clearance_at_least_m": 0.05
+    },
+    {
+      "opening_m": 0.08,
+      "min_clearance_m": 0.01759550490484113,
+      "no_point_means_clearance_at_least_m": 0.05
+    },
+    {
+      "opening_m": 0.09,
+      "min_clearance_m": 0.02069576986576476,
+      "no_point_means_clearance_at_least_m": 0.05
+    },
+    {
+      "opening_m": 0.1,
+      "min_clearance_m": 0.024376242325139942,
+      "no_point_means_clearance_at_least_m": 0.05
+    }
+  ],
+  "fingers_clear_across_sampled_full_opening": true,
+  "collision_pairs": [
+    {
+      "link_a": "nero_camera_mount",
+      "link_b": "flange_link",
+      "min_distance_m": 0.00026253663655437676,
+      "proxy": "URDF decomposed convex collision envelopes; tiny holes/cutouts may be filled"
+    },
+    {
+      "link_a": "nero_camera_mount",
+      "link_b": "gripper_base",
+      "min_distance_m": -0.003728131805526649,
+      "proxy": "URDF decomposed convex collision envelopes; tiny holes/cutouts may be filled"
+    }
+  ],
+  "for_grasp_execution": false,
+  "required_resolution": "User review of the nominal assembly; physical fasteners, actual tolerances and hand-eye calibration remain unmeasured."
+}

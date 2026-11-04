@@ -1,0 +1,247 @@
+{
+  "arm_joints": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7"
+  ],
+  "finger_joints": [
+    "gripper_joint1",
+    "gripper_joint2"
+  ],
+  "physical_dof": 9,
+  "independent_commands": 8,
+  "review_pose": {
+    "joint1": 0.0,
+    "joint2": 0.0,
+    "joint3": 0.0,
+    "joint4": 0.0,
+    "joint5": 0.0,
+    "joint6": 0.0,
+    "joint7": 0.0,
+    "gripper_joint1": 0.0,
+    "gripper_joint2": 0.0
+  },
+  "opening_m": "q1 - q2; symmetric commands q1=w/2, q2=-w/2",
+  "opening_limits_m": [
+    0,
+    0.1
+  ],
+  "grasp_frame": "nero_grasp_frame",
+  "flange_to_grasp_m": 0.1277,
+  "grasp_frame_calibration": "geometric nominal, unmeasured",
+  "mimic_support": {
+    "urdf": "second finger mimics first with multiplier -1",
+    "mujoco": "equality constraint q2=-q1",
+    "sdf": "paired commands required; no runtime controller included",
+    "usd": "paired commands required; no PhysX mimic extension authored"
+  },
+  "poses": {
+    "nero_home": {
+      "joint1": 0.0,
+      "joint2": 0.0,
+      "joint3": 0.0,
+      "joint4": 0.0,
+      "joint5": 0.0,
+      "joint6": 0.0,
+      "joint7": 0.0,
+      "gripper_joint1": 0.0,
+      "gripper_joint2": 0.0
+    },
+    "previous_observation": {
+      "joint1": 0.7120946397841215,
+      "joint2": -0.40267108036358995,
+      "joint3": 2.1000126706158526,
+      "joint4": 1.3767129246149146,
+      "joint5": 0.3399982425431249,
+      "joint6": -0.2983935602223651,
+      "joint7": 1.5533426062574887,
+      "gripper_joint1": 0.03,
+      "gripper_joint2": -0.03
+    }
+  },
+  "default_pose": "nero_home",
+  "initial_pose": {
+    "joint1": 0.0,
+    "joint2": 0.0,
+    "joint3": 0.0,
+    "joint4": 0.0,
+    "joint5": 0.0,
+    "joint6": 0.0,
+    "joint7": 0.0,
+    "gripper_joint1": 0.0,
+    "gripper_joint2": 0.0
+  },
+  "review_pose_note": "Compatibility alias of initial_pose; previous custom pose retained in poses.previous_observation.",
+  "joints": [
+    {
+      "name": "joint1",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "link1",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "effort": 100.0,
+        "lower": -2.70526,
+        "upper": 2.70526,
+        "velocity": 5.0
+      },
+      "mimic": null
+    },
+    {
+      "name": "joint2",
+      "type": "revolute",
+      "parent": "link1",
+      "child": "link2",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "effort": 100.0,
+        "lower": -1.74,
+        "upper": 1.74,
+        "velocity": 5.0
+      },
+      "mimic": null
+    },
+    {
+      "name": "joint3",
+      "type": "revolute",
+      "parent": "link2",
+      "child": "link3",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "effort": 100.0,
+        "lower": -2.75,
+        "upper": 2.75,
+        "velocity": 5.0
+      },
+      "mimic": null
+    },
+    {
+      "name": "joint4",
+      "type": "revolute",
+      "parent": "link3",
+      "child": "link4",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "effort": 100.0,
+        "lower": -1.01,
+        "upper": 2.14,
+        "velocity": 5.0
+      },
+      "mimic": null
+    },
+    {
+      "name": "joint5",
+      "type": "revolute",
+      "parent": "link4",
+      "child": "link5",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "effort": 100.0,
+        "lower": -2.75,
+        "upper": 2.75,
+        "velocity": 5.0
+      },
+      "mimic": null
+    },
+    {
+      "name": "joint6",
+      "type": "revolute",
+      "parent": "link5",
+      "child": "link6",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "effort": 100.0,
+        "lower": -0.7330383,
+        "upper": 0.8726646,
+        "velocity": 5.0
+      },
+      "mimic": null
+    },
+    {
+      "name": "joint7",
+      "type": "revolute",
+      "parent": "link6",
+      "child": "link7",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "effort": 100.0,
+        "lower": -1.5707963,
+        "upper": 1.5707963,
+        "velocity": 5.0
+      },
+      "mimic": null
+    },
+    {
+      "name": "gripper_joint1",
+      "type": "prismatic",
+      "parent": "gripper_base",
+      "child": "gripper_link1",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "effort": 10.0,
+        "lower": 0.0,
+        "upper": 0.05,
+        "velocity": 3.0
+      },
+      "mimic": null
+    },
+    {
+      "name": "gripper_joint2",
+      "type": "prismatic",
+      "parent": "gripper_base",
+      "child": "gripper_link2",
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "limits": {
+        "effort": 10.0,
+        "lower": -0.05,
+        "upper": 0.0,
+        "velocity": 3.0
+      },
+      "mimic": {
+        "joint": "gripper_joint1",
+        "multiplier": "-1",
+        "offset": "0"
+      }
+    }
+  ]
+}

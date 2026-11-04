@@ -1,0 +1,455 @@
+format: sldprt (detected high)
+container: sldprt-blocks
+entries: 112
+dialect: sldprt:sw-version-12000-plus — read detected, write targets unknown
+dialect: parasolid:format-13006
+dialect: parasolid:format-13006
+dialect: parasolid:format-13006
+dialect: parasolid:format-13006
+dialect: parasolid:format-13006
+
+  block       1548 → 4392        Contents/CMgr
+        family = sw-objects
+        offset = 442
+        sha256 = 6db96d26053c29ec0d0d810f116236104c634f4bfc135f0852d74ecd750f562b
+        type_id = 0x1bfc614f
+  block         76 → 113         Contents/CMgrHdr2
+        family = sw-objects
+        offset = 2119
+        sha256 = d1709a747fd3adef27c5ab77eaf3462e761c9d83d8109a3eb2663dfcdc9ca0b7
+        type_id = 0x1afc614f
+  block         10 → 8           Contents/CnfgObjs
+        family = unknown
+        offset = 2328
+        sha256 = 48882f7ac1096d83687ee2d63aa2e319fc20b0bd24148bf99afc255862bc8b4d
+        type_id = 0x1afc614f
+  block       4269 → 24770       Contents/Config-0
+        family = sw-objects
+        offset = 2471
+        sha256 = 8ab3202b2079e17a9b5d5d6d68767841a0522c80f46d1ed64e8d4bb424918c54
+        type_id = 0x1afc614f
+  block        952 → 947         Contents/Config-0-GhostPartition
+        family = parasolid
+        offset = 6873
+        parasolid_description = : TRANSMIT FILE (partition) created by modeller version 3100290
+        parasolid_schema = SCH_3100290_31001_13006
+        sha256 = b7e1a453e4709c565b5afa5ae8b9d8ae957eaced5c3c1873f3e9e90ccf53d024
+        type_id = 0x1ebc614f
+  block        637 → 1809        Contents/Config-0-LWDATA
+        family = unknown
+        offset = 7973
+        sha256 = cff50291483e1d1112d3579e6c9a80bcc30a449c6916f1d416f8ab4bc56717fe
+        type_id = 0x1bbc614f
+  block       1391 → 4322        Contents/Config-0-ModelHeader
+        family = sw-objects
+        offset = 8664
+        sha256 = d4ecf79fc5ac22a25fabb3787b33f3b99ab848062efef36c8d4ddab5d867f161
+        type_id = 0x1bfc614f
+  block      23740 → 23787       Contents/Config-0-Partition
+        family = parasolid
+        offset = 10114
+        parasolid_description = : TRANSMIT FILE (partition) created by modeller version 3100290
+        parasolid_schema = SCH_3100290_31001_13006
+        sha256 = 8539b57bd0c4f4db74595422a1522b3be050feb609103667885f4132075ba4c7
+        type_id = 0x1bbc614f
+  block      23000 → 119235      Contents/Config-0-ResolvedFeatures
+        family = parasolid
+        offset = 33911
+        parasolid_description = : TRANSMIT FILE created by modeller version 3100290
+        parasolid_schema = SCH_3100290_31001_13006
+        sha256 = 9501e7dcc03fa4f04fc43613dfe2714b402989fe61a6aeddc8d58a5ec24f2cb0
+        type_id = 0x1efc614f
+  block        727 → 2686        Contents/CusProps
+        family = sw-objects
+        offset = 56975
+        sha256 = 34eb328b25c4912020a84afb47c66eccac1ce0f1172c34dc6b71d18761307e71
+        type_id = 0x1afc614f
+  block       1744 → 9280        Contents/Definition
+        family = unknown
+        offset = 57749
+        sha256 = 697b0248776a79e2708a420a740d622d6e92440b0836efaa740519f1cb2b7983
+        type_id = 0x1abc614f
+  block      25054 → 107879      Contents/DisplayLists
+        family = tessellation
+        offset = 59542
+        sha256 = 4f88c627ac359c7d4e546667fa0f06426261515bb526f55b9c132145edeb296c
+        type_id = 0x1afc614f
+  block          5 → 6           Contents/MBLinkData
+        family = unknown
+        offset = 84647
+        sha256 = b0f66adc83641586656866813fd9dd0b8ebb63796075661ba45d1aa8089e1d44
+        type_id = 0x1abc614f
+  block          6 → 4           Contents/OleItems
+        family = unknown
+        offset = 84701
+        sha256 = df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+        type_id = 0x1afc614f
+  block          2 → 0           Contents/User Units Table
+        family = unknown
+        offset = 84754
+        sha256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        type_id = 0x1bfc614f
+  block         50 → 48          Contents/View Orientation Data
+        family = xml
+        offset = 84897
+        sha256 = f9ce32061aa9b9da07dc68a9c6c7be7a1af2878cb92d12b504787a1b4dfaa443
+        type_id = 0x1bfc614f
+  block          6 → 4           Contents/eModelLic
+        family = unknown
+        offset = 85007
+        sha256 = df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+        type_id = 0x1afc614f
+  block       1391 → 4322        Header2
+        family = sw-objects
+        offset = 85061
+        sha256 = d4ecf79fc5ac22a25fabb3787b33f3b99ab848062efef36c8d4ddab5d867f161
+        type_id = 0x9f5a614f
+  block         12 → 12          ModelStamps
+        family = unknown
+        offset = 86489
+        sha256 = d1db7b2b9ebce724801d92248a0bec5b4aa87991347e302406b8eb8f26456ce2
+        type_id = 0x1bbc614f
+  block      11148 → 31050       Preview
+        family = bmp-thumbnail
+        offset = 86542
+        sha256 = 28cc5d3fe06500fada2e51f59f951a47f78c5e86719f3331fe56bdd1a93cfbb3
+        type_id = 0x9f5a614f
+  block      14222 → 15753       PreviewPNG
+        family = png-preview
+        offset = 97727
+        sha256 = 7b01f768fa346e190e2c86e14ca031e5b8c0b881fb7e23083d152c20f9d19738
+        type_id = 0x1bfc614f
+  block        147 → 299         SwDocContentMgr/SwDocContentMgrInfo
+        family = sw-objects
+        offset = 111989
+        sha256 = 657418c1772a0a6925cfdb787e7a2ea9e11606a08d1a0144150dc6bde2ed6267
+        type_id = 0x1ebc614f
+  block        162 → 306         ThirdPty/Animator
+        family = unknown
+        offset = 112201
+        sha256 = 3f99c62eb44459341812bab83e3f935d578bb50476611b0169c52f28b6a914d1
+        type_id = 0x1afc614f
+  block         39 → 40          ThirdPty/CMMotionLoadMapU
+        family = unknown
+        offset = 112410
+        sha256 = eab5e8cd814591bf9f511d240b286b202d3e6ddbaf02d262f135d620ac565e86
+        type_id = 0x1bfc614f
+  block          2 → 0           ThirdPty/CM_MOTION_LOAD_1
+        family = unknown
+        offset = 112504
+        sha256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        type_id = 0x1bfc614f
+  block         49 → 284         ThirdPty/GSSLCAMWorksPDM
+        family = unknown
+        offset = 112647
+        sha256 = 2a02ffa0ef2a7a7786bfa01a876df5cc02fb3706906a662a13834e2357fa6ebb
+        type_id = 0x1bbc614f
+  block       7165 → 30792       ThirdPty/GSSLMachineWorks
+        family = unknown
+        offset = 112750
+        sha256 = aa03dd5fed4463e549633a7bd393ecc86be56c06031240b15edcf5925614e453
+        type_id = 0x1bfc614f
+  block          2 → 0           ThirdPty/SWA_Schedules
+        family = unknown
+        offset = 119970
+        sha256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        type_id = 0x1afc614f
+  block        591 → 2421        ThirdPtyStore/VisualStates
+        family = unknown
+        offset = 120024
+        sha256 = a1259281df739945106854c40b665bce36d931ffe1442df791f4e4c67281e9ad
+        type_id = 0x1bfc614f
+  block        232 → 556         [Content_Types].xml
+        family = xml
+        offset = 120671
+        sha256 = a50ae48af011114c4a400111c09ca34e083c21db7e82a2f3e3c641c752b89f4d
+        type_id = 0x1abc614f
+  block          5 → 6           _DL_VERSION_12000/DLUpdateStamp
+        family = unknown
+        offset = 120952
+        sha256 = f416cd20173645711fba04f04237a04149420301e4a65ee9951a700e7aa286d9
+        type_id = 0x1ebc614f
+  block          6 → 4           _MO_VERSION_12000/AssyVisualData
+        family = unknown
+        offset = 121018
+        sha256 = df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+        type_id = 0x1ebc614f
+  block       6905 → 42471       _MO_VERSION_12000/Biography
+        family = sw-objects
+        offset = 121086
+        sha256 = 6f671daf7d9974cc33664a1ea9529027caee221df27c489bbb5444a833c5fc49
+        type_id = 0x1bbc614f
+  block        529 → 1033        _MO_VERSION_12000/History
+        family = sw-objects
+        offset = 128048
+        sha256 = f6f400d749cef8c20622d71b9a615d9cfdd0743b062a333a3dd256322e4c8941
+        type_id = 0x1bfc614f
+  block        234 → 597         _rels/.rels
+        family = xml
+        offset = 128632
+        sha256 = 8fae89749a8d95ff5996361cf8f7dedb7c74a374c6ed87285d3d8c9e5a48717b
+        type_id = 0x1bbc614f
+  block         41 → 39          docProps/Config-0-Cutlist-Properties.xml
+        family = unknown
+        offset = 128993
+        sha256 = 53a82bf63a92dcaefc81573fb7cff8e958d121f0c47813b9e074eb11195495e3
+        type_id = 0x1fbc614f
+  block        322 → 745         docProps/Config-0-Properties.xml
+        family = xml
+        offset = 129104
+        sha256 = 1b46a6af5dfde88fbdaad49c4f6b84a6cccf3ba24f0773709e343d8522a3ca84
+        type_id = 0x1ebc614f
+  block       1901 → 14113       docProps/ISolidWorksInformation.xml
+        family = xml
+        offset = 129488
+        sha256 = f6a95d7543bb4964cdce0cff586302ff597a7f00009d4545ddd993a60ae4334b
+        type_id = 0x1ebc614f
+  block        224 → 444         docProps/OpenTime.xml
+        family = xml
+        offset = 131454
+        sha256 = 3f6381d8e3e6d983ea8f4a82c2908a3cee33ce8e0f29992c76560b280a0ca583
+        type_id = 0x1afc614f
+  block        327 → 570         docProps/app.xml
+        family = xml
+        offset = 131729
+        sha256 = d69d246f37c251bb4a300d89745e66fbb6c19a4f6a23cf3dcb1cec93c24f6f51
+        type_id = 0x1abc614f
+  block        294 → 526         docProps/core.xml
+        family = xml
+        offset = 132102
+        sha256 = 9a96f4c2878d4366fd3d7ce0cf2b097a572afa718994ce6560985f9d381d1737
+        type_id = 0x1afc614f
+  block       1159 → 7688        docProps/custom.xml
+        family = xml
+        offset = 132443
+        sha256 = 26fd0c3dd09157d09efe5519ee845ce63f7897dc0c759068a7ca7da1f5ba04b0
+        type_id = 0x1abc614f
+  block        416 → 751         swXmlContents/Features
+        family = xml
+        offset = 133651
+        sha256 = fe8c2d087228c17df5ddd4756165fa5495f255d2be1d1656937a0348666e05a6
+        type_id = 0x1afc614f
+  block       1074 → 3229        swXmlContents/KeyWords
+        family = xml
+        offset = 134119
+        sha256 = 4b2670e2e7957b4084aeee01175b3e3feb32bd5a2257b5a1cbd1f7eec1943365
+        type_id = 0x1afc614f
+  block        326 → 924         swXmlContents/MATERIALTREE
+        family = xml
+        offset = 135245
+        sha256 = 6d6d00d7e28702983af94ec4f7093692c231f6464a1adffa70cb3998eb272fae
+        type_id = 0x1bfc614f
+  block          2 → 0           swXmlContents/Tables
+        family = unknown
+        offset = 135713
+        sha256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        type_id = 0x1abc614f
+  block          2 → 0           ThirdPty/CimSwBrowserPart
+        family = unknown
+        offset = 135765
+        sha256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        type_id = 0xffa00001
+  block          2 → 0           ThirdPty/MOLDFLOWXpress
+        family = unknown
+        offset = 135822
+        sha256 = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        type_id = 0xffa00001
+  block        117 → 1540        ThirdPtyStore/ThirdPtySTGStore
+        family = unknown
+        offset = 135877
+        sha256 = ebc2e06dc25945204e7055746d44b754afba39170f2c2c77aad3afec1ebb0ad9
+        type_id = 0xffa00001
+  directory-entry          - → 1548        Contents/CMgr
+        offset = 136056
+        type_id = 0x1bfc614f
+  directory-entry          - → 76          Contents/CMgrHdr2
+        offset = 136115
+        type_id = 0x1afc614f
+  directory-entry          - → 10          Contents/CnfgObjs
+        offset = 136178
+        type_id = 0x1afc614f
+  directory-entry          - → 4269        Contents/Config-0
+        offset = 136241
+        type_id = 0x1afc614f
+  directory-entry          - → 952         Contents/Config-0-GhostPartition
+        offset = 136304
+        type_id = 0x1ebc614f
+  directory-entry          - → 637         Contents/Config-0-LWDATA
+        offset = 136382
+        type_id = 0x1bbc614f
+  directory-entry          - → 1391        Contents/Config-0-ModelHeader
+        offset = 136452
+        type_id = 0x1bfc614f
+  directory-entry          - → 23740       Contents/Config-0-Partition
+        offset = 136527
+        type_id = 0x1bbc614f
+  directory-entry          - → 23000       Contents/Config-0-ResolvedFeatures
+        offset = 136600
+        type_id = 0x1efc614f
+  directory-entry          - → 727         Contents/CusProps
+        offset = 136680
+        type_id = 0x1afc614f
+  directory-entry          - → 1744        Contents/Definition
+        offset = 136743
+        type_id = 0x1abc614f
+  directory-entry          - → 25054       Contents/DisplayLists
+        offset = 136808
+        type_id = 0x1afc614f
+  directory-entry          - → 5           Contents/MBLinkData
+        offset = 136875
+        type_id = 0x1abc614f
+  directory-entry          - → 6           Contents/OleItems
+        offset = 136940
+        type_id = 0x1afc614f
+  directory-entry          - → 2           Contents/User Units Table
+        offset = 137003
+        type_id = 0x1bfc614f
+  directory-entry          - → 50          Contents/View Orientation Data
+        offset = 137074
+        type_id = 0x1bfc614f
+  directory-entry          - → 6           Contents/eModelLic
+        offset = 137150
+        type_id = 0x1afc614f
+  directory-entry          - → 1391        Header2
+        offset = 137214
+        type_id = 0x9f5a614f
+  directory-entry          - → 12          ModelStamps
+        offset = 137267
+        type_id = 0x1bbc614f
+  directory-entry          - → 11148       Preview
+        offset = 137324
+        type_id = 0x9f5a614f
+  directory-entry          - → 14222       PreviewPNG
+        offset = 137377
+        type_id = 0x1bfc614f
+  directory-entry          - → 147         SwDocContentMgr/SwDocContentMgrInfo
+        offset = 137433
+        type_id = 0x1ebc614f
+  directory-entry          - → 162         ThirdPty/Animator
+        offset = 137514
+        type_id = 0x1afc614f
+  directory-entry          - → 39          ThirdPty/CMMotionLoadMapU
+        offset = 137577
+        type_id = 0x1bfc614f
+  directory-entry          - → 2           ThirdPty/CM_MOTION_LOAD_1
+        offset = 137648
+        type_id = 0x1bfc614f
+  directory-entry          - → 49          ThirdPty/GSSLCAMWorksPDM
+        offset = 137719
+        type_id = 0x1bbc614f
+  directory-entry          - → 7165        ThirdPty/GSSLMachineWorks
+        offset = 137789
+        type_id = 0x1bfc614f
+  directory-entry          - → 2           ThirdPty/SWA_Schedules
+        offset = 137860
+        type_id = 0x1afc614f
+  directory-entry          - → 591         ThirdPtyStore/VisualStates
+        offset = 137928
+        type_id = 0x1bfc614f
+  directory-entry          - → 232         [Content_Types].xml
+        offset = 138000
+        type_id = 0x1abc614f
+  directory-entry          - → 5           _DL_VERSION_12000/DLUpdateStamp
+        offset = 138065
+        type_id = 0x1ebc614f
+  directory-entry          - → 6           _MO_VERSION_12000/AssyVisualData
+        offset = 138142
+        type_id = 0x1ebc614f
+  directory-entry          - → 6905        _MO_VERSION_12000/Biography
+        offset = 138220
+        type_id = 0x1bbc614f
+  directory-entry          - → 529         _MO_VERSION_12000/History
+        offset = 138293
+        type_id = 0x1bfc614f
+  directory-entry          - → 234         _rels/.rels
+        offset = 138364
+        type_id = 0x1bbc614f
+  directory-entry          - → 41          docProps/Config-0-Cutlist-Properties.xml
+        offset = 138421
+        type_id = 0x1fbc614f
+  directory-entry          - → 322         docProps/Config-0-Properties.xml
+        offset = 138507
+        type_id = 0x1ebc614f
+  directory-entry          - → 1901        docProps/ISolidWorksInformation.xml
+        offset = 138585
+        type_id = 0x1ebc614f
+  directory-entry          - → 224         docProps/OpenTime.xml
+        offset = 138666
+        type_id = 0x1afc614f
+  directory-entry          - → 327         docProps/app.xml
+        offset = 138733
+        type_id = 0x1abc614f
+  directory-entry          - → 294         docProps/core.xml
+        offset = 138795
+        type_id = 0x1afc614f
+  directory-entry          - → 1159        docProps/custom.xml
+        offset = 138858
+        type_id = 0x1abc614f
+  directory-entry          - → 416         swXmlContents/Features
+        offset = 138923
+        type_id = 0x1afc614f
+  directory-entry          - → 1074        swXmlContents/KeyWords
+        offset = 138991
+        type_id = 0x1afc614f
+  directory-entry          - → 326         swXmlContents/MATERIALTREE
+        offset = 139059
+        type_id = 0x1bfc614f
+  directory-entry          - → 2           swXmlContents/Tables
+        offset = 139131
+        type_id = 0x1abc614f
+  directory-entry          - → 2           ThirdPty/CimSwBrowserPart
+        offset = 139197
+        type_id = 0xffa00001
+  directory-entry          - → 2           ThirdPty/MOLDFLOWXpress
+        offset = 139268
+        type_id = 0xffa00001
+  directory-entry          - → 117         ThirdPtyStore/ThirdPtySTGStore
+        offset = 139337
+        type_id = 0xffa00001
+  cache-cell          - → 1032        Contents/Config-0-ResolvedFeatures
+        logical_len = 1032
+        offset = 20
+  cache-cell          - → 1032        Preview
+        logical_len = 1032
+        offset = 106
+  cache-cell          - → 774         Contents/DisplayLists
+        logical_len = 774
+        offset = 189
+  cache-cell          - → 946         Contents/Config-0-Partition
+        logical_len = 946
+        offset = 277
+  cache-cell          - → 516         Contents/Config-0-ResolvedFeatures
+        logical_len = 516
+        offset = 358
+  cache-cell          - → 860         Contents/DisplayLists
+        logical_len = 860
+        offset = 2039
+  cache-cell          - → 946         Preview
+        logical_len = 946
+        offset = 2249
+  cache-cell          - → 688         PreviewPNG
+        logical_len = 688
+        offset = 2389
+  cache-cell          - → 602         Contents/Config-0-ResolvedFeatures
+        logical_len = 602
+        offset = 6790
+  cache-cell          - → 516         Preview
+        logical_len = 516
+        offset = 7889
+  cache-cell          - → 1204        Preview
+        logical_len = 1204
+        offset = 84821
+  cache-cell          - → 516         swXmlContents/Features
+        logical_len = 516
+        offset = 112563
+  cache-cell          - → 1204        Contents/Config-0-ResolvedFeatures
+        logical_len = 1204
+        offset = 128917
+  cache-cell          - → 1032        swXmlContents/Features
+        logical_len = 1032
+        offset = 135635
+
+notes:
+  - outer version word: 0x00000004; 49 CRC-validated block(s), 49 tail-directory entry/entries, 14 cache-cell(s), 0 compound stream(s)
+  - active Parasolid B-rep candidate: Contents/Config-0-Partition (33862 bytes, schema SCH_3100290_31001_13006)
+  - Parasolid body streams supply the typed topology and analytic carriers used by decode

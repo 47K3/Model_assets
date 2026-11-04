@@ -1,0 +1,730 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="nero_d435_review">
+  <link name="world" />
+  <joint name="world_to_base_link" type="fixed">
+    <parent link="world" />
+    <child link="base_link" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.00319465997 -0.00005467608 0.04321758463" />
+      <mass value="1.06458435" />
+      <inertia ixx="0.00102659855152" ixy="0.00000186219753" ixz="-0.00000295298037" iyy="0.00114399299508" iyz="-0.00000078763492" izz="0.00090872933022" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/base_link.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/base_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.00076810578 -0.00005718031 -0.00686372765" />
+      <mass value="0.76710504" />
+      <inertia ixx="0.00066689512233" ixy="0.00000273938306" ixz="0.00001463284987" iyy="0.00054501235592" iyz="0.00000183168344" izz="0.00051509465737" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link1.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint1" type="revolute">
+    <origin rpy="0 0 0" xyz="0 0 0.138" />
+    <parent link="base_link" />
+    <child link="link1" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-2.70526" upper="2.70526" velocity="5" />
+  </joint>
+  <link name="link2">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00079686657 -0.07890325930 0.00111849422" />
+      <mass value="0.69381908" />
+      <inertia ixx="0.00201093857656" ixy="-0.00002399426785" ixz="-0.00000072824714" iyy="0.00063544232555" iyz="0.00005831284343" izz="0.00181943989593" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link2.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint2" type="revolute">
+    <origin rpy="1.5707963  3.1415926 0" xyz="0 0 0" />
+    <parent link="link1" />
+    <child link="link2" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-1.74" upper="1.74" velocity="5" />
+  </joint>
+  <link name="link3">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00014513363 -0.00121378766 -0.04861136795" />
+      <mass value="0.67246544" />
+      <inertia ixx="0.00343229961910" ixy="-0.00000026976739" ixz="0.00000305078107" iyy="0.00338662526897" iyz="-0.00003550220027" izz="0.00028853579710" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link3.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link3.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint3" type="revolute">
+    <origin rpy="-1.5707963  0 3.1415926926" xyz="0 -0.31 0" />
+    <parent link="link2" />
+    <child link="link3" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-2.75" upper="2.75" velocity="5" />
+  </joint>
+  <link name="link4">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.00031334623 -0.05675192422 0.00076056133" />
+      <mass value="0.48451414" />
+      <inertia ixx="0.00050386693505" ixy="-0.00000529675237" ixz="0.00000006134740" iyy="0.00023502068202" iyz="0.00001815932566" izz="0.00040149523118" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link4.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link4.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint4" type="revolute">
+    <origin rpy="-1.5707963  0 3.1415926926" xyz="0 0 0" />
+    <parent link="link3" />
+    <child link="link4" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-1.01" upper="2.14" velocity="5" />
+  </joint>
+  <link name="link5">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00265591357 0.00201195753 -0.11620855434" />
+      <mass value="0.58368405" />
+      <inertia ixx="0.00089537686723" ixy="0.00000648218232" ixz="-0.00001463346849" iyy="0.00085866122972" iyz="-0.00004035185637" izz="0.00021774946532" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link5.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link5.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint5" type="revolute">
+    <origin rpy="1.5707963  -1.5707963  0" xyz="0 -0.27001 0" />
+    <parent link="link4" />
+    <child link="link5" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-2.75" upper="2.75" velocity="5" />
+  </joint>
+  <link name="link6">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00009501505 0.00107831174 -0.00019110990" />
+      <mass value="0.3140406" />
+      <inertia ixx="0.00006027211661" ixy="-0.00000024650903" ixz="0.00000015701294" iyy="0.00004699514792" iyz="0.00000004170875" izz="0.00005756771792" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link6.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link6.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint6" type="revolute">
+    <origin rpy="1.5707963  -1.5707963  0" xyz="0 0 0" />
+    <parent link="link5" />
+    <child link="link6" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-0.7330383" upper="0.8726646" velocity="5" />
+  </joint>
+  <link name="link7">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.00014000 -0.00010000 -0.00275000" />
+      <mass value="0.001" />
+      <inertia ixx="1.1000000000000001e-07" ixy="0" ixz="0" iyy="1.1000000000000001e-07" iyz="0" izz="1.9999999999999999e-07" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link7.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/link7.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint7" type="revolute">
+    <origin rpy="1.5707963 0 0" xyz="0 -0.0235 0" />
+    <parent link="link6" />
+    <child link="link7" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-1.5707963" upper="1.5707963" velocity="5" />
+  </joint>
+  <link name="flange_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.000253201 -0.000322696 -0.010082901" />
+      <mass value="0.04771096" />
+      <inertia ixx="36.14107e-06" ixy="0" ixz="0" iyy="17.824164e-06" iyz="0" izz="26.95944e-06" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/flange.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/nero/meshes/flange.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="flange_joint" type="fixed">
+    <origin rpy="-1.5708 0 -1.5708" xyz="0.031 0 -0.0235" />
+    <parent link="link7" />
+    <child link="flange_link" />
+  </joint>
+  <link name="gripper_base">
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.000183807162235591 8.05033155577911E-05 0.0321436689908876" />
+      <mass value="0.45" />
+      <inertia ixx="0.000466587336445" ixy="0" ixz="0" iyy="0.000208793681739" iyz="0" izz="0.000443633623295" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/agx_gripper/meshes/gripper_base.stl" />
+      </geometry>
+    </visual>
+    <collision name="gripper_base_convex_00">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_00.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_01">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_01.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_02">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_02.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_03">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_03.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_04">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_04.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_05">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_05.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_06">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_06.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_07">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_07.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_08">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_08.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_09">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_09.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_10">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_10.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_11">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_11.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_12">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_12.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_13">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_13.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_14">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_14.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_15">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_15.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_16">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_16.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_17">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_17.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_18">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_18.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_19">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_19.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_20">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_20.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_21">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_21.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_22">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_22.stl" />
+      </geometry>
+    </collision>
+    <collision name="gripper_base_convex_23">
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.000003" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/gripper_base_part_23.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="gripper_base_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.006" />
+    <parent link="flange_link" />
+    <child link="gripper_base" />
+  </joint>
+  <link name="gripper_link1">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00065123185041968 -0.0491929869131989 0.00972258769184025" />
+      <mass value="0.025" />
+      <inertia ixx="1.0831334372e-05" ixy="3.32108655243e-07" ixz="-5.17776964242e-08" iyy="5.43941050918e-06" iyz="1.75746071559e-06" izz="1.41828415054e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/agx_gripper/meshes/gripper_link1.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/agx_gripper/meshes/gripper_link1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="gripper_joint1" type="prismatic">
+    <origin rpy="1.5707963 0 3.1415926" xyz="0 0 0.138" />
+    <parent link="gripper_base" />
+    <child link="gripper_link1" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" lower="0" upper="0.05" velocity="3" />
+  </joint>
+  <link name="gripper_link2">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.00065123185041968 -0.0491929869131989 0.00972258769184025" />
+      <mass value="0.025" />
+      <inertia ixx="1.0831334372e-05" ixy="3.32108655243e-07" ixz="-5.17776964242e-08" iyy="5.43941050918e-06" iyz="1.75746071559e-06" izz="1.41828415054e-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/agx_gripper/meshes/gripper_link2.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/robot/agx_gripper/meshes/gripper_link2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="gripper_joint2" type="prismatic">
+    <origin rpy="1.5707963 0 0" xyz="0 0 0.138" />
+    <parent link="gripper_base" />
+    <child link="gripper_link2" />
+    <axis xyz="0 0 -1" />
+    <limit effort="10" lower="-0.05" upper="0" velocity="3" />
+    <mimic joint="gripper_joint1" multiplier="-1" offset="0" />
+  </joint>
+  <link name="tcp_link" />
+  <joint name="tcp_joint" type="fixed">
+    <parent link="link7" />
+    <child link="tcp_link" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+  <link name="gripper_flange" />
+  <joint name="gripper_flange_joint" type="fixed">
+    <parent link="flange_link" />
+    <child link="gripper_flange" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="nero_grasp_frame" />
+  <joint name="nero_grasp_joint" type="fixed">
+    <parent link="flange_link" />
+    <child link="nero_grasp_frame" />
+    <origin xyz="0 0 0.1277" rpy="0 0 1.57079632679" />
+  </joint>
+  <link name="nero_camera_body">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/source/d435/d435_visual.stl" />
+      </geometry>
+      <material name="nero_camera_body_material">
+        <color rgba="0.65 0.67 0.69 1" />
+      </material>
+    </visual>
+    <collision name="d435_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0280547 0.0929143 0.028" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.072" />
+      <inertia ixx="5.2257488066940004e-05" iyy="7.516427952540007e-06" izz="5.227391601948002e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <link name="nero_camera_bottom_screw_frame" />
+  <joint name="nero_camera_bottom_screw_joint" type="fixed">
+    <parent link="nero_camera_body" />
+    <child link="nero_camera_bottom_screw_frame" />
+    <origin xyz="-0.00237265 -4.295e-05 -0.0125" rpy="0 0 0" />
+  </joint>
+  <link name="nero_camera_link" />
+  <joint name="nero_camera_link_joint" type="fixed">
+    <parent link="nero_camera_body" />
+    <child link="nero_camera_link" />
+    <origin xyz="0.00822735 0.01745705 5.20417042793e-18" rpy="0 0 0" />
+  </joint>
+  <link name="nero_camera_depth_frame" />
+  <joint name="nero_camera_depth_joint" type="fixed">
+    <parent link="nero_camera_link" />
+    <child link="nero_camera_depth_frame" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="nero_camera_depth_optical_frame" />
+  <joint name="nero_camera_depth_optical_joint" type="fixed">
+    <parent link="nero_camera_depth_frame" />
+    <child link="nero_camera_depth_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679" />
+  </joint>
+  <link name="nero_camera_color_frame" />
+  <joint name="nero_camera_color_joint" type="fixed">
+    <parent link="nero_camera_link" />
+    <child link="nero_camera_color_frame" />
+    <origin xyz="0 0.015 0" rpy="0 0 0" />
+  </joint>
+  <link name="nero_camera_color_optical_frame" />
+  <joint name="nero_camera_color_optical_joint" type="fixed">
+    <parent link="nero_camera_color_frame" />
+    <child link="nero_camera_color_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679" />
+  </joint>
+  <link name="nero_camera_infra1_frame" />
+  <joint name="nero_camera_infra1_joint" type="fixed">
+    <parent link="nero_camera_link" />
+    <child link="nero_camera_infra1_frame" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="nero_camera_infra1_optical_frame" />
+  <joint name="nero_camera_infra1_optical_joint" type="fixed">
+    <parent link="nero_camera_infra1_frame" />
+    <child link="nero_camera_infra1_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679" />
+  </joint>
+  <link name="nero_camera_infra2_frame" />
+  <joint name="nero_camera_infra2_joint" type="fixed">
+    <parent link="nero_camera_link" />
+    <child link="nero_camera_infra2_frame" />
+    <origin xyz="0 -0.05 0" rpy="0 0 0" />
+  </joint>
+  <link name="nero_camera_infra2_optical_frame" />
+  <joint name="nero_camera_infra2_optical_joint" type="fixed">
+    <parent link="nero_camera_infra2_frame" />
+    <child link="nero_camera_infra2_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679" />
+  </joint>
+  <link name="nero_camera_mount">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/visual/nero_d435_mount.stl" />
+      </geometry>
+      <material name="reference_bracket">
+        <color rgba=".22 .48 .85 1" />
+      </material>
+    </visual>
+    <collision name="reference_mount_convex_00">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_00.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_01">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_01.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_02">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_02.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_03">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_03.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_04">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_04.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_05">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_05.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_06">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_06.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_07">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_07.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_08">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_08.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_09">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_09.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_10">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_10.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_11">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_11.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_12">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_12.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_13">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_13.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_14">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_14.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_15">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_15.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_16">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_16.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_17">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_17.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_18">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_18.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_19">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_19.stl" />
+      </geometry>
+    </collision>
+    <collision name="reference_mount_convex_20">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://nero_d435_assets/meshes/collision/mount_part_20.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.042396480314677 -0.001425254093252 0.023934786417662" rpy="0 0 0" />
+      <mass value="0.08069342860218524" />
+      <inertia ixx="4.566343460388414e-05" iyy="5.385099355310309e-05" izz="7.028730072703464e-05" ixy="3.337877107526835e-06" ixz="6.856982910090842e-06" iyz="-5.626766091976604e-07" />
+    </inertial>
+  </link>
+  <joint name="nero_camera_mount_joint" type="fixed">
+    <parent link="flange_link" />
+    <child link="nero_camera_mount" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <joint name="nero_camera_body_joint" type="fixed">
+    <parent link="nero_camera_mount" />
+    <child link="nero_camera_body" />
+    <origin xyz="0.076435011489214 -0.011429087159832 0.033893548939696" rpy="-0.0016894443521229 -1.2217342633663 3.1369000086061" />
+  </joint>
+  <gazebo>
+    <static>true</static>
+  </gazebo>
+  <gazebo reference="nero_camera_body">
+    <sensor name="nero_review_rgbd" type="depth">
+      <pose>.00822735 .03245705 0 0 0 0</pose>
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <camera>
+        <horizontal_fov>1.204277183876</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>.05</near>
+          <far>3</far>
+        </clip>
+      </camera>
+      <plugin name="nero_review_camera" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/nero_review</namespace>
+        </ros>
+        <camera_name>wrist_camera</camera_name>
+        <frame_name>nero_camera_color_optical_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+</robot>

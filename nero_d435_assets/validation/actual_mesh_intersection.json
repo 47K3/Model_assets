@@ -1,0 +1,22 @@
+{
+  "method": "manifold3d boolean intersection of watertight original visual solids in Nero flange frame",
+  "intersection_volume_m3": 8.327600024328607e-12,
+  "intersection_faces": 3536,
+  "bracket_volume_m3": 2.9886455037846387e-05,
+  "intersection_fraction_of_bracket": 2.786412779228263e-07,
+  "bounds_m": [
+    [
+      0.014847828075289726,
+      -0.029683856293559074,
+      0.05200076475739479
+    ],
+    [
+      0.04016904905438423,
+      0.029418472200632095,
+      0.05200088396668434
+    ]
+  ],
+  "intersection_thickness_z_m": 1.1920928955078125e-07,
+  "status": "PASS_NOMINAL_MATING_PLANE_CONTACT",
+  "tolerance_note": "Sub-micrometer sliver at the shared contact plane is treated as STL/float32 numerical residual; no claim of physical fit accuracy."
+}

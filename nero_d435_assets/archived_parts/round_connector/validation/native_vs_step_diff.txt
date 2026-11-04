@@ -1,0 +1,19 @@
+geometry diff /home/zyw/nero_lab/model_assets_local/nero_d435_assets/source_cad/connector.SLDPRT (1 body) vs /home/zyw/nero_lab/model_assets_local/nero_d435_assets/cad/connector.step (1 body)
+  placement     trivial / trivial
+  pair sldprt:brep:body#3 = step:data:body#1502
+    signature.kind           solid = solid  agree
+    signature.faces          32 = 32  agree
+    signature.edges          79 = 79  agree
+    signature.vertices       52 = 52  agree
+    signature.vertex_box.min.x -16.5740348517 = -16.5740348517  agree
+    signature.vertex_box.min.y -19 = -19  agree
+    signature.vertex_box.min.z -28.5 = -28.5  agree
+    signature.vertex_box.max.x 18.1 = 18.1  agree
+    signature.vertex_box.max.y 1.31037207509e-15 = 1.31037207509e-15  agree
+    signature.vertex_box.max.z 16.5740348517 = 16.5740348517  agree
+    signature.reasons        aggregate.member-unavailable = aggregate.member-unavailable  agree
+  document
+    body_count               1 = 1  agree
+    bbox                     aggregate.member-unavailable = aggregate.member-unavailable  agree
+    occurrences              trivial = trivial  agree
+verdict: agree

@@ -1,0 +1,32 @@
+{
+  "static": "PASS",
+  "local_resource_references": 552,
+  "links": 28,
+  "physical_joints": 9,
+  "independent_commands": 8,
+  "default_pose": "nero_home",
+  "publication_status": "LOCAL_ONLY_USER_ACCEPTANCE_PENDING",
+  "physics": "PASS",
+  "urdf_mjcf_sdf_fk_samples": 16,
+  "urdf_mjcf_max_error": 2.4591439995447217e-14,
+  "urdf_sdf_max_error": 2.4239291129823926e-14,
+  "mujoco_nq_nv_nu_ncam": [
+    9,
+    9,
+    8,
+    1
+  ],
+  "mass_and_com_checked": true,
+  "mujoco_short_steps_finite": 200,
+  "usd": "PASS",
+  "usd_zero_pose_max_error": 4.0237218712607404e-10,
+  "usd_joint_fk_samples": 16,
+  "usd_joint_fk_max_error": 1.2759958872843313e-07,
+  "usd_rigid_bodies": 14,
+  "usd_camera_prims": 1,
+  "isaac_sim_runtime": "NOT_TESTED",
+  "mechanical_fit": "NOMINAL_REFERENCE_BRACKET_FIT_PENDING_USER_ACCEPTANCE",
+  "gazebo_sim_runtime": "NOT_INSTALLED_NOT_TESTED",
+  "isaac_lab_runtime": "NOT_INSTALLED_NOT_TESTED",
+  "integrity_check": "Run read-only validate.py after manifest finalization"
+}

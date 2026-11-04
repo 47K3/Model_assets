@@ -1,0 +1,12 @@
+{
+  "gazebo_classic_sdf_version": "1.7",
+  "urdf_to_sdf_conversion": "PASS",
+  "gz_sdf_k": "PASS",
+  "static_preview_only": true,
+  "gazebo_classic_gui_runtime_tested": false,
+  "gazebo_sim_sdf_version": "1.9",
+  "gazebo_sim_runtime_tested": false,
+  "local_legacy_parser": "libsdformat9 cannot validate SDF 1.9; its converter error with exit=0 is NOT counted as a pass",
+  "gazebo_sim_preview_root": "world",
+  "gazebo_sim_preview_has_ground_light_systems_rgbd": true
+}

@@ -1,0 +1,58 @@
+decode report (sldprt): depth=full, geometry_transferred=true
+dialect: sldprt:sw-version-12000-plus — read detected, write targets unknown
+dialect: parasolid:format-13006
+dialect: parasolid:format-13006
+dialect: parasolid:format-13006
+dialect: parasolid:format-13006
+dialect: parasolid:format-13006
+losses:
+  [warning/topology] 4 DisplayLists tessellation table(s) do not resolve to B-rep face ownership. Geometry and native channels are retained without fabricating body or face references.
+  [warning/design_intent] 86 planar or spatial sketch constraint(s) retain native relation kinds and operands without complete neutral geometric semantics.
+  [warning/design_intent] 1 typed feature(s) retain native or unresolved required operation operands.
+  note: outer version word: 0x00000004; 49 CRC-validated block(s), 49 tail-directory entry/entries, 14 cache-cell(s), 0 compound stream(s)
+  note: active Parasolid B-rep candidate: Contents/Config-0-Partition (33862 bytes, schema SCH_3100290_31001_13006)
+  note: Parasolid body streams supply the typed topology and analytic carriers used by decode
+
+check: OK (0 error(s), 4 warning(s))
+  appearance_bindings: 64
+  appearances: 30
+  attributes: 5
+  bodies: 1
+  coedges: 158
+  configurations: 1
+  curves: 79
+  edges: 79
+  faces: 32
+  features: 38
+  loops: 41
+  native.sldprt.configurations: 1
+  native.sldprt.feature_histories: 1
+  native.sldprt.feature_input_classes: 80
+  native.sldprt.feature_input_generated_surface_identities: 31
+  native.sldprt.feature_input_lanes: 1
+  native.sldprt.feature_input_names: 228
+  native.sldprt.feature_input_references: 369
+  native.sldprt.feature_input_relation_bindings: 1
+  native.sldprt.feature_input_relation_instances: 6
+  native.sldprt.feature_input_scalars: 198
+  native.sldprt.features: 38
+  native.sldprt.sketch_input_entities: 128
+  native.sldprt.unknowns: 50
+  parameters: 22
+  pcurves: 158
+  points: 52
+  regions: 2
+  shells: 2
+  sketch_constraints: 123
+  sketch_entities: 93
+  sketches: 6
+  surfaces: 32
+  tessellations: 32
+  vertices: 52
+  [warning/orientation] the face's sense gives the surface normal and its loop winding the reversed normal (sldprt:brep:face#192)
+  [warning/orientation] the face's sense gives the reversed normal and its loop winding the surface normal (sldprt:brep:face#206)
+  [warning/orientation] the face's sense gives the reversed normal and its loop winding the surface normal (sldprt:brep:face#37)
+  [warning/orientation] the face's sense gives the reversed normal and its loop winding the surface normal (sldprt:brep:face#521)
+wrote decode sidecar /home/zyw/nero_lab/model_assets_local/nero_d435_assets/cad/connector.cadir.fidelity.json
+wrote /home/zyw/nero_lab/model_assets_local/nero_d435_assets/cad/connector.cadir.json (2234 entities)
+wrote report /home/zyw/nero_lab/model_assets_local/nero_d435_assets/validation/sldprt_to_ir_report.json

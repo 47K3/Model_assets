@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="nero_d435_visual_preview">
+  <include file="nero_d435.xml" />
+  <visual>
+    <global offwidth="1600" offheight="1200" />
+    <headlight ambient=".25 .25 .25" diffuse=".55 .55 .55" specular=".3 .3 .3" />
+    <quality shadowsize="4096" offsamples="4" />
+    <rgba haze=".12 .14 .16 1" />
+  </visual>
+  <asset>
+    <material name="preview_floor_material" rgba=".22 .25 .27 1" specular=".08" shininess=".2" />
+  </asset>
+  <worldbody>
+    <light name="preview_key" pos="-.4 -1.2 2" dir=".2 .4 -1" diffuse=".8 .8 .8" specular=".4 .4 .4" castshadow="true" />
+    <light name="preview_fill" pos="1.4 .7 1.6" dir="-.7 -.3 -.8" diffuse=".28 .28 .28" specular=".1 .1 .1" castshadow="false" />
+    <geom name="preview_floor" type="plane" size="2 2 .1" material="preview_floor_material" contype="0" conaffinity="0" />
+  </worldbody>
+</mujoco>

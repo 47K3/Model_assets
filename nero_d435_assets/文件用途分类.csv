@@ -1,0 +1,14 @@
+类别,软件或用途,入口,单位,当前验证
+原始CAD归档,SolidWorks,archived_parts/round_connector/source_cad/connector.SLDPRT,mm,圆件单独归档并保留SHA256
+中性交换归档,CAD查看器,archived_parts/round_connector/cad/connector_faceted.step,mm,分面实体通过独立读取和体积检查
+通用视觉,3D查看与网格编辑,meshes/visual/nero_d435_mount.stl;meshes/visual/nero_d435_mount.obj;meshes/visual/nero_d435_mount.glb,m,参考支架按Nero孔位刚性配准
+保守碰撞,仿真与规划,meshes/collision/mount_part_*.stl;meshes/collision/gripper_base_part_*.stl,m,凸分解并外扩保留安装空间
+机器人描述,URDF通用,urdf/nero_d435.urdf,m和rad,解析和资源检查通过但装配待验收
+机器人描述,ROS2与RViz,urdf/nero_d435.ros.urdf;launch/display.launch.py,m和rad,独立colcon构建通过
+分解显示,URDF查看器,urdf/nero_d435.exploded.urdf,m和rad,仅供观察结构
+物理仿真,MuJoCo,mujoco/scene.xml,m和rad,编译及16组FK对比通过
+物理仿真,Gazebo Sim,gazebo/model.sdf;gazebo/preview.sdf;gazebo/world.sdf,m和rad,模型及完整world已构建且引擎运行待验收
+静态预览,Gazebo Classic,gazebo_classic/nero_d435.preview.urdf;gazebo_classic/nero_d435.preview.sdf,m和rad,SDF1.7转换和检查通过
+场景与物理资产,Isaac Sim,isaac_sim/nero_d435.usd;isaac_sim/nero_d435.usda,m及USD角度deg,OpenUSD验证通过但PhysX未运行
+学习环境配置,Isaac Lab2.3.x,isaac_sim/model_cfg.py;isaac_lab/model_cfg.py,m和rad,双入口共用配置且引擎运行待验收
+验收,图片与机器报告,validation/,m,名义网格装配检查通过且等待用户验收

@@ -1,0 +1,78 @@
+{
+  "mode": "reference_bracket",
+  "status": "NOMINAL_GEOMETRY_FIT_PENDING_USER_ACCEPTANCE",
+  "mount_parent": "flange_link",
+  "mount_xyz_m": [
+    0,
+    0,
+    0
+  ],
+  "mount_rpy_rad": [
+    0,
+    0,
+    0
+  ],
+  "camera_xyz_in_mount_m": [
+    0.07643501148921426,
+    -0.011429087159831666,
+    0.03389354893969566
+  ],
+  "camera_rpy_in_mount_rad": [
+    -0.0016894443521229263,
+    -1.2217342633662611,
+    3.136900008606069
+  ],
+  "visual_mesh": "meshes/visual/nero_d435_mount.stl",
+  "hole_registration_verified": true,
+  "user_selected_structure": "reference D435 bracket adapted to Nero; round connector archived",
+  "hardware_hand_eye_calibrated": false,
+  "collision_meshes": [
+    "meshes/collision/mount_part_00.stl",
+    "meshes/collision/mount_part_01.stl",
+    "meshes/collision/mount_part_02.stl",
+    "meshes/collision/mount_part_03.stl",
+    "meshes/collision/mount_part_04.stl",
+    "meshes/collision/mount_part_05.stl",
+    "meshes/collision/mount_part_06.stl",
+    "meshes/collision/mount_part_07.stl",
+    "meshes/collision/mount_part_08.stl",
+    "meshes/collision/mount_part_09.stl",
+    "meshes/collision/mount_part_10.stl",
+    "meshes/collision/mount_part_11.stl",
+    "meshes/collision/mount_part_12.stl",
+    "meshes/collision/mount_part_13.stl",
+    "meshes/collision/mount_part_14.stl",
+    "meshes/collision/mount_part_15.stl",
+    "meshes/collision/mount_part_16.stl",
+    "meshes/collision/mount_part_17.stl",
+    "meshes/collision/mount_part_18.stl",
+    "meshes/collision/mount_part_19.stl",
+    "meshes/collision/mount_part_20.stl"
+  ],
+  "gripper_base_collision_meshes": [
+    "meshes/collision/gripper_base_part_00.stl",
+    "meshes/collision/gripper_base_part_01.stl",
+    "meshes/collision/gripper_base_part_02.stl",
+    "meshes/collision/gripper_base_part_03.stl",
+    "meshes/collision/gripper_base_part_04.stl",
+    "meshes/collision/gripper_base_part_05.stl",
+    "meshes/collision/gripper_base_part_06.stl",
+    "meshes/collision/gripper_base_part_07.stl",
+    "meshes/collision/gripper_base_part_08.stl",
+    "meshes/collision/gripper_base_part_09.stl",
+    "meshes/collision/gripper_base_part_10.stl",
+    "meshes/collision/gripper_base_part_11.stl",
+    "meshes/collision/gripper_base_part_12.stl",
+    "meshes/collision/gripper_base_part_13.stl",
+    "meshes/collision/gripper_base_part_14.stl",
+    "meshes/collision/gripper_base_part_15.stl",
+    "meshes/collision/gripper_base_part_16.stl",
+    "meshes/collision/gripper_base_part_17.stl",
+    "meshes/collision/gripper_base_part_18.stl",
+    "meshes/collision/gripper_base_part_19.stl",
+    "meshes/collision/gripper_base_part_20.stl",
+    "meshes/collision/gripper_base_part_21.stl",
+    "meshes/collision/gripper_base_part_22.stl",
+    "meshes/collision/gripper_base_part_23.stl"
+  ]
+}

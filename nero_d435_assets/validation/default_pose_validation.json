@@ -1,0 +1,31 @@
+{
+  "default_pose": "nero_home",
+  "arm_radians": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "finger_meters": [
+    0,
+    0
+  ],
+  "mujoco_default_key": "home",
+  "mujoco_home_qpos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "short_physics_steps_finite": 200,
+  "preview_images_regenerated": true,
+  "ros_and_mujoco_use": "joint_metadata.json:initial_pose"
+}

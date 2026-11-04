@@ -1,0 +1,30 @@
+{
+  "assembly_status": "REVIEW_DRAFT_NOT_ACCEPTED",
+  "user_contact_face": "native boss end plane y=-19 mm",
+  "camera_back_plane_contact": true,
+  "hole_registration_verified": false,
+  "mount_to_nero_registration_verified": false,
+  "interference_free": false,
+  "collision_pairs": [
+    {
+      "link_a": "nero_camera_mount",
+      "link_b": "flange_link",
+      "min_distance_m": -0.00199984550476073,
+      "proxy": "URDF collision envelopes / Bullet convex mesh representation"
+    },
+    {
+      "link_a": "nero_camera_mount",
+      "link_b": "gripper_base",
+      "min_distance_m": -0.026999219897856815,
+      "proxy": "URDF collision envelopes / Bullet convex mesh representation"
+    },
+    {
+      "link_a": "nero_camera_body",
+      "link_b": "gripper_base",
+      "min_distance_m": -0.042499606333567905,
+      "proxy": "URDF collision envelopes / Bullet convex mesh representation"
+    }
+  ],
+  "for_grasp_execution": false,
+  "required_resolution": "Confirm an actual mounting solution that matches D435 holes and clears the installed Nero gripper. Current face-contact placement is a visual review draft."
+}

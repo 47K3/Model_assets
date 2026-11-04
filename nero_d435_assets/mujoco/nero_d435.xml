@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="nero_d435_review">
+  <compiler angle="radian" meshdir="../meshes/compiled" fusestatic="false" inertiafromgeom="false" />
+  <option timestep=".001" integrator="implicitfast" gravity="0 0 -9.81" />
+  <visual>
+    <global offwidth="1200" offheight="900" />
+  </visual>
+  <default>
+    <joint damping="1" armature=".01" />
+    <geom friction="1 .01 .001" solref=".01 1" solimp=".95 .99 .001" />
+  </default>
+  <asset>
+    <mesh name="base_link_26aaa864" file="base_link_26aaa864.obj" />
+    <mesh name="link1_293165e9" file="link1_293165e9.obj" />
+    <mesh name="link2_1bc5b206" file="link2_1bc5b206.obj" />
+    <mesh name="link3_eade3752" file="link3_eade3752.obj" />
+    <mesh name="link4_53aea175" file="link4_53aea175.obj" />
+    <mesh name="link5_30455a16" file="link5_30455a16.obj" />
+    <mesh name="link6_7a6c3037" file="link6_7a6c3037.obj" />
+    <mesh name="link7_4789d206" file="link7_4789d206.obj" />
+    <mesh name="flange_84eaa490" file="flange_84eaa490.obj" />
+    <mesh name="gripper_base_2d43824e" file="gripper_base_2d43824e.obj" />
+    <mesh name="gripper_base_part_00_f701be10" file="gripper_base_part_00_f701be10.obj" />
+    <mesh name="gripper_base_part_01_e60527ab" file="gripper_base_part_01_e60527ab.obj" />
+    <mesh name="gripper_base_part_02_7c9d0766" file="gripper_base_part_02_7c9d0766.obj" />
+    <mesh name="gripper_base_part_03_1e226f57" file="gripper_base_part_03_1e226f57.obj" />
+    <mesh name="gripper_base_part_04_d16f8d49" file="gripper_base_part_04_d16f8d49.obj" />
+    <mesh name="gripper_base_part_05_1c875164" file="gripper_base_part_05_1c875164.obj" />
+    <mesh name="gripper_base_part_06_320d48a0" file="gripper_base_part_06_320d48a0.obj" />
+    <mesh name="gripper_base_part_07_89318929" file="gripper_base_part_07_89318929.obj" />
+    <mesh name="gripper_base_part_08_d0dd1e26" file="gripper_base_part_08_d0dd1e26.obj" />
+    <mesh name="gripper_base_part_09_66471a11" file="gripper_base_part_09_66471a11.obj" />
+    <mesh name="gripper_base_part_10_45cb88e3" file="gripper_base_part_10_45cb88e3.obj" />
+    <mesh name="gripper_base_part_11_7705060f" file="gripper_base_part_11_7705060f.obj" />
+    <mesh name="gripper_base_part_12_ac376954" file="gripper_base_part_12_ac376954.obj" />
+    <mesh name="gripper_base_part_13_d213af94" file="gripper_base_part_13_d213af94.obj" />
+    <mesh name="gripper_base_part_14_3a70d832" file="gripper_base_part_14_3a70d832.obj" />
+    <mesh name="gripper_base_part_15_9f53eb69" file="gripper_base_part_15_9f53eb69.obj" />
+    <mesh name="gripper_base_part_16_17efb768" file="gripper_base_part_16_17efb768.obj" />
+    <mesh name="gripper_base_part_17_bc80f739" file="gripper_base_part_17_bc80f739.obj" />
+    <mesh name="gripper_base_part_18_3657f6f5" file="gripper_base_part_18_3657f6f5.obj" />
+    <mesh name="gripper_base_part_19_b6dc3b4a" file="gripper_base_part_19_b6dc3b4a.obj" />
+    <mesh name="gripper_base_part_20_407b8761" file="gripper_base_part_20_407b8761.obj" />
+    <mesh name="gripper_base_part_21_2bc46ebf" file="gripper_base_part_21_2bc46ebf.obj" />
+    <mesh name="gripper_base_part_22_84869118" file="gripper_base_part_22_84869118.obj" />
+    <mesh name="gripper_base_part_23_25dc196d" file="gripper_base_part_23_25dc196d.obj" />
+    <mesh name="gripper_link1_afd24a2f" file="gripper_link1_afd24a2f.obj" />
+    <mesh name="gripper_link2_ef05c0ac" file="gripper_link2_ef05c0ac.obj" />
+    <mesh name="d435_visual_a96da82c" file="d435_visual_a96da82c.obj" />
+    <mesh name="nero_d435_mount_acdd1118" file="nero_d435_mount_acdd1118.obj" />
+    <mesh name="mount_part_00_990a044b" file="mount_part_00_990a044b.obj" />
+    <mesh name="mount_part_01_5523f14f" file="mount_part_01_5523f14f.obj" />
+    <mesh name="mount_part_02_60123dcc" file="mount_part_02_60123dcc.obj" />
+    <mesh name="mount_part_03_66c867c4" file="mount_part_03_66c867c4.obj" />
+    <mesh name="mount_part_04_62ee04df" file="mount_part_04_62ee04df.obj" />
+    <mesh name="mount_part_05_de6fbd1b" file="mount_part_05_de6fbd1b.obj" />
+    <mesh name="mount_part_06_bc501799" file="mount_part_06_bc501799.obj" />
+    <mesh name="mount_part_07_7f63df4e" file="mount_part_07_7f63df4e.obj" />
+    <mesh name="mount_part_08_42878214" file="mount_part_08_42878214.obj" />
+    <mesh name="mount_part_09_64171d23" file="mount_part_09_64171d23.obj" />
+    <mesh name="mount_part_10_e5476ed0" file="mount_part_10_e5476ed0.obj" />
+    <mesh name="mount_part_11_f49ba0f7" file="mount_part_11_f49ba0f7.obj" />
+    <mesh name="mount_part_12_3ac4f270" file="mount_part_12_3ac4f270.obj" />
+    <mesh name="mount_part_13_e42e0b5f" file="mount_part_13_e42e0b5f.obj" />
+    <mesh name="mount_part_14_ab416d4b" file="mount_part_14_ab416d4b.obj" />
+    <mesh name="mount_part_15_4a732ce7" file="mount_part_15_4a732ce7.obj" />
+    <mesh name="mount_part_16_29092931" file="mount_part_16_29092931.obj" />
+    <mesh name="mount_part_17_465c7ea6" file="mount_part_17_465c7ea6.obj" />
+    <mesh name="mount_part_18_ea959f6f" file="mount_part_18_ea959f6f.obj" />
+    <mesh name="mount_part_19_e6c835d7" file="mount_part_19_e6c835d7.obj" />
+    <mesh name="mount_part_20_3b52ebc1" file="mount_part_20_3b52ebc1.obj" />
+  </asset>
+  <worldbody>
+    <body name="base_link" pos="0 0 0" quat="1 0 0 0">
+      <inertial mass="1.06458435" pos="-0.00319465997 -5.467608e-05 0.04321758463" fullinertia="0.00102659855152 0.00114399299508 0.00090872933022 1.86219753e-06 -2.95298037e-06 -7.8763492e-07" />
+      <geom name="base_link_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="base_link_26aaa864" />
+      <geom name="base_link_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="base_link_26aaa864" />
+      <body name="link1" pos="0 0 0.138" quat="1 0 0 0">
+        <inertial mass="0.76710504" pos="-0.00076810578 -5.718031e-05 -0.00686372765" fullinertia="0.00066689512233 0.00054501235592 0.00051509465737 2.73938306e-06 1.463284987e-05 1.83168344e-06" />
+        <joint name="joint1" type="hinge" axis="0 0 1" range="-2.70526 2.70526" damping="1" />
+        <geom name="link1_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="link1_293165e9" />
+        <geom name="link1_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="link1_293165e9" />
+        <body name="link2" pos="0 0 0" quat="1.8946853330305e-08 1.8946852822627e-08 0.70710679065997 -0.70710677171312">
+          <inertial mass="0.69381908" pos="0.00079686657 -0.0789032593 0.00111849422" fullinertia="0.00201093857656 0.00063544232555 0.00181943989593 -2.399426785e-05 -7.2824714e-07 5.831284343e-05" />
+          <joint name="joint2" type="hinge" axis="0 0 1" range="-1.74 1.74" damping="1" />
+          <geom name="link2_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="link2_1bc5b206" />
+          <geom name="link2_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="link2_1bc5b206" />
+          <body name="link3" pos="0 -0.31 0" quat="-1.3792191116935e-08 1.3792190747374e-08 -0.70710677171312 0.70710679065997">
+            <inertial mass="0.67246544" pos="0.00014513363 -0.00121378766 -0.04861136795" fullinertia="0.0034322996191 0.00338662526897 0.0002885357971 -2.6976739e-07 3.05078107e-06 -3.550220027e-05" />
+            <joint name="joint3" type="hinge" axis="0 0 1" range="-2.75 2.75" damping="1" />
+            <geom name="link3_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="link3_eade3752" />
+            <geom name="link3_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="link3_eade3752" />
+            <body name="link4" pos="0 0 0" quat="-1.3792191116935e-08 1.3792190747374e-08 -0.70710677171312 0.70710679065997">
+              <inertial mass="0.48451414" pos="-0.00031334623 -0.05675192422 0.00076056133" fullinertia="0.00050386693505 0.00023502068202 0.00040149523118 -5.29675237e-06 6.13474e-08 1.815932566e-05" />
+              <joint name="joint4" type="hinge" axis="0 0 1" range="-1.01 2.14" damping="1" />
+              <geom name="link4_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="link4_53aea175" />
+              <geom name="link4_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="link4_53aea175" />
+              <body name="link5" pos="0 -0.27001 0" quat="0.50000001339745 0.5 -0.5 0.49999998660255">
+                <inertial mass="0.58368405" pos="0.00265591357 0.00201195753 -0.11620855434" fullinertia="0.00089537686723 0.00085866122972 0.00021774946532 6.48218232e-06 -1.463346849e-05 -4.035185637e-05" />
+                <joint name="joint5" type="hinge" axis="0 0 1" range="-2.75 2.75" damping="1" />
+                <geom name="link5_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="link5_30455a16" />
+                <geom name="link5_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="link5_30455a16" />
+                <body name="link6" pos="0 0 0" quat="0.50000001339745 0.5 -0.5 0.49999998660255">
+                  <inertial mass="0.3140406" pos="9.501505e-05 0.00107831174 -0.0001911099" fullinertia="6.027211661e-05 4.699514792e-05 5.756771792e-05 -2.4650903e-07 1.5701294e-07 4.170875e-08" />
+                  <joint name="joint6" type="hinge" axis="0 0 1" range="-0.7330383 0.8726646" damping="1" />
+                  <geom name="link6_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="link6_7a6c3037" />
+                  <geom name="link6_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="link6_7a6c3037" />
+                  <body name="link7" pos="0 -0.0235 0" quat="0.70710679065997 0.70710677171312 0 0">
+                    <inertial mass="0.001" pos="-0.00014 -0.0001 -0.00275" fullinertia="1.1e-07 1.1e-07 2e-07 0 0 0" />
+                    <joint name="joint7" type="hinge" axis="0 0 1" range="-1.5707963 1.5707963" damping="1" />
+                    <geom name="link7_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="link7_4789d206" />
+                    <geom name="link7_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="link7_4789d206" />
+                    <body name="flange_link" pos="0.031 0 -0.0235" quat="0.49999816339745 -0.49999999999663 0.50000183660255 -0.49999999999663">
+                      <inertial mass="0.04771096" pos="0.000253201 -0.000322696 -0.010082901" fullinertia="3.614107e-05 1.7824164e-05 2.695944e-05 0 0 0" />
+                      <geom name="flange_link_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="flange_84eaa490" />
+                      <geom name="flange_link_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="flange_84eaa490" />
+                      <body name="gripper_base" pos="0 0 0.006" quat="1 0 0 0">
+                        <inertial mass="0.45" pos="-0.00018380716223559 8.0503315557791e-05 0.032143668990888" fullinertia="0.000466587336445 0.000208793681739 0.000443633623295 0 0 0" />
+                        <geom name="gripper_base_visual_0" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="gripper_base_2d43824e" />
+                        <geom name="gripper_base_collision_0" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_00_f701be10" />
+                        <geom name="gripper_base_collision_1" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_01_e60527ab" />
+                        <geom name="gripper_base_collision_2" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_02_7c9d0766" />
+                        <geom name="gripper_base_collision_3" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_03_1e226f57" />
+                        <geom name="gripper_base_collision_4" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_04_d16f8d49" />
+                        <geom name="gripper_base_collision_5" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_05_1c875164" />
+                        <geom name="gripper_base_collision_6" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_06_320d48a0" />
+                        <geom name="gripper_base_collision_7" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_07_89318929" />
+                        <geom name="gripper_base_collision_8" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_08_d0dd1e26" />
+                        <geom name="gripper_base_collision_9" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_09_66471a11" />
+                        <geom name="gripper_base_collision_10" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_10_45cb88e3" />
+                        <geom name="gripper_base_collision_11" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_11_7705060f" />
+                        <geom name="gripper_base_collision_12" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_12_ac376954" />
+                        <geom name="gripper_base_collision_13" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_13_d213af94" />
+                        <geom name="gripper_base_collision_14" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_14_3a70d832" />
+                        <geom name="gripper_base_collision_15" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_15_9f53eb69" />
+                        <geom name="gripper_base_collision_16" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_16_17efb768" />
+                        <geom name="gripper_base_collision_17" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_17_bc80f739" />
+                        <geom name="gripper_base_collision_18" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_18_3657f6f5" />
+                        <geom name="gripper_base_collision_19" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_19_b6dc3b4a" />
+                        <geom name="gripper_base_collision_20" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_20_407b8761" />
+                        <geom name="gripper_base_collision_21" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_21_2bc46ebf" />
+                        <geom name="gripper_base_collision_22" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_22_84869118" />
+                        <geom name="gripper_base_collision_23" pos="0 0 3e-06" quat="6.1232339957368e-17 0 0 1" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_base_part_23_25dc196d" />
+                        <body name="gripper_link1" pos="0 0 0.138" quat="1.8946853330305e-08 1.8946852822627e-08 0.70710677171312 0.70710679065997">
+                          <inertial mass="0.025" pos="0.00065123185041968 -0.049192986913199 0.0097225876918402" fullinertia="1.0831334372e-05 5.43941050918e-06 1.41828415054e-05 3.32108655243e-07 -5.17776964242e-08 1.75746071559e-06" />
+                          <joint name="gripper_joint1" type="slide" axis="0 0 1" range="0 0.05" damping="2" />
+                          <geom name="gripper_link1_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="gripper_link1_afd24a2f" />
+                          <geom name="gripper_link1_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_link1_afd24a2f" />
+                        </body>
+                        <body name="gripper_link2" pos="0 0 0.138" quat="0.70710679065997 0.70710677171312 0 0">
+                          <inertial mass="0.025" pos="0.00065123185041968 -0.049192986913199 0.0097225876918402" fullinertia="1.0831334372e-05 5.43941050918e-06 1.41828415054e-05 3.32108655243e-07 -5.17776964242e-08 1.75746071559e-06" />
+                          <joint name="gripper_joint2" type="slide" axis="0 0 -1" range="-0.05 0" damping="2" />
+                          <geom name="gripper_link2_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".65 .67 .7 1" type="mesh" mesh="gripper_link2_ef05c0ac" />
+                          <geom name="gripper_link2_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="gripper_link2_ef05c0ac" />
+                        </body>
+                      </body>
+                      <body name="gripper_flange" pos="0 0 0" quat="1 0 0 0" />
+                      <body name="nero_grasp_frame" pos="0 0 0.1277" quat="0.70710678118828 0 0 0.70710678118482" />
+                      <body name="nero_camera_mount" pos="0 0 0" quat="1 0 0 0">
+                        <inertial mass="0.08069342860218524" pos="0.042396480314677 -0.001425254093252 0.023934786417662" fullinertia="4.5663434603884e-05 5.3850993553103e-05 7.0287300727035e-05 3.3378771075268e-06 6.8569829100908e-06 -5.6267660919766e-07" />
+                        <geom name="nero_camera_mount_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba=".22 .48 .85 1" type="mesh" mesh="nero_d435_mount_acdd1118" />
+                        <geom name="nero_camera_mount_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_00_990a044b" />
+                        <geom name="nero_camera_mount_collision_1" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_01_5523f14f" />
+                        <geom name="nero_camera_mount_collision_2" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_02_60123dcc" />
+                        <geom name="nero_camera_mount_collision_3" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_03_66c867c4" />
+                        <geom name="nero_camera_mount_collision_4" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_04_62ee04df" />
+                        <geom name="nero_camera_mount_collision_5" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_05_de6fbd1b" />
+                        <geom name="nero_camera_mount_collision_6" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_06_bc501799" />
+                        <geom name="nero_camera_mount_collision_7" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_07_7f63df4e" />
+                        <geom name="nero_camera_mount_collision_8" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_08_42878214" />
+                        <geom name="nero_camera_mount_collision_9" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_09_64171d23" />
+                        <geom name="nero_camera_mount_collision_10" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_10_e5476ed0" />
+                        <geom name="nero_camera_mount_collision_11" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_11_f49ba0f7" />
+                        <geom name="nero_camera_mount_collision_12" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_12_3ac4f270" />
+                        <geom name="nero_camera_mount_collision_13" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_13_e42e0b5f" />
+                        <geom name="nero_camera_mount_collision_14" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_14_ab416d4b" />
+                        <geom name="nero_camera_mount_collision_15" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_15_4a732ce7" />
+                        <geom name="nero_camera_mount_collision_16" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_16_29092931" />
+                        <geom name="nero_camera_mount_collision_17" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_17_465c7ea6" />
+                        <geom name="nero_camera_mount_collision_18" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_18_ea959f6f" />
+                        <geom name="nero_camera_mount_collision_19" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_19_e6c835d7" />
+                        <geom name="nero_camera_mount_collision_20" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="mesh" mesh="mount_part_20_3b52ebc1" />
+                        <body name="nero_camera_body" pos="0.076435011489214 -0.011429087159832 0.033893548939696" quat="0.0024065025226446 0.57357458037665 -0.0020377502106801 0.81914727434414">
+                          <inertial mass="0.072" pos="0 0 0" fullinertia="5.225748806694e-05 7.51642795254e-06 5.227391601948e-05 0 0 0" />
+                          <geom name="nero_camera_body_visual_0" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.65 0.67 0.69 1" type="mesh" mesh="d435_visual_a96da82c" />
+                          <geom name="nero_camera_body_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" rgba=".8 .2 .15 .25" type="box" size="0.01402735 0.04645715 0.014" />
+                          <body name="nero_camera_bottom_screw_frame" pos="-0.00237265 -4.295e-05 -0.0125" quat="1 0 0 0" />
+                          <body name="nero_camera_link" pos="0.00822735 0.01745705 5.20417042793e-18" quat="1 0 0 0">
+                            <body name="nero_camera_depth_frame" pos="0 0 0" quat="1 0 0 0">
+                              <body name="nero_camera_depth_optical_frame" pos="0 0 0" quat="0.50000000000245 -0.5 0.49999999999755 -0.5" />
+                            </body>
+                            <body name="nero_camera_color_frame" pos="0 0.015 0" quat="1 0 0 0">
+                              <body name="nero_camera_color_optical_frame" pos="0 0 0" quat="0.50000000000245 -0.5 0.49999999999755 -0.5">
+                                <camera name="nero_wrist_rgb" quat="0 1 0 0" fovy="42" resolution="640 480" />
+                              </body>
+                            </body>
+                            <body name="nero_camera_infra1_frame" pos="0 0 0" quat="1 0 0 0">
+                              <body name="nero_camera_infra1_optical_frame" pos="0 0 0" quat="0.50000000000245 -0.5 0.49999999999755 -0.5" />
+                            </body>
+                            <body name="nero_camera_infra2_frame" pos="0 -0.05 0" quat="1 0 0 0">
+                              <body name="nero_camera_infra2_optical_frame" pos="0 0 0" quat="0.50000000000245 -0.5 0.49999999999755 -0.5" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                    <body name="tcp_link" pos="0 0 0" quat="1 0 0 0" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="gripper_joint2" joint2="gripper_joint1" polycoef="0 -1 0 0 0" />
+  </equality>
+  <actuator>
+    <position name="joint1_position" joint="joint1" kp="200" kv="15" ctrllimited="true" ctrlrange="-2.70526 2.70526" forcelimited="true" forcerange="-100 100" />
+    <position name="joint2_position" joint="joint2" kp="200" kv="15" ctrllimited="true" ctrlrange="-1.74 1.74" forcelimited="true" forcerange="-100 100" />
+    <position name="joint3_position" joint="joint3" kp="200" kv="15" ctrllimited="true" ctrlrange="-2.75 2.75" forcelimited="true" forcerange="-100 100" />
+    <position name="joint4_position" joint="joint4" kp="200" kv="15" ctrllimited="true" ctrlrange="-1.01 2.14" forcelimited="true" forcerange="-100 100" />
+    <position name="joint5_position" joint="joint5" kp="200" kv="15" ctrllimited="true" ctrlrange="-2.75 2.75" forcelimited="true" forcerange="-100 100" />
+    <position name="joint6_position" joint="joint6" kp="200" kv="15" ctrllimited="true" ctrlrange="-0.7330383 0.8726646" forcelimited="true" forcerange="-100 100" />
+    <position name="joint7_position" joint="joint7" kp="200" kv="15" ctrllimited="true" ctrlrange="-1.5707963 1.5707963" forcelimited="true" forcerange="-100 100" />
+    <position name="gripper_joint1_position" joint="gripper_joint1" kp="800" kv="20" ctrllimited="true" ctrlrange="0 0.05" forcelimited="true" forcerange="-10 10" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0 0" />
+    <key name="home_open" qpos="0 0 0 0 0 0 0 0.03 -0.03" ctrl="0 0 0 0 0 0 0 0.03" />
+  </keyframe>
+</mujoco>

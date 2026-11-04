@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "representation": "FACETED_BREP from native display triangles",
+  "units": "STEP millimeter; STL meter",
+  "volumes": 1,
+  "surface_mesh_generated": true,
+  "volume_m3": 2.703559116125604e-05,
+  "relative_volume_error_vs_stl": 1.066107153244175e-12,
+  "analytic_editable_cad": false
+}

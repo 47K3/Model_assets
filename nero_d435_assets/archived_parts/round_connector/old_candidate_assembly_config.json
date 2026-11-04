@@ -1,0 +1,53 @@
+{
+  "status": "REVIEW_DRAFT_FACE_CONTACT_ONLY",
+  "user_selected_camera_contact_face": "native CAD boss end face y=-19 mm",
+  "native_units": "millimeter; mesh exports scaled to meter",
+  "mount_parent": "flange_link",
+  "mount_xyz_m": [
+    0,
+    0,
+    0.012
+  ],
+  "mount_rpy_rad": [
+    -1.5707963267948966,
+    0,
+    0
+  ],
+  "camera_back_plane_native_y_m": -0.019,
+  "camera_forward_in_flange": [
+    0,
+    0,
+    1
+  ],
+  "native_holes_mm": {
+    "centers_xz": [
+      [
+        -13.6,
+        -13.6
+      ],
+      [
+        -13.6,
+        13.6
+      ],
+      [
+        13.6,
+        -13.6
+      ],
+      [
+        13.6,
+        13.6
+      ]
+    ],
+    "through_diameter": 4.0,
+    "counterbore_diameter": 5.6
+  },
+  "d435_rear_mount": "M3 pair, 45 mm pitch, official drawing",
+  "hole_registration_verified": false,
+  "camera_mount_to_robot_verified": false,
+  "mechanical_interference_free": false,
+  "for_grasp_execution": false,
+  "mount_mass_kg": 0.07299609613531348,
+  "mount_density_assumption_kg_m3": 2700.0,
+  "camera_mass_assumption_kg": 0.072,
+  "assembly_note": "Contact-face preview only. Standard D435 holes do not match the supplied connector. Original gripper remains installed; review interference before redesign/acceptance."
+}

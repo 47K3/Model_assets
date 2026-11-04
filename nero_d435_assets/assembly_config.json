@@ -1,0 +1,40 @@
+{
+  "status": "NOMINAL_GEOMETRY_FIT_PENDING_USER_ACCEPTANCE",
+  "structure": "reference bracket rigidly registered to Nero 12 mm hole pair and mating plane",
+  "source_units": "meter",
+  "mount_parent": "flange_link",
+  "mount_xyz_m": [
+    0,
+    0,
+    0
+  ],
+  "mount_rpy_rad": [
+    0,
+    0,
+    0
+  ],
+  "mount_hole_pitch_m": 0.012,
+  "d435_rear_mount": "M3 pair, 45 mm pitch, official drawing",
+  "hole_registration_verified": true,
+  "camera_mount_to_robot_verified": "nominal CAD hole and face alignment; hardware unverified",
+  "mechanical_interference_free": "see validation/assembly_review.json",
+  "for_grasp_execution": false,
+  "mount_mass_kg": 0.08069342860218524,
+  "mount_density_assumption_kg_m3": 2700.0,
+  "camera_mass_assumption_kg": 0.072,
+  "assembly_note": "User selected reference D435 bracket; supplied round connector archived separately. Geometry nominal only; hardware hand-eye and screw fit unverified.",
+  "camera_xyz_in_mount_m": [
+    0.07643501148921426,
+    -0.011429087159831666,
+    0.03389354893969566
+  ],
+  "camera_rpy_in_mount_rad": [
+    -0.0016894443521229263,
+    -1.2217342633662611,
+    3.136900008606069
+  ],
+  "nominal_interface_mesh_check": "PASS_NOMINAL_MATING_PLANE_CONTACT",
+  "sampled_finger_openings_clear": true,
+  "non_mating_nearby_pairs_clear": true,
+  "user_acceptance_received": false
+}

@@ -1,0 +1,10 @@
+numpy==1.26.4
+scipy==1.13.1
+trimesh==5.2.0
+gmsh==4.15.2
+mujoco==3.17.0
+usd-core==26.8
+pillow==12.3.0
+manifold3d==3.5.4
+# Native CAD decoding additionally uses official cadmpeg v0.6.7 Linux CLI.
+# Image preview uses the existing separate EdgeGrasp environment's PyBullet.

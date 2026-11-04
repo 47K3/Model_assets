@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-04T05:48:55.745995+00:00",
+  "source_launch_without_overlay": "PASS",
+  "installed_package_launch_arguments": "PASS",
+  "preview_workspace_build": "PASS",
+  "rviz_started": true,
+  "rviz_opengl_version": "4.6",
+  "joint_state_publisher_gui_started": true,
+  "joint_states_received": 9,
+  "ros_domain_id": 88,
+  "hardware_driver_started": false,
+  "preview_session_log": "/home/zyw/nero_lab/runs/model_assets_acceptance_20261104/rviz_launch.log",
+  "user_acceptance_received": false
+}

@@ -1,0 +1,306 @@
+{
+  "ir_version": "9",
+  "command": "convert",
+  "generator": "cadmpeg 0.6.7+g727740f656ea",
+  "status": "ok",
+  "refusal": null,
+  "decode_report": {
+    "identity": {
+      "classification": "classified",
+      "dialects": {
+        "primary": {
+          "dialect": "sldprt:sw-version-12000-plus",
+          "declared": {
+            "sw_version": "12000"
+          },
+          "admission": "admitted"
+        },
+        "extra": [
+          {
+            "dialect": "parasolid:format-13006",
+            "declared": {
+              "carrier": "block@6873:Contents/Config-0-GhostPartition+0",
+              "schema": "SCH_3100290_31001_13006"
+            },
+            "instance": "block@6873:Contents/Config-0-GhostPartition+0",
+            "admission": "admitted"
+          },
+          {
+            "dialect": "parasolid:format-13006",
+            "declared": {
+              "carrier": "block@10114:Contents/Config-0-Partition+0",
+              "schema": "SCH_3100290_31001_13006"
+            },
+            "instance": "block@10114:Contents/Config-0-Partition+0",
+            "admission": "admitted"
+          },
+          {
+            "dialect": "parasolid:format-13006",
+            "declared": {
+              "carrier": "block@10114:Contents/Config-0-Partition+16020",
+              "schema": "SCH_3100290_31001_13006"
+            },
+            "instance": "block@10114:Contents/Config-0-Partition+16020",
+            "admission": "admitted"
+          },
+          {
+            "dialect": "parasolid:format-13006",
+            "declared": {
+              "carrier": "block@33911:Contents/Config-0-ResolvedFeatures+79952",
+              "schema": "SCH_3100290_31001_13006"
+            },
+            "instance": "block@33911:Contents/Config-0-ResolvedFeatures+79952",
+            "admission": "admitted"
+          },
+          {
+            "dialect": "parasolid:format-13006",
+            "declared": {
+              "carrier": "block@33911:Contents/Config-0-ResolvedFeatures+94147",
+              "schema": "SCH_3100290_31001_13006"
+            },
+            "instance": "block@33911:Contents/Config-0-ResolvedFeatures+94147",
+            "admission": "admitted"
+          }
+        ]
+      }
+    },
+    "transfer": {
+      "transfer": "full",
+      "geometry_transferred": true
+    },
+    "coverage": {
+      "object_stream_class_declaration_count": 40,
+      "object_stream_class_map_configuration_count": 1,
+      "object_stream_class_map_reconciled_configuration_count": 0
+    },
+    "losses": [
+      {
+        "code": {
+          "scope": "namespaced",
+          "namespace": "sldprt",
+          "code": "tessellation.face-ownership-unresolved",
+          "kind": "reference_graph_not_closed",
+          "strict_floor": "warning"
+        },
+        "severity": "warning",
+        "message": "4 DisplayLists tessellation table(s) do not resolve to B-rep face ownership. Geometry and native channels are retained without fabricating body or face references."
+      },
+      {
+        "code": {
+          "scope": "namespaced",
+          "namespace": "sldprt",
+          "code": "sketch.native-constraint",
+          "kind": "feature_history_retained"
+        },
+        "severity": "warning",
+        "message": "86 planar or spatial sketch constraint(s) retain native relation kinds and operands without complete neutral geometric semantics."
+      },
+      {
+        "code": {
+          "scope": "namespaced",
+          "namespace": "sldprt",
+          "code": "feature.typed-operand-incomplete",
+          "kind": "feature_history_retained"
+        },
+        "severity": "warning",
+        "message": "1 typed feature(s) retain native or unresolved required operation operands."
+      }
+    ],
+    "notes": [
+      "outer version word: 0x00000004; 49 CRC-validated block(s), 49 tail-directory entry/entries, 14 cache-cell(s), 0 compound stream(s)",
+      "active Parasolid B-rep candidate: Contents/Config-0-Partition (33862 bytes, schema SCH_3100290_31001_13006)",
+      "Parasolid body streams supply the typed topology and analytic carriers used by decode"
+    ]
+  },
+  "check_report": {
+    "entity_counts": {
+      "appearance_bindings": 64,
+      "appearances": 30,
+      "assembly_joints": 0,
+      "assets": 0,
+      "attributes": 5,
+      "bodies": 1,
+      "coedges": 158,
+      "configurations": 1,
+      "curves": 79,
+      "drawings": 0,
+      "edges": 79,
+      "faces": 32,
+      "feature_input_topologies": 0,
+      "feature_result_topologies": 0,
+      "features": 38,
+      "loops": 41,
+      "native.sldprt.configurations": 1,
+      "native.sldprt.feature_histories": 1,
+      "native.sldprt.feature_input_classes": 80,
+      "native.sldprt.feature_input_generated_surface_identities": 31,
+      "native.sldprt.feature_input_lanes": 1,
+      "native.sldprt.feature_input_names": 228,
+      "native.sldprt.feature_input_references": 369,
+      "native.sldprt.feature_input_relation_bindings": 1,
+      "native.sldprt.feature_input_relation_instances": 6,
+      "native.sldprt.feature_input_scalars": 198,
+      "native.sldprt.features": 38,
+      "native.sldprt.sketch_input_entities": 128,
+      "native.sldprt.unknowns": 50,
+      "occurrences": 0,
+      "parameters": 22,
+      "pcurves": 158,
+      "pmi": 0,
+      "points": 52,
+      "presentation_documents": 0,
+      "presentation_layers": 0,
+      "procedural_curves": 0,
+      "procedural_surfaces": 0,
+      "product_definitions": 0,
+      "regions": 2,
+      "semantic_annotations": 0,
+      "shells": 2,
+      "sketch_constraints": 123,
+      "sketch_entities": 93,
+      "sketches": 6,
+      "spatial_sketch_constraints": 0,
+      "spatial_sketch_entities": 0,
+      "spatial_sketches": 0,
+      "spreadsheets": 0,
+      "subds": 0,
+      "surfaces": 32,
+      "surfaces_unknown_geometry": 0,
+      "tessellations": 32,
+      "vertices": 52,
+      "view_presentations": 0
+    },
+    "findings": [
+      {
+        "check": "orientation",
+        "severity": "warning",
+        "message": "the face's sense gives the surface normal and its loop winding the reversed normal",
+        "entity": "sldprt:brep:face#192"
+      },
+      {
+        "check": "orientation",
+        "severity": "warning",
+        "message": "the face's sense gives the reversed normal and its loop winding the surface normal",
+        "entity": "sldprt:brep:face#206"
+      },
+      {
+        "check": "orientation",
+        "severity": "warning",
+        "message": "the face's sense gives the reversed normal and its loop winding the surface normal",
+        "entity": "sldprt:brep:face#37"
+      },
+      {
+        "check": "orientation",
+        "severity": "warning",
+        "message": "the face's sense gives the reversed normal and its loop winding the surface normal",
+        "entity": "sldprt:brep:face#521"
+      }
+    ],
+    "losses": [
+      {
+        "code": {
+          "scope": "namespaced",
+          "namespace": "sldprt",
+          "code": "tessellation.face-ownership-unresolved",
+          "kind": "reference_graph_not_closed",
+          "strict_floor": "warning"
+        },
+        "severity": "warning",
+        "message": "4 DisplayLists tessellation table(s) do not resolve to B-rep face ownership. Geometry and native channels are retained without fabricating body or face references."
+      },
+      {
+        "code": {
+          "scope": "namespaced",
+          "namespace": "sldprt",
+          "code": "sketch.native-constraint",
+          "kind": "feature_history_retained"
+        },
+        "severity": "warning",
+        "message": "86 planar or spatial sketch constraint(s) retain native relation kinds and operands without complete neutral geometric semantics."
+      },
+      {
+        "code": {
+          "scope": "namespaced",
+          "namespace": "sldprt",
+          "code": "feature.typed-operand-incomplete",
+          "kind": "feature_history_retained"
+        },
+        "severity": "warning",
+        "message": "1 typed feature(s) retain native or unresolved required operation operands."
+      }
+    ]
+  },
+  "export": {
+    "identity": {
+      "payload": "cadir"
+    },
+    "census": {
+      "basis": "ir_arenas",
+      "counts": {
+        "appearance_bindings": 64,
+        "appearances": 30,
+        "assembly_joints": 0,
+        "assets": 0,
+        "attributes": 5,
+        "bodies": 1,
+        "coedges": 158,
+        "configurations": 1,
+        "curves": 79,
+        "drawings": 0,
+        "edges": 79,
+        "faces": 32,
+        "feature_input_topologies": 0,
+        "feature_result_topologies": 0,
+        "features": 38,
+        "loops": 41,
+        "native.sldprt.configurations": 1,
+        "native.sldprt.feature_histories": 1,
+        "native.sldprt.feature_input_classes": 80,
+        "native.sldprt.feature_input_generated_surface_identities": 31,
+        "native.sldprt.feature_input_lanes": 1,
+        "native.sldprt.feature_input_names": 228,
+        "native.sldprt.feature_input_references": 369,
+        "native.sldprt.feature_input_relation_bindings": 1,
+        "native.sldprt.feature_input_relation_instances": 6,
+        "native.sldprt.feature_input_scalars": 198,
+        "native.sldprt.features": 38,
+        "native.sldprt.sketch_input_entities": 128,
+        "native.sldprt.unknowns": 50,
+        "occurrences": 0,
+        "parameters": 22,
+        "pcurves": 158,
+        "pmi": 0,
+        "points": 52,
+        "presentation_documents": 0,
+        "presentation_layers": 0,
+        "procedural_curves": 0,
+        "procedural_surfaces": 0,
+        "product_definitions": 0,
+        "regions": 2,
+        "semantic_annotations": 0,
+        "shells": 2,
+        "sketch_constraints": 123,
+        "sketch_entities": 93,
+        "sketches": 6,
+        "spatial_sketch_constraints": 0,
+        "spatial_sketch_entities": 0,
+        "spatial_sketches": 0,
+        "spreadsheets": 0,
+        "subds": 0,
+        "surfaces": 32,
+        "surfaces_unknown_geometry": 0,
+        "tessellations": 32,
+        "vertices": 52,
+        "view_presentations": 0
+      }
+    },
+    "write_path": {
+      "path": "synthesized",
+      "fidelity": {
+        "status": "not_consumed"
+      }
+    },
+    "losses": [],
+    "notes": []
+  }
+}

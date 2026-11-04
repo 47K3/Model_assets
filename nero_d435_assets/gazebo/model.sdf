@@ -1,0 +1,1062 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="nero_d435" canonical_link="base_link">
+    <static>false</static>
+    <self_collide>false</self_collide>
+    <link name="base_link">
+      <pose relative_to="__model__">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00319465997 -5.467608e-05 0.04321758463 0 0 0</pose>
+        <mass>1.06458435</mass>
+        <inertia>
+          <ixx>0.00102659855152</ixx>
+          <ixy>0.00000186219753</ixy>
+          <ixz>-0.00000295298037</ixz>
+          <iyy>0.00114399299508</iyy>
+          <iyz>-0.00000078763492</iyz>
+          <izz>0.00090872933022</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_link_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/base_link.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="base_link_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/base_link.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="link1">
+      <pose relative_to="base_link">0 0 0.138 0 0 0</pose>
+      <inertial>
+        <pose>-0.00076810578 -5.718031e-05 -0.00686372765 0 0 0</pose>
+        <mass>0.76710504</mass>
+        <inertia>
+          <ixx>0.00066689512233</ixx>
+          <ixy>0.00000273938306</ixy>
+          <ixz>0.00001463284987</ixz>
+          <iyy>0.00054501235592</iyy>
+          <iyz>0.00000183168344</iyz>
+          <izz>0.00051509465737</izz>
+        </inertia>
+      </inertial>
+      <visual name="link1_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link1.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="link1_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link1.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="link2">
+      <pose relative_to="link1">0 0 0 -1.5707963535898 5.3589793269637e-08 3.1415926535898</pose>
+      <inertial>
+        <pose>0.00079686657 -0.0789032593 0.00111849422 0 0 0</pose>
+        <mass>0.69381908</mass>
+        <inertia>
+          <ixx>0.00201093857656</ixx>
+          <ixy>-0.00002399426785</ixy>
+          <ixz>-0.00000072824714</ixz>
+          <iyy>0.00063544232555</iyy>
+          <iyz>0.00005831284343</iyz>
+          <izz>0.00181943989593</izz>
+        </inertia>
+      </inertial>
+      <visual name="link2_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link2.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="link2_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link2.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="link3">
+      <pose relative_to="link2">0 -0.31 0 -1.5707963 0 -3.1415926145796</pose>
+      <inertial>
+        <pose>0.00014513363 -0.00121378766 -0.04861136795 0 0 0</pose>
+        <mass>0.67246544</mass>
+        <inertia>
+          <ixx>0.00343229961910</ixx>
+          <ixy>-0.00000026976739</ixy>
+          <ixz>0.00000305078107</ixz>
+          <iyy>0.00338662526897</iyy>
+          <iyz>-0.00003550220027</iyz>
+          <izz>0.00028853579710</izz>
+        </inertia>
+      </inertial>
+      <visual name="link3_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link3.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="link3_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link3.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="link4">
+      <pose relative_to="link3">0 0 0 -1.5707963 0 -3.1415926145796</pose>
+      <inertial>
+        <pose>-0.00031334623 -0.05675192422 0.00076056133 0 0 0</pose>
+        <mass>0.48451414</mass>
+        <inertia>
+          <ixx>0.00050386693505</ixx>
+          <ixy>-0.00000529675237</ixy>
+          <ixz>0.00000006134740</ixz>
+          <iyy>0.00023502068202</iyy>
+          <iyz>0.00001815932566</iyz>
+          <izz>0.00040149523118</izz>
+        </inertia>
+      </inertial>
+      <visual name="link4_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link4.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="link4_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link4.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="link5">
+      <pose relative_to="link4">0 -0.27001 0 1.5707963 -1.5707963 0</pose>
+      <inertial>
+        <pose>0.00265591357 0.00201195753 -0.11620855434 0 0 0</pose>
+        <mass>0.58368405</mass>
+        <inertia>
+          <ixx>0.00089537686723</ixx>
+          <ixy>0.00000648218232</ixy>
+          <ixz>-0.00001463346849</ixz>
+          <iyy>0.00085866122972</iyy>
+          <iyz>-0.00004035185637</iyz>
+          <izz>0.00021774946532</izz>
+        </inertia>
+      </inertial>
+      <visual name="link5_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link5.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="link5_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link5.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="link6">
+      <pose relative_to="link5">0 0 0 1.5707963 -1.5707963 0</pose>
+      <inertial>
+        <pose>9.501505e-05 0.00107831174 -0.0001911099 0 0 0</pose>
+        <mass>0.3140406</mass>
+        <inertia>
+          <ixx>0.00006027211661</ixx>
+          <ixy>-0.00000024650903</ixy>
+          <ixz>0.00000015701294</ixz>
+          <iyy>0.00004699514792</iyy>
+          <iyz>0.00000004170875</iyz>
+          <izz>0.00005756771792</izz>
+        </inertia>
+      </inertial>
+      <visual name="link6_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link6.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="link6_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link6.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="link7">
+      <pose relative_to="link6">0 -0.0235 0 1.5707963 0 0</pose>
+      <inertial>
+        <pose>-0.00014 -0.0001 -0.00275 0 0 0</pose>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1.1000000000000001e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1.1000000000000001e-07</iyy>
+          <iyz>0</iyz>
+          <izz>1.9999999999999999e-07</izz>
+        </inertia>
+      </inertial>
+      <visual name="link7_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link7.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="link7_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/link7.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="flange_link">
+      <pose relative_to="link7">0.031 0 -0.0235 -1.5708 2.2204460492503e-16 -1.5708</pose>
+      <inertial>
+        <pose>0.000253201 -0.000322696 -0.010082901 0 0 0</pose>
+        <mass>0.04771096</mass>
+        <inertia>
+          <ixx>36.14107e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>17.824164e-06</iyy>
+          <iyz>0</iyz>
+          <izz>26.95944e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="flange_link_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/flange.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="flange_link_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/nero/meshes/flange.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="gripper_base">
+      <pose relative_to="flange_link">0 0 0.006 0 0 0</pose>
+      <inertial>
+        <pose>-0.00018380716223559 8.0503315557791e-05 0.032143668990888 0 0 0</pose>
+        <mass>0.45</mass>
+        <inertia>
+          <ixx>0.000466587336445</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000208793681739</iyy>
+          <iyz>0</iyz>
+          <izz>0.000443633623295</izz>
+        </inertia>
+      </inertial>
+      <visual name="gripper_base_visual_0">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/agx_gripper/meshes/gripper_base.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="gripper_base_collision_0">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_00.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_1">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_01.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_2">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_02.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_3">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_03.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_4">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_04.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_5">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_05.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_6">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_06.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_7">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_07.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_8">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_08.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_9">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_09.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_10">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_10.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_11">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_11.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_12">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_12.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_13">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_13.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_14">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_14.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_15">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_15.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_16">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_16.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_17">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_17.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_18">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_18.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_19">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_19.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_20">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_20.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_21">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_21.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_22">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_22.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="gripper_base_collision_23">
+        <pose>0 0 3e-06 0 0 3.1415926535898</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/gripper_base_part_23.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="gripper_link1">
+      <pose relative_to="gripper_base">0 0 0.138 1.5707963 0 3.1415926</pose>
+      <inertial>
+        <pose>0.00065123185041968 -0.049192986913199 0.0097225876918402 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>1.0831334372e-05</ixx>
+          <ixy>3.32108655243e-07</ixy>
+          <ixz>-5.17776964242e-08</ixz>
+          <iyy>5.43941050918e-06</iyy>
+          <iyz>1.75746071559e-06</iyz>
+          <izz>1.41828415054e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="gripper_link1_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/agx_gripper/meshes/gripper_link1.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="gripper_link1_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/agx_gripper/meshes/gripper_link1.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="gripper_link2">
+      <pose relative_to="gripper_base">0 0 0.138 1.5707963 0 0</pose>
+      <inertial>
+        <pose>0.00065123185041968 -0.049192986913199 0.0097225876918402 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>1.0831334372e-05</ixx>
+          <ixy>3.32108655243e-07</ixy>
+          <ixz>-5.17776964242e-08</ixz>
+          <iyy>5.43941050918e-06</iyy>
+          <iyz>1.75746071559e-06</iyz>
+          <izz>1.41828415054e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="gripper_link2_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/agx_gripper/meshes/gripper_link2.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .67 .7 1</ambient>
+          <diffuse>.65 .67 .7 1</diffuse>
+        </material>
+      </visual>
+      <collision name="gripper_link2_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/robot/agx_gripper/meshes/gripper_link2.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <link name="nero_camera_body">
+      <pose relative_to="nero_camera_mount">0.076435011489214 -0.011429087159832 0.033893548939696 -0.0016894443521229 -1.2217342633663 3.1369000086061</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.072</mass>
+        <inertia>
+          <ixx>5.2257488066940004e-05</ixx>
+          <iyy>7.516427952540007e-06</iyy>
+          <izz>5.227391601948002e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="nero_camera_body_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/source/d435/d435_visual.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.65 0.67 0.69 1</ambient>
+          <diffuse>0.65 0.67 0.69 1</diffuse>
+        </material>
+      </visual>
+      <collision name="nero_camera_body_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0280547 0.0929143 0.028</size>
+          </box>
+        </geometry>
+      </collision>
+      <sensor name="nero_wrist_rgbd" type="rgbd_camera">
+        <pose>0.00822735 0.03245705 0 0 0 0</pose>
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <topic>nero/wrist_camera</topic>
+        <camera>
+          <horizontal_fov>1.2042771838760873</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>.05</near>
+            <far>3</far>
+          </clip>
+        </camera>
+      </sensor>
+    </link>
+    <link name="nero_camera_mount">
+      <pose relative_to="flange_link">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.042396480314677 -0.001425254093252 0.023934786417662 0 0 0</pose>
+        <mass>0.08069342860218524</mass>
+        <inertia>
+          <ixx>4.566343460388414e-05</ixx>
+          <iyy>5.385099355310309e-05</iyy>
+          <izz>7.028730072703464e-05</izz>
+          <ixy>3.337877107526835e-06</ixy>
+          <ixz>6.856982910090842e-06</ixz>
+          <iyz>-5.626766091976604e-07</iyz>
+        </inertia>
+      </inertial>
+      <visual name="nero_camera_mount_visual_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/visual/nero_d435_mount.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.22 .48 .85 1</ambient>
+          <diffuse>.22 .48 .85 1</diffuse>
+        </material>
+      </visual>
+      <collision name="nero_camera_mount_collision_0">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_00.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_1">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_01.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_2">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_02.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_3">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_03.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_4">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_04.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_5">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_05.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_6">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_06.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_7">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_07.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_8">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_08.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_9">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_09.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_10">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_10.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_11">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_11.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_12">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_12.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_13">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_13.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_14">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_14.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_15">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_15.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_16">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_16.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_17">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_17.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_18">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_18.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_19">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_19.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name="nero_camera_mount_collision_20">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://nero_d435_assets/meshes/collision/mount_part_20.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+    </link>
+    <frame name="tcp_link" attached_to="link7">
+      <pose relative_to="link7">0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="gripper_flange" attached_to="flange_link">
+      <pose relative_to="flange_link">0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="nero_grasp_frame" attached_to="flange_link">
+      <pose relative_to="flange_link">0 0 0.1277 0 0 1.57079632679</pose>
+    </frame>
+    <frame name="nero_camera_bottom_screw_frame" attached_to="nero_camera_body">
+      <pose relative_to="nero_camera_body">-0.00237265 -4.295e-05 -0.0125 0 0 0</pose>
+    </frame>
+    <frame name="nero_camera_link" attached_to="nero_camera_body">
+      <pose relative_to="nero_camera_body">0.00822735 0.01745705 5.20417042793e-18 0 0 0</pose>
+    </frame>
+    <frame name="nero_camera_depth_frame" attached_to="nero_camera_link">
+      <pose relative_to="nero_camera_link">0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="nero_camera_depth_optical_frame" attached_to="nero_camera_depth_frame">
+      <pose relative_to="nero_camera_depth_frame">0 0 0 -1.57079632679 0 -1.57079632679</pose>
+    </frame>
+    <frame name="nero_camera_color_frame" attached_to="nero_camera_link">
+      <pose relative_to="nero_camera_link">0 0.015 0 0 0 0</pose>
+    </frame>
+    <frame name="nero_camera_color_optical_frame" attached_to="nero_camera_color_frame">
+      <pose relative_to="nero_camera_color_frame">0 0 0 -1.57079632679 0 -1.57079632679</pose>
+    </frame>
+    <frame name="nero_camera_infra1_frame" attached_to="nero_camera_link">
+      <pose relative_to="nero_camera_link">0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="nero_camera_infra1_optical_frame" attached_to="nero_camera_infra1_frame">
+      <pose relative_to="nero_camera_infra1_frame">0 0 0 -1.57079632679 0 -1.57079632679</pose>
+    </frame>
+    <frame name="nero_camera_infra2_frame" attached_to="nero_camera_link">
+      <pose relative_to="nero_camera_link">0 -0.05 0 0 0 0</pose>
+    </frame>
+    <frame name="nero_camera_infra2_optical_frame" attached_to="nero_camera_infra2_frame">
+      <pose relative_to="nero_camera_infra2_frame">0 0 0 -1.57079632679 0 -1.57079632679</pose>
+    </frame>
+    <joint name="world_to_base_link" type="fixed">
+      <parent>world</parent>
+      <child>base_link</child>
+    </joint>
+    <joint name="joint1" type="revolute">
+      <parent>base_link</parent>
+      <child>link1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <effort>100</effort>
+          <lower>-2.70526</lower>
+          <upper>2.70526</upper>
+          <velocity>5</velocity>
+        </limit>
+        <dynamics>
+          <damping>1</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="joint2" type="revolute">
+      <parent>link1</parent>
+      <child>link2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <effort>100</effort>
+          <lower>-1.74</lower>
+          <upper>1.74</upper>
+          <velocity>5</velocity>
+        </limit>
+        <dynamics>
+          <damping>1</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="joint3" type="revolute">
+      <parent>link2</parent>
+      <child>link3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <effort>100</effort>
+          <lower>-2.75</lower>
+          <upper>2.75</upper>
+          <velocity>5</velocity>
+        </limit>
+        <dynamics>
+          <damping>1</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="joint4" type="revolute">
+      <parent>link3</parent>
+      <child>link4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <effort>100</effort>
+          <lower>-1.01</lower>
+          <upper>2.14</upper>
+          <velocity>5</velocity>
+        </limit>
+        <dynamics>
+          <damping>1</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="joint5" type="revolute">
+      <parent>link4</parent>
+      <child>link5</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <effort>100</effort>
+          <lower>-2.75</lower>
+          <upper>2.75</upper>
+          <velocity>5</velocity>
+        </limit>
+        <dynamics>
+          <damping>1</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="joint6" type="revolute">
+      <parent>link5</parent>
+      <child>link6</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <effort>100</effort>
+          <lower>-0.7330383</lower>
+          <upper>0.8726646</upper>
+          <velocity>5</velocity>
+        </limit>
+        <dynamics>
+          <damping>1</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="joint7" type="revolute">
+      <parent>link6</parent>
+      <child>link7</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <effort>100</effort>
+          <lower>-1.5707963</lower>
+          <upper>1.5707963</upper>
+          <velocity>5</velocity>
+        </limit>
+        <dynamics>
+          <damping>1</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="flange_joint" type="fixed">
+      <parent>link7</parent>
+      <child>flange_link</child>
+    </joint>
+    <joint name="gripper_base_joint" type="fixed">
+      <parent>flange_link</parent>
+      <child>gripper_base</child>
+    </joint>
+    <joint name="gripper_joint1" type="prismatic">
+      <parent>gripper_base</parent>
+      <child>gripper_link1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <effort>10</effort>
+          <lower>0</lower>
+          <upper>0.05</upper>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>1</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="gripper_joint2" type="prismatic">
+      <parent>gripper_base</parent>
+      <child>gripper_link2</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <effort>10</effort>
+          <lower>-0.05</lower>
+          <upper>0</upper>
+          <velocity>3</velocity>
+        </limit>
+        <dynamics>
+          <damping>1</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="nero_camera_mount_joint" type="fixed">
+      <parent>flange_link</parent>
+      <child>nero_camera_mount</child>
+    </joint>
+    <joint name="nero_camera_body_joint" type="fixed">
+      <parent>nero_camera_mount</parent>
+      <child>nero_camera_body</child>
+    </joint>
+  </model>
+</sdf>

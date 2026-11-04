@@ -1,0 +1,38 @@
+{
+  "reference_layout": {
+    "url": "https://github.com/JJLin00001/Model_assets/tree/main/piper_d435_assets",
+    "commit": "a87331b805feaea087477154d8a1f266e394345a",
+    "used_for": "classification, source D435 bracket mesh, internal bracket-to-camera nominal transform; Piper arm kinematics not reused"
+  },
+  "nero": {
+    "repo": "https://github.com/agilexrobotics/agx_arm_ros",
+    "commit": "286633e0d2edb038ee3a1047d9feb7f614a1c076",
+    "urdf_repo": "https://github.com/agilexrobotics/agx_arm_urdf",
+    "urdf_commit": "680fa925cd00db7e2628563d2edc5540963045de",
+    "official_urdf_sha256": "98faa5ce13ff52b9bcd68dc2019ba2eead4d15a407102c154afe843f290e418f",
+    "local_template": "provenance/nero_with_camera_template.source"
+  },
+  "d435": {
+    "url": "https://github.com/realsenseai/realsense-ros/blob/4.58.2/realsense2_description/meshes/d435.dae",
+    "dae_sha256": "42f3b66f47a1f8f425a2e4dc07c1d9c283183167d8441f520a15623d98f9bf78",
+    "mechanical_drawing": "https://realsenseai.com/wp-content/uploads/2025/09/Intel-RealSense-D400-Series-Datasheet-October-2025.pdf",
+    "nominal_rear_hole_pitch_mm": 45.0
+  },
+  "converter": {
+    "cadmpeg": "https://github.com/cadmpeg/cadmpeg/releases/tag/v0.6.7",
+    "archive_sha256": "27028aaee874674efc2913067f6084fd9c910acb0b21febb912363c2077d9506",
+    "all_conversion_local": true
+  },
+  "isaac_lab_target": {
+    "version": "2.3.x",
+    "api_source": "https://github.com/isaac-sim/IsaacLab/tree/v2.3.2/source/isaaclab/isaaclab",
+    "runtime_tested": false
+  },
+  "publication": {
+    "uploaded": false,
+    "user_acceptance_received": false,
+    "cad_license": "user-provided, redistribution terms not inferred"
+  },
+  "assembly_method": "12 mm pair of hole centers and opposing mating-plane normals",
+  "archived_round_connector": "archived_parts/round_connector"
+}

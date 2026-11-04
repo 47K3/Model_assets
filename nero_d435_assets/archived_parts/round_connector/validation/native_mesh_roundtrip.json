@@ -1,0 +1,17 @@
+{
+  "stl": {
+    "faces": 1670,
+    "bounds_max_error_m": 0.0,
+    "watertight": true
+  },
+  "obj": {
+    "faces": 1670,
+    "bounds_max_error_m": 3.0394983301096357e-09,
+    "watertight": true
+  },
+  "glb": {
+    "faces": 1670,
+    "bounds_max_error_m": 0.0,
+    "watertight": true
+  }
+}

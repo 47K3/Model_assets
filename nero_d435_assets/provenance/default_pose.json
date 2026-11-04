@@ -1,0 +1,25 @@
+{
+  "default_pose": "nero_home",
+  "initial_pose": {
+    "joint1": 0.0,
+    "joint2": 0.0,
+    "joint3": 0.0,
+    "joint4": 0.0,
+    "joint5": 0.0,
+    "joint6": 0.0,
+    "joint7": 0.0,
+    "gripper_joint1": 0.0,
+    "gripper_joint2": 0.0
+  },
+  "sources": [
+    {
+      "local_source": "/home/zyw/nero_lab/robot_ws/src/agx_arm_ros/src/agx_arm_moveit/config/initial_positions.yaml",
+      "sha256": "7b58ace078698e6f0fb4de7a6e74ea71fd4fa6e85e2a6d0263e54873cbbe46e5"
+    },
+    {
+      "local_source": "/home/zyw/nero_lab/sim_ws/src/agx_arm_sim/mujoco/agilex_arm/agilex_nero/nero.xml",
+      "sha256": "7d297b2e138cca902583e219806a38e6c88bf96b6d6ec1bb704ba335338a3b36"
+    }
+  ],
+  "definition": "Official Nero home: 7 arm joints at zero and gripper closed."
+}

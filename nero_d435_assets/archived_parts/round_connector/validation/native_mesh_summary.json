@@ -1,0 +1,24 @@
+{
+  "source": "native SLDPRT embedded display tessellation; no inferred dimensions",
+  "units": "meter",
+  "triangles": 1670,
+  "bounds_m": [
+    [
+      -0.02848748303949833,
+      -0.01899999938905239,
+      -0.028449947014451027
+    ],
+    [
+      0.02848748303949833,
+      1.734723475976807e-18,
+      0.02850000001490116
+    ]
+  ],
+  "watertight": true,
+  "winding_consistent": true,
+  "signed_volume_m3": 2.7035591161227217e-05,
+  "components": 1,
+  "step_export": "separate BREP conversion has NOT passed meshing validation",
+  "collision": "convex envelope fills holes and recesses; conservative simulation proxy",
+  "sha256_source": "e3d998116fc8dad2fa648099201787e74064a6cf55be19da246215e68107c8e1"
+}

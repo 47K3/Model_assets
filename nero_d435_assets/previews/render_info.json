@@ -1,0 +1,18 @@
+{
+  "renderer": "actual MuJoCo MJCF offscreen render",
+  "mujoco_version": "3.17.0",
+  "opengl": "4.5 (Compatibility Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4",
+  "device": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "size_px": [
+    1400,
+    1000
+  ],
+  "scene": "mujoco/preview_scene.xml",
+  "pose": "joint_metadata.json:initial_pose (nero_home)",
+  "physics_stepped": false,
+  "files": {
+    "overview": "preview.png",
+    "wrist": "previews/wrist.png",
+    "camera_front": "previews/camera_front.png"
+  }
+}
