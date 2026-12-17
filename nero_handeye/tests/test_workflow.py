@@ -8,7 +8,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from nero_handeye.model import Model, route
+from nero_handeye.model import Model, route, visible
+from nero_handeye.board import board_info, inner_points
 from nero_handeye.solver import solve
 from nero_handeye.guard import Motion, check_path, unique
 from nero_handeye.__main__ import (camera_id, fingerprint, obstacles, validate,
@@ -45,6 +46,7 @@ class Tests(unittest.TestCase):
             np.testing.assert_allclose((self.m.fk(u)-T)[:3,3]/1e-7,J[:3,k],atol=1e-6)
 
     def test_route_and_solution(self):
+        self.cfg["measured_pitch_mm"] = [219/10, 153/7]
         path=route(self.m,self.q,self.C,self.frame,validate(self.cfg),FakeScene().clear)
         X=self.m.X.copy()
         X[:3,3]+=[0.005,0.001,-0.004]
@@ -60,12 +62,27 @@ class Tests(unittest.TestCase):
         self.assertFalse(result["absolute_accuracy_verified"])
         np.testing.assert_allclose(result["T_flange_camera"],X,atol=1e-6)
 
+    def test_printed_geometry(self):
+        cfg = dict(self.cfg, measured_pitch_mm=[21.9, 153/7])
+        pattern = validate(cfg)
+        xyz = inner_points(*pattern)
+        self.assertEqual(xyz.shape, (54, 3))
+        np.testing.assert_allclose(np.ptp(xyz, axis=0), [0.1752, 0.153*5/7, 0], atol=1e-12)
+        np.testing.assert_allclose(xyz.mean(axis=0), np.zeros(3), atol=1e-12)
+        np.testing.assert_allclose(board_info(pattern)["pattern_mm"], [219, 153])
+        box = obstacles(cfg, self.C)[1]
+        np.testing.assert_allclose(box[3:], [0.219 + 0.09, 0.153 + 0.09, 0.09])
+        with patch("nero_handeye.model.cv2.projectPoints", return_value=(np.full((4, 2), 310.), None)) as project:
+            self.assertTrue(visible(self.C, self.frame, pattern))
+            np.testing.assert_allclose(np.ptp(project.call_args.args[0], axis=0), [0.219, 0.153, 0])
+
     def test_refuse_changes(self):
-        plan=dict(config=self.cfg,model=fingerprint(self.m),camera=camera_id(self.frame),
+        plan=dict(config=self.cfg, board_geometry=board_info(validate(self.cfg)),
+                  model=fingerprint(self.m),camera=camera_id(self.frame),
                   seed=self.q.tolist(), C=self.C.tolist(), board=self.C.tolist(),
                   boxes=obstacles(self.cfg,self.C), created=time.time(),path=[{}]*24)
         verify_plan(plan,self.m,self.cfg,self.frame,self.q,self.C)
-        for key,val in (("created",0), ("model","other"), ("path",[]), ("boxes",[]),
+        for key,val in (("board_geometry",{}), ("created",0), ("model","other"), ("path",[]), ("boxes",[]),
                         ("camera",{}),("seed", (self.q+0.1).tolist())):
             with self.assertRaises(ValueError):
                 verify_plan(dict(plan,**{key:val}),self.m,self.cfg,self.frame,self.q,self.C)

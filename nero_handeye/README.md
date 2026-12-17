@@ -13,7 +13,9 @@ git clone --depth 1 https://github.com/47K3/Model_assets.git
 cd Model_assets/nero_handeye
 ```
 
-使用[配套 A4 棋盘格 PDF](Nero_Chessboard_A4_10x7_22mm.pdf)，横向，100% 实际大小，关闭适应页面和自动缩放。将打印件贴合至平整硬板，保留白边。黑白图案宽 220 mm、高 154 mm，共 10×7 格，内角点 9×6，每格 22 mm。用可靠的量具分别量图案全宽和全高，在多个位置核对局部格距与平整度。标称尺寸无法消除打印机、纸张和粘贴误差。
+使用[配套 A4 棋盘格 PDF](Nero_Chessboard_A4_10x7_22mm.pdf)，横向，100% 实际大小，关闭适应页面和自动缩放。将打印件贴合至平整硬板，保留白边。PDF 设计尺寸为 220 × 154 mm，共 10×7 格，内角点 9×6。量取黑白图案全宽与全高，排除白边，在多个位置核对局部格距与平整度。
+
+**标定程序默认使用实测 219 × 153 mm 的打印件。** 横向每格 219/10 = 21.9 mm，纵向每格 153/7 ≈ 21.857143 mm。程序保留两个方向的独立格距，以图案中心为原点，统一用于角点三维坐标、位姿求解、视野检查和棋盘碰撞盒。更换打印件后请重新测量。
 
 安装依赖并构建后，在已 source 的终端执行以下无硬件检查。每次新开终端都按 [DRIVER.md](DRIVER.md) 设置系统 ROS、ROS_DOMAIN_ID 和工作区环境。
 
@@ -21,10 +23,21 @@ cd Model_assets/nero_handeye
 cd ~/nero_calib_ws/src/Model_assets/nero_handeye
 python3 -m unittest discover -s tests -v
 python3 checker/smoke_test.py
-python3 -m nero_handeye setup
+# 已有 site.json 时只更新棋盘参数，没有时首次配置
+if [ -f site.json ]; then
+    python3 -m nero_handeye update-board
+else
+    python3 -m nero_handeye setup
+fi
 ```
 
-输入实际图案宽、高、夹爪总开口和基座高于桌面的距离，单位都是 mm。程序用宽/10 与高/7 的均值作为实测格距。两者相差超过 0.2% 时中止，请检查纸张和量具。参数写入本地 `site.json`，不会覆盖旧配置。需要多套配置时在子命令前加 `--config 文件名.json`。棋盘图案与纸板边沿、支撑架不等大，板外支架、立柱、线缆支架、垫高块等均需另加障碍物。使用以 base_link 为基准的轴对齐包围盒，每行输入中心 XYZ 及完整长宽高 6 个数，预留实测误差、安全距离和轨迹跟踪余量。
+`setup` 的宽、高两项直接回车即采用 219、153 mm，其他尺寸可手动输入。再按现场实测值输入夹爪总开口和基座高于工作台的距离，单位均为 mm。两向格距相差超过 0.2% 时中止，请检查纸张和量具。`setup` 不覆盖已有配置。
+
+`update-board` 仅适用于 9×6 内角点。它会在修改前备份 `site.json` 为 `site.json.bak`，已有备份时另加时间戳，保留其他现场参数。配置已匹配时不写文件。其他实测尺寸可用 `python3 -m nero_handeye update-board --width-mm 220 --height-mm 154` 指定。需要多套配置时在子命令前加 `--config 文件名.json`。读取旧版配置优先使用 `measured_pitch_mm`，仅有 `square_mm` 时按等格距处理。
+
+**升级后重新执行 `preview`，核对新计划。** 旧版计划不再接受。新计划和采集生成的 `result.json` 在 `board_geometry` 中记录格距和图案尺寸。历史 `samples.json` 已包含按原尺寸解算的位姿，单独重跑求解器无法修正旧位姿，需使用新几何参数重新采集。
+
+棋盘图案与纸板边沿、支撑架不等大，板外支架、立柱、线缆支架、垫高块等均需另加障碍物。使用以 base_link 为基准的轴对齐包围盒，每行输入中心 XYZ 及完整长宽高 6 个数，预留实测误差、安全距离和轨迹跟踪余量。
 
 默认 ROS 话题为 `/camera/camera/color/image_raw`、`/camera/camera/color/camera_info` 和 `/feedback/{joint_states,motor_status,arm_status}`。配置中 `image` 和 `info` 可改为其他原始彩色话题。若单臂驱动使用命名空间，填写如 `"/nero"`。请用系统 Python，对同一主机上的真实设备采集，禁用仿真时间、回放、虚拟关节发布和其他控制端。
 

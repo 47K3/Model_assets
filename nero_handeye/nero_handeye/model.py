@@ -5,6 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from scipy.spatial.transform import Rotation as Rot
+from .board import outer_corners
 
 NAMES = [f"joint{i}" for i in range(1, 8)]
 
@@ -107,9 +108,7 @@ class Model:
 
 
 def visible(C, frame, pattern):
-    cols, rows, size = pattern
-    outer = np.array([[-1.,-1.,0.],[1.,-1.,0.],[1.,1.,0.],[-1.,1.,0.]])
-    outer *= [size*(cols+1)/2, size*(rows+1)/2, 1]
+    outer = outer_corners(*pattern)
     if np.min(outer @ C[2,:3] + C[2,3]) < 0.13:
         return False
     px = cv2.projectPoints(outer, cv2.Rodrigues(C[:3,:3])[0],

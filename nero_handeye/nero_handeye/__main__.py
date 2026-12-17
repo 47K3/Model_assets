@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from contextlib import closing
 import cv2
 import numpy as np
+from .board import INNER, PRINT_MM, board_info, checked_pitch_mm, half_extents, measured_pitch
 from .camera import Camera
 from .feedback import Feedback
 from .guard import Motion, Scene, check_path, unique
@@ -30,15 +31,12 @@ def read(path):
 def configure():
     print("实测尺寸均填毫米。仅保存参数，不连接设备。")
     print("配套 A4 板为 10×7 格。请测量黑白图案的实际总宽和总高，不包含纸张白边。")
-    sx = float(input("棋盘印刷宽度 mm（设计值 220） > "))/10
-    sy = float(input("棋盘印刷高度 mm（设计值 154） > "))/7
-    if not (20 <= sx <= 24 and 20 <= sy <= 24 and abs(sx-sy) <= 0.002 * min(sx,sy)):
-        raise ValueError("尺寸不符或横纵格距相差超过 0.2%，请复测。若纸张变形，请更换打印件")
+    width = float(input(f"棋盘实测宽度 mm（回车用 {PRINT_MM[0]:g}） > ").strip() or PRINT_MM[0])
+    height = float(input(f"棋盘实测高度 mm（回车用 {PRINT_MM[1]:g}） > ").strip() or PRINT_MM[1])
     cfg = {
-        "inner_cols": 9,
-        "inner_rows": 6,
-        "square_mm": (sx+sy)/2,
-        "measured_pitch_mm": [sx,sy],
+        "inner_cols": INNER[0],
+        "inner_rows": INNER[1],
+        "measured_pitch_mm": measured_pitch(width, height),
         "opening_mm": float(input("两指实际总开口 mm，采集期间保持不动 > ")),
         "base_height_mm": float(input("基座安装面高于工作台的距离 mm，齐平填 0 > ")),
         "boxes_mm": [],
@@ -60,23 +58,56 @@ def validate(cfg):
     c, r = cfg["inner_cols"], cfg["inner_rows"]
     if not all(type(n) is int and 3 <= n <= 50 for n in (c, r)):
         raise ValueError("内角点行列数必须为 3~50 的整数")
-    size, width, height = (float(cfg[k]) for k in ("square_mm","opening_mm","base_height_mm"))
-    if not (1 <= size <= 200 and 0 <= width <= 100 and 0 <= height <= 1000):
+    # Old setup files contain both the measured pair and its average.
+    # Prefer the original measurements. Only scalar-only files need a fallback.
+    if "measured_pitch_mm" in cfg:
+        sx, sy = checked_pitch_mm(cfg["measured_pitch_mm"])
+    else:
+        sx = sy = float(cfg["square_mm"])
+    width, height = (float(cfg[k]) for k in ("opening_mm","base_height_mm"))
+    if not (1 <= sx <= 200 and 1 <= sy <= 200 and 0 <= width <= 100 and 0 <= height <= 1000):
         raise ValueError("请核对方格、夹爪开口、基座高度，均用 mm")
     for b in cfg["boxes_mm"]:
         if len(b)!=6 or not np.isfinite(b).all() or min(b[3:])<=0:
             raise ValueError("障碍物需为 6 个数，后三个全长必须为正")
     if any(not cfg[key].startswith("/") for key in ("image", "info")):
         raise ValueError("相机话题须为绝对名")
-    return c, r, size/1000
+    return c, r, (sx/1000, sy/1000)
+
+
+def show_board(cfg):
+    info = board_info(validate(cfg))
+    w, h = info["pattern_mm"]
+    x, y = info["pitch_mm"]
+    print(f"棋盘图案 {w:g} × {h:g} mm，横向格距 {x:.6f} mm，纵向格距 {y:.6f} mm")
+
+
+def update_board(path, width, height):
+    """Migrate only the board fields. Never replace a previous backup."""
+    cfg = read(path)
+    if (cfg["inner_cols"], cfg["inner_rows"]) != INNER:
+        raise ValueError("更新仅适用于 9×6 内角点的 10×7 格打印件")
+    new = dict(cfg, measured_pitch_mm=measured_pitch(width, height))
+    new.pop("square_mm", None)
+    show_board(new)
+    if cfg == new:
+        print("配置已匹配，无需更改")
+        return
+    backup = path.with_name(path.name + ".bak")
+    if backup.exists():
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        backup = path.with_name(f"{path.name}.{stamp}.bak")
+    with backup.open("xb") as f:
+        f.write(path.read_bytes())
+    save(path, new)
+    print(f"已更新 {path}，原文件保存在 {backup}。请重新 preview。")
 
 
 def obstacles(cfg, board):
     h = float(cfg["base_height_mm"])/1000
     # The base touches the supporting plane. Leave just 2 mm under the mount.
     # A separate inflated box protects the whole printed pattern and its backing.
-    c,r,s = validate(cfg)
-    radius = np.abs(board[:3,:3]) @ np.array([(c+1)*s/2, (r+1)*s/2, 0.0]) + 0.045
+    radius = np.abs(board[:3,:3]) @ half_extents(*validate(cfg)) + 0.045
     boxes = [[0,0,-h-0.102, 3.,3.,0.2], [*board[:3,3], *(2*radius)]]
     boxes += [(np.asarray(b)/1000).tolist() for b in cfg["boxes_mm"]]
     return boxes
@@ -118,6 +149,8 @@ def camera_id(f):
 
 
 def verify_plan(plan, model, cfg, frame, q, C):
+    if plan.get("board_geometry") != board_info(validate(cfg)):
+        raise ValueError("预览未记录当前双轴格距或尺寸已改变，请重新预览")
     if (plan["config"] != cfg or plan["model"] != fingerprint(model)
             or plan["camera"] != camera_id(frame)):
         raise ValueError("配置、模型或相机发生变化，请重新预览")
@@ -161,7 +194,8 @@ def task(args, cfg, folder, node, model, fb, camera):
             raise RuntimeError("起点碰撞，请核对场景 " + scene.last)
         if not active:
             path = route(model,q,C,frame,pattern,scene.clear)
-            plan = dict(config=cfg, model=fingerprint(model), camera=camera_id(frame), seed=q.tolist(),
+            plan = dict(config=cfg, board_geometry=board_info(pattern),
+                        model=fingerprint(model), camera=camera_id(frame), seed=q.tolist(),
                         C=C.tolist(), board=board.tolist(), boxes=boxes, path=path, created=time.time())
             save(folder/"plan.json", plan)
             print(f"仅预览，已找到 {len(path)} 个视角。检查 preview.png、boxes.txt 和 path.csv。")
@@ -219,7 +253,7 @@ def task(args, cfg, folder, node, model, fb, camera):
             return 0
     result = solve(samples)
     result.update(parent_frame="flange_link", child_frame=frame["frame_id"],
-                  camera=camera_id(frame), model=fingerprint(model))
+                  camera=camera_id(frame), model=fingerprint(model), board_geometry=board_info(pattern))
     save(folder/"result.json",result)
     stats = result["check"]
     print("留出集", stats["count"], "组，位置 RMS %.3f mm，最大 %.3f mm，角度 RMS %.3f°" %
@@ -233,14 +267,21 @@ def main():
     parser.add_argument("--config",type=Path,default=Path("site.json"))
     sub = parser.add_subparsers(required=True,dest="command")
     sub.add_parser("setup",help="录入实测参数")
+    update = sub.add_parser("update-board", help="备份现有配置并更新实测棋盘尺寸，不连接设备")
+    update.add_argument("--width-mm", type=float, default=PRINT_MM[0], help="10 格总宽，默认 %(default)g mm")
+    update.add_argument("--height-mm", type=float, default=PRINT_MM[1], help="7 格总高，默认 %(default)g mm")
     sub.add_parser("preview",help="只读预览，不发布控制指令")
     run = sub.add_parser("run",help="低速实机采集，需要已核验计划")
     run.add_argument("plan",type=Path)
     run.add_argument("--execute",action="store_true",required=True)
     run.add_argument("--pilot",action="store_true",help="只试第一段，之后需要重新预览")
     args=parser.parse_args()
+    if args.command == "update-board":
+        update_board(args.config, args.width_mm, args.height_mm)
+        return 0
     if args.command=="setup":
         cfg=configure()
+        show_board(cfg)
         with args.config.open("x",encoding="utf8") as f:
             json.dump(cfg,f,indent=2)
         print("已保存",args.config)
@@ -250,7 +291,7 @@ def main():
     from rclpy.executors import SingleThreadedExecutor
     from ament_index_python.packages import get_package_share_directory
     cfg = read(args.config)
-    validate(cfg)
+    show_board(cfg)
     model = Model(get_package_share_directory("nero_d435_assets"))
     folder = Path("sessions") / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
     folder.mkdir(parents=True,exist_ok=False)

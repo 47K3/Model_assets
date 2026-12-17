@@ -2,6 +2,7 @@
 
 import cv2
 import numpy as np
+from .board import inner_points, outer_corners, pitch_xy
 
 
 def _degrees(a, b):
@@ -32,12 +33,13 @@ def _check_edges(gray, grid):
             raise ValueError("棋盘边缘模糊，请检查对焦、曝光及相机是否停稳")
 
 
-def _choose_order(T, grid, expected):
+def _choose_order(T, grid, expected, pitch_m):
     """Rotate the indexing about the centre. A square board has four choices."""
     if expected is None:
         return T, grid
     quarter = np.array([[0., -1., 0.], [1., 0., 0.], [0., 0., 1.]])
-    turns = range(4) if grid.shape[0] == grid.shape[1] else (0, 2)
+    square = grid.shape[0] == grid.shape[1] and pitch_m[0] == pitch_m[1]
+    turns = range(4) if square else (0, 2)
     variants = [(k, T[:3, :3] @ np.linalg.matrix_power(quarter, k)) for k in turns]
     k, rotation = min(variants, key=lambda pair: _degrees(pair[1], expected[:3, :3]))
     T[:3, :3] = rotation
@@ -71,12 +73,8 @@ def _pose(gray, K, D, cols, rows, square_m, expected):
     if np.linalg.det([grid[0, -1] - grid[0, 0], grid[-1, 0] - grid[0, 0]]) < 0:
         grid = grid[:, ::-1]
     uv = np.ascontiguousarray(grid.reshape(-1, 2))
-    xyz = np.zeros((cols * rows, 3))
-    xyz[:, :2] = (np.indices((rows, cols))[::-1].reshape(2, -1).T
-                  - [(cols - 1) / 2, (rows - 1) / 2]) * square_m
-    # The printed pattern extends one square past the outermost inner corners.
-    outer = np.array([[-1., -1., 0.], [1., -1., 0.], [1., 1., 0.], [-1., 1., 0.]])
-    outer *= [square_m * (cols + 1) / 2, square_m * (rows + 1) / 2, 1.]
+    xyz = inner_points(cols, rows, square_m)
+    outer = outer_corners(cols, rows, square_m)
 
     solutions = []
     # IPPE exposes the second planar solution. Iterative PnP also handles
@@ -117,7 +115,7 @@ def _pose(gray, K, D, cols, rows, square_m, expected):
             np.linalg.norm(other[:3, 3] - best[:3, 3]) > 0.001
         ):
             raise ValueError("平面位姿双解接近，请略微倾斜视角后重试")
-    best, grid = _choose_order(best, grid, expected)
+    best, grid = _choose_order(best, grid, expected, square_m)
     if expected is not None and (
         _degrees(best[:3, :3], expected[:3, :3]) > 25 or
         np.linalg.norm(best[:3, 3] - expected[:3, 3]) > 0.060
@@ -133,6 +131,7 @@ def detect(gray, K, D, cols, rows, square_m, expected=None):
     cols and rows count *inner* corners. K and D describe the input pixels
     (OpenCV pinhole camera, use zero distortion for rectified images).
     The board origin is its centre, +X runs across columns, +Y along rows.
+    square_m accepts a (column pitch, row pitch) pair in metres or a scalar.
     For every view after the first, pass the predicted camera <- board pose
     based on the same reference view to preserve corner numbering. Prediction
     only chooses numbering and checks plausibility. It never fits the pose.
@@ -142,9 +141,9 @@ def detect(gray, K, D, cols, rows, square_m, expected=None):
     D = np.asarray([] if D is None else D, dtype=float).ravel()
     if gray.ndim != 2 or gray.dtype != np.uint8 or min(gray.shape) < 32:
         raise ValueError("需要 uint8 单通道图像")
-    if (not all(isinstance(n, (int, np.integer)) and n >= 3 for n in (cols, rows))
-            or not np.isfinite(square_m) or square_m <= 0):
-        raise ValueError("内角点各方向至少 3 个，格长必须为正数，单位 m")
+    if not all(isinstance(n, (int, np.integer)) and n >= 3 for n in (cols, rows)):
+        raise ValueError("内角点各方向至少 3 个")
+    square_m = pitch_xy(square_m)
     if (K.shape != (3, 3) or not np.isfinite(K).all() or min(K[0, 0], K[1, 1]) <= 0
             or not np.allclose(K[2], [0, 0, 1]) or not np.isfinite(D).all()
             or len(D) not in (0, 4, 5, 8, 12, 14)):

@@ -12,16 +12,19 @@ from nero_handeye.vision import detect
 K = np.array([[810., 0., 480.], [0., 810., 360.], [0., 0., 1.]])
 D = np.zeros(5)
 SQUARE = 0.020
+MEASURED_PITCH = (0.219 / 10, 0.153 / 7)
 
 
-def render(cols=9, rows=6, rot=(0.22, -0.18, 0.09), pos=(0.014, -0.016, 0.48)):
+def render(cols=9, rows=6, rot=(0.22, -0.18, 0.09), pos=(0.014, -0.016, 0.48),
+           outer_m=None):
     """Supersample a finite checkerboard behind a pinhole projection."""
     rv = np.array(rot, dtype=float)
     T = np.eye(4)
     T[:3, :3] = cv2.Rodrigues(rv)[0]
     T[:3, 3] = pos
     points = np.array([[-1., -1., 0.], [1., -1., 0.], [1., 1., 0.], [-1., 1., 0.]])
-    points *= [SQUARE * (cols + 1) / 2, SQUARE * (rows + 1) / 2, 1.]
+    width, height = outer_m or (SQUARE * (cols + 1), SQUARE * (rows + 1))
+    points *= [width / 2, height / 2, 1.]
     projected = cv2.projectPoints(points, rv, T[:3, 3], K, D)[0].reshape(-1, 2)
     tiles = (np.indices((rows + 1, cols + 1)).sum(axis=0) % 2 * 220 + 15).astype(np.uint8)
     board = np.kron(tiles, np.ones((100, 100), dtype=np.uint8))
@@ -31,6 +34,15 @@ def render(cols=9, rows=6, rot=(0.22, -0.18, 0.09), pos=(0.014, -0.016, 0.48)):
     large = cv2.warpPerspective(board, H, (2880, 2160), borderValue=235)
     gray = cv2.resize(large, (960, 720), interpolation=cv2.INTER_AREA)
     return cv2.GaussianBlur(gray, (5, 5), 0.8), T
+
+
+def measured_corners(T):
+    """Project the inner intersections of a 219 by 153 mm printed rectangle."""
+    x = np.linspace(-109.5, 109.5, 11)[1:-1]
+    y = np.linspace(-76.5, 76.5, 8)[1:-1]
+    xy = np.stack(np.meshgrid(x, y), axis=-1).reshape(-1, 2)
+    xyz = np.column_stack((xy, np.zeros(len(xy)))) / 1000
+    return cv2.projectPoints(xyz, T[:3, :3], T[:3, 3], K, D)[0].reshape(-1, 2)
 
 
 class BoardTests(unittest.TestCase):
@@ -49,6 +61,25 @@ class BoardTests(unittest.TestCase):
             second = detect(gray, K, D, 9, 6, SQUARE, T)
         np.testing.assert_allclose(second["corners"], first["corners"], atol=0.002)
         np.testing.assert_allclose(second["T_camera_board"], T, atol=0.006)
+
+    def test_measured_rectangle_pose_and_numbering(self):
+        gray, T = render(outer_m=(0.219, 0.153))
+        result = detect(gray, K, D, 9, 6, MEASURED_PITCH, T)
+        np.testing.assert_allclose(result["corners"], measured_corners(T), atol=0.5)
+        np.testing.assert_allclose(result["T_camera_board"][:3, :3], T[:3, :3], atol=0.006)
+        np.testing.assert_allclose(result["T_camera_board"][:3, 3], T[:3, 3], atol=0.001)
+
+    def test_measured_pitches_are_not_averaged(self):
+        gray, T = render(outer_m=(0.219, 0.153))
+        projected = measured_corners(T)
+        raw = projected[::-1].astype(np.float32).reshape(-1, 1, 2)
+        # Exact reversed detections isolate PnP and numbering from image noise.
+        with patch.object(cv2, "findChessboardCornersSB", return_value=(True, raw)), \
+                patch.object(cv2, "cornerSubPix", return_value=raw):
+            result = detect(gray, K, D, 9, 6, MEASURED_PITCH, T)
+        self.assertLess(result["reproj_px"], 0.0001)
+        np.testing.assert_allclose(result["corners"], projected, atol=0.0001, rtol=0)
+        np.testing.assert_allclose(result["T_camera_board"], T, atol=1e-6, rtol=0)
 
     def test_near_normal_and_square(self):
         gray, T = render(7, 7, rot=(0., 0., 0.), pos=(0., 0., 0.48))
