@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>nero_handeye_checker</name>
+  <version>0.1.0</version>
+  <description>Offline whole-robot collision queries for the Nero D435 hand-eye setup.</description>
+  <maintainer email="maintainer@example.invalid">Nero hand-eye project</maintainer>
+  <license>NOASSERTION</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>moveit_core</depend>
+  <depend>geometric_shapes</depend>
+  <depend>srdfdom</depend>
+  <depend>urdfdom</depend>
+  <exec_depend>nero_d435_assets</exec_depend>
+  <test_depend>ament_index_python</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
