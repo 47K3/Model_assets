@@ -2,8 +2,8 @@ Nero 与 D435 本地模型验收包
 
 当前状态
 已按用户选择，使用参考仓库的 D435 支架适配 Nero；原圆形连接件单独归档。
-本包是待用户验收的名义 CAD 装配。未上传、未提交、未推送任何仓库。
-本次没有连接机械臂、相机或启动硬件驱动。
+本包保留名义 CAD 装配，另提供腕部 D435 实测 RGB 标定数据。
+config/camera_calibration.json 为本次定版，使用范围和复测记录见 README.md 与 VALIDATION.md。
 
 建议先查看
 validation/nero_d435_wrist_review.png：实际 URDF 渲染的腕部装配。
@@ -27,8 +27,8 @@ D435 与支架沿用参考模型的背部 45 mm 双 M3 孔 B 排名义装配关�
 Nero 本体、关节限位和夹爪 TCP 均保留当前官方版本，没有为避让而移动夹爪。
 
 装配尺寸、螺钉规格、接触公差仍须实物核对；孔径不同不能直接推定螺纹规格。
-CAD 安装变换不是手眼标定。接入实机后需由 RealSense 提供工厂内参/流间外参，
-再标定腕部至相机的实际变换，不能直接复制参考 Piper 的手眼结果。
+离线定位需配套使用 RGB 内参、畸变、七轴补偿和手眼矩阵。采集在手动设零前完成。
+设零后未验证绝对精度，不用于自动执行。深度流仍需使用对应设备的参数。
 
 文件用途
 URDF / ROS 2 / RViz
@@ -147,8 +147,7 @@ validate.py --physics --usd：分别增加 MuJoCo/SDF 及 OpenUSD 的数值校�
 tools/convert_native.py 与 tools/faceted_step.py：复现归档圆件的转换。
 SHA256SUMS 和 asset_manifest.json 记录本地验收版本。
 
-验收后上传
+装配验收与许可
 请先核对预览、安装面、孔位、相机朝向、夹爪开合间隙和目标软件导入效果。
-用户明确验收后再整理上传范围；当前没有进行仓库写操作。
 许可证和来源保存在 licenses/ 与 provenance/。参考仓库原许可证及声明完整保留。
 用户原始 CAD 的再分发许可未被推定为 MIT 或 Apache。

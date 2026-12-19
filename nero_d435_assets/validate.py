@@ -43,6 +43,7 @@ def static(skip_hashes=False):
                 'licenses/D435_APACHE_2_LICENSE.txt', 'licenses/reference_project/NOTICE.txt']
     for name in required:
         local_file(ROOT / name)
+    manifest = json.loads((ROOT / 'asset_manifest.json').read_text())
     hashed = 0
     if not skip_hashes:
         for line in (ROOT / 'SHA256SUMS').read_text().splitlines():
@@ -51,13 +52,29 @@ def static(skip_hashes=False):
             check(hashlib.sha256(target.read_bytes()).hexdigest() == digest, f'Hash mismatch: {name}')
             hashed += 1
         check(hashed > 0, 'Empty SHA256 inventory')
-        manifest = json.loads((ROOT / 'asset_manifest.json').read_text())
         for item in manifest['files']:
             target = local_file(ROOT / item['path'])
             check(target.stat().st_size == item['bytes'], f'Manifest size mismatch: {item["path"]}')
             check(hashlib.sha256(target.read_bytes()).hexdigest() == item['sha256'], f'Manifest hash mismatch: {item["path"]}')
     robot = E.parse(ROOT / 'urdf/nero_d435.urdf').getroot()
     links, joints, children = metadata(robot)
+    calibration = json.loads(local_file(ROOT / manifest['entries']['camera_calibration']).read_text())
+    for key in ('base_frame', 'flange_frame', 'camera_frame'):
+        check(calibration[key] in links, f'Unknown calibration frame: {key}')
+    source = calibration['provenance']
+    check(source['urdf'] == manifest['entries']['ros2'], 'Wrong calibration model')
+    if not skip_hashes:
+        check(hashlib.sha256(local_file(ROOT / source['urdf']).read_bytes()).hexdigest() == source['urdf_sha256'],
+              'Calibration was fitted to a different URDF')
+    correction = calibration['joint_compensation']
+    check(correction['joint_names'] == [f'joint{i}' for i in range(1, 8)], 'Wrong calibration joint order')
+    for key in ('center_rad', 'bias_deg', 'slope_percent'):
+        check(len(correction[key]) == 7 and all(map(math.isfinite, correction[key])), f'Invalid {key}')
+    camera = calibration['camera']
+    for matrix, n in [(camera['K'], 3), (calibration['T_flange_camera'], 4)]:
+        check(len(matrix) == n and all(len(row) == n and all(map(math.isfinite, row)) for row in matrix)
+              and matrix[-1] == [0] * (n - 1) + [1], f'Invalid {n}x{n} calibration matrix')
+    check(len(camera['D']) == 5 and all(map(math.isfinite, camera['D'])), 'Invalid RGB distortion')
     check(len(children) == len(joints) == len(links) - 1, 'Invalid URDF tree')
     check(set(links) - set(children) == {'world'}, 'Wrong URDF root')
     moving = [j for j in joints if j.get('type') != 'fixed']
@@ -110,7 +127,8 @@ def static(skip_hashes=False):
     return robot, {'static': 'PASS', 'hashes': 'SKIPPED_FOR_MAINTENANCE' if skip_hashes else 'PASS',
                    'files_hashed': hashed, 'local_resource_references': references, 'links': len(links),
                    'physical_joints': 9, 'independent_commands': 8, 'default_pose': 'nero_home',
-                   'publication_status': 'LOCAL_ONLY_USER_ACCEPTANCE_PENDING'}
+                   'camera_calibration': calibration['calibration_id'],
+                   'publication_status': manifest['publication_status']}
 
 
 def numerical_helpers():

@@ -2,7 +2,7 @@
 
 固定基座 Nero 七轴机械臂、双指夹爪、适配支架和一台腕部 D435。默认采用官方 `home`：七个臂关节为零、夹爪闭合。
 
-本包覆盖参考仓库的五类模型资产。Gazebo Sim、Isaac Sim 和 Isaac Lab 仍需在对应引擎中验收；控制器、训练环境、真实硬件驱动和手眼标定由使用项目接入。
+本包覆盖五类模型资产，并提供 [Nero 腕部 D435 的最终标定数据](config/camera_calibration.json)。Gazebo Sim、Isaac Sim 和 Isaac Lab 仍需在对应引擎中验收。控制器、训练环境和真实硬件驱动由使用项目接入。
 
 ![Nero 与 D435 的 MuJoCo 实际渲染](preview.png)
 
@@ -75,6 +75,24 @@ gz sim gazebo/preview.sdf
 - 相机坐标包括本体、camera link、颜色/深度及光学 frame。固定名义变换见 `config/camera_extrinsics_nominal.json`。
 
 SDF 具备 RGB-D 传感器定义，USD 具备相机 prim，MuJoCo 具备模拟相机。RGB-D render products、ROS bridge、点云到抓取网络的数据接口仍需接入。各引擎的通用投影参数不是 D435 工厂内参，也未进行跨引擎成像标定。
+
+## 腕部 RGB 标定
+
+本次定版为 [`nero_d435_20261219_v1`](config/camera_calibration.json)，方法为 `fixed_center_affine`。在 `asset_manifest.json` 中通过 `entries.camera_calibration` 读取。适用于采集时这套 Nero、支架和 D435 的 1280 × 720 彩色图像离线定位。
+
+**同一文件中的内参、畸变、关节补偿和手眼矩阵必须配套使用。** 原始彩色像素使用 `camera.K` 和 OpenCV 顺序的 `camera.D`（k1、k2、p1、p2、k3）。已去畸变的图像不要再次应用畸变。深度光学坐标下的点需要先用对应设备的流间外参转换到彩色光学坐标系。
+
+计算时按 `joint1` 至 `joint7` 排列同一时刻的反馈角 `q`（弧度）。以 `joint_compensation` 中的固定训练均值为中心，逐轴计算。下式中 `FK` 取本包 URDF 从 `base_link` 到 `flange_link` 的正运动学，矩阵左乘齐次列向量，平移单位为米。
+
+```text
+q_eff = q + radians(bias_deg) + (q - center_rad) * slope_percent / 100
+T_base_camera = FK(q_eff) @ T_flange_camera
+p_base = T_base_camera @ p_color_optical
+```
+
+`T_flange_camera` 将 `nero_camera_color_optical_frame` 下的点变换到 `flange_link`。请勿再叠加名义相机 TF。补偿只用于上述计算，不能作为控制器零偏或关节指令。仿真与碰撞模型继续使用 [URDF 名义几何](config/camera_extrinsics_nominal.json)。
+
+所有采集都在 2026-12-19 手动设零之前完成。设零后的基座坐标精度和实际抓取落点尚未验证，自动执行标志为关闭。[验证记录](VALIDATION.md#腕部-rgb-标定复测)列出了相对误差和适用范围。
 
 ## 装配与来源
 

@@ -1,7 +1,7 @@
 {
   "name": "nero_d435_assets",
   "version": "0.1.4-local-review",
-  "publication_status": "LOCAL_ONLY_USER_ACCEPTANCE_PENDING",
+  "publication_status": "HARDWARE_ACCEPTANCE_PENDING",
   "assembly_status": "NOMINAL_REFERENCE_BRACKET_FIT_PENDING_USER_ACCEPTANCE",
   "conversion_status": "MULTI_SIM_FILES_GENERATED_ROUND_CONNECTOR_ARCHIVED",
   "hardware_connected": false,
@@ -15,7 +15,7 @@
   },
   "not_passed": [
     "hardware mounting and screw fit",
-    "physical hand-eye calibration",
+    "hand-eye consistency and absolute accuracy after joint re-zeroing",
     "Isaac Sim PhysX runtime",
     "Isaac Lab runtime",
     "Gazebo Sim runtime"
@@ -27,7 +27,8 @@
     "gazebo_sim": "gazebo/model.sdf",
     "gazebo_classic": "gazebo_classic/nero_d435.preview.sdf",
     "isaac_sim": "isaac_sim/nero_d435.usd",
-    "isaac_lab": "isaac_lab/model_cfg.py"
+    "isaac_lab": "isaac_lab/model_cfg.py",
+    "camera_calibration": "config/camera_calibration.json"
   },
   "files": [
     {
@@ -37,18 +38,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 6424,
-      "sha256": "82fbbe8eccd5758bab097cc3f188d6b2a6f5997a9ae255fb88df500b0f637a2d"
+      "bytes": 8120,
+      "sha256": "6f09e9eeb7733490ef7239929dd1487618017c5ea9ecf7f9d299d9ff828c5fcd"
     },
     {
       "path": "README.txt",
-      "bytes": 10598,
-      "sha256": "0a4982353c1a90ee325414caebb29b09bd7f31173f13197dabf1886c106051ac"
+      "bytes": 10577,
+      "sha256": "7674f1cd2db3163bede71e8ba0fc9f4827204c3166d4d8761835c66f101ed642"
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 3064,
-      "sha256": "18b46b080a011d5faca60b68aba00c186484e0be08f0639289fc8d98f409b1ce"
+      "bytes": 4311,
+      "sha256": "ef067ebb508faa222ac6ab75b924c411accd9e76bbb7adfb863d095ec9273f83"
     },
     {
       "path": "archived_parts/round_connector/cad/connector.cadir.fidelity.json",
@@ -219,6 +220,11 @@
       "path": "assembly_input.json",
       "bytes": 2795,
       "sha256": "b65ac15d7aa1eda5f01445997a0e6a3b135405b4bec740a2421b7307891ac89d"
+    },
+    {
+      "path": "config/camera_calibration.json",
+      "bytes": 4201,
+      "sha256": "db737c9fc6737d46d36573338630d3b93dead66d2c86f1a0acf6a7a2817f456b"
     },
     {
       "path": "config/camera_extrinsics_nominal.json",
@@ -1142,8 +1148,8 @@
     },
     {
       "path": "tools/finalize.py",
-      "bytes": 2001,
-      "sha256": "ef6b6ae651b703dfced5872462f9de2aa1c7ea9d485a8e567aa01b1cae7cb7b3"
+      "bytes": 2110,
+      "sha256": "19eb1b4ebbd752e4d95703239796f74e29f234949fa51814af941874983d8d90"
     },
     {
       "path": "tools/process_mount_collision.py",
@@ -1177,8 +1183,8 @@
     },
     {
       "path": "validate.py",
-      "bytes": 16627,
-      "sha256": "550bc0f61663969db6bf35e4c74d1e5fbdd188ac57b7c63aa15e1d7c8fc7ae81"
+      "bytes": 17988,
+      "sha256": "031cadf346a73c59a6c37401ed267d08b3d87830720fd59696d1843a7b109834"
     },
     {
       "path": "validation/actual_intersection.stl",
@@ -1292,8 +1298,8 @@
     },
     {
       "path": "文件用途分类.csv",
-      "bytes": 1644,
-      "sha256": "7e9242ffe1dabf3f98487ef3516fb6b3633586f5f62b68c25c3b325dfdbfdb6d"
+      "bytes": 1831,
+      "sha256": "560318bc0afa3721015a0f8afd8f75acd25c62fe57a311f9d17cc67e0926d39e"
     }
   ]
 }
