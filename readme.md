@@ -6,7 +6,7 @@
 | [Piper 六轴机械臂与双指夹爪](piper_d435_assets/README.md) | 固定 | 机械臂 6 + 夹爪 2 | 腕部 1 台 |
 | [Go2 四足机器人搭载 Piper](go2_piper_d435_assets/README.md) | 浮动 | 四足 12 + 机械臂 6 + 夹爪 2 | 头部、腕部各 1 台 |
 
-**Nero 腕部 RGB 标定**　[定版参数](nero_d435_assets/config/camera_calibration.json) · [使用方法](nero_d435_assets/README.md#腕部-rgb-标定) · [精度记录](nero_d435_assets/VALIDATION.md#腕部-rgb-标定复测) · [采集工具](nero_handeye/README.md)
+**Nero 腕部 RGB 标定**　[直接使用（独立目录）](nero_d435_calibration/) · [定版参数](nero_d435_assets/config/camera_calibration.json) · [使用方法](nero_d435_assets/README.md#腕部-rgb-标定) · [精度记录](nero_d435_assets/VALIDATION.md#腕部-rgb-标定复测) · [采集工具](nero_handeye/README.md)
 
 经三轮标定与联合补偿，`nero_d435_20261219_v1` 是这套 Nero、支架和 D435 在现有条件下取得的最高精度版本，适用于手动设零前采集的 1280 × 720 彩色图像离线定位。
 

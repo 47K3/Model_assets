@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="nero_base_to_flange">
+  <!-- Kinematics only. Derived from nero_d435_assets/urdf/nero_d435.ros.urdf. See NERO_MIT_LICENSE.txt. -->
+  <link name="base_link" />
+  <link name="link1" />
+  <joint name="joint1" type="revolute">
+    <origin rpy="0 0 0" xyz="0 0 0.138" />
+    <parent link="base_link" />
+    <child link="link1" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-2.70526" upper="2.70526" velocity="5" />
+  </joint>
+  <link name="link2" />
+  <joint name="joint2" type="revolute">
+    <origin rpy="1.5707963  3.1415926 0" xyz="0 0 0" />
+    <parent link="link1" />
+    <child link="link2" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-1.74" upper="1.74" velocity="5" />
+  </joint>
+  <link name="link3" />
+  <joint name="joint3" type="revolute">
+    <origin rpy="-1.5707963  0 3.1415926926" xyz="0 -0.31 0" />
+    <parent link="link2" />
+    <child link="link3" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-2.75" upper="2.75" velocity="5" />
+  </joint>
+  <link name="link4" />
+  <joint name="joint4" type="revolute">
+    <origin rpy="-1.5707963  0 3.1415926926" xyz="0 0 0" />
+    <parent link="link3" />
+    <child link="link4" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-1.01" upper="2.14" velocity="5" />
+  </joint>
+  <link name="link5" />
+  <joint name="joint5" type="revolute">
+    <origin rpy="1.5707963  -1.5707963  0" xyz="0 -0.27001 0" />
+    <parent link="link4" />
+    <child link="link5" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-2.75" upper="2.75" velocity="5" />
+  </joint>
+  <link name="link6" />
+  <joint name="joint6" type="revolute">
+    <origin rpy="1.5707963  -1.5707963  0" xyz="0 0 0" />
+    <parent link="link5" />
+    <child link="link6" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-0.7330383" upper="0.8726646" velocity="5" />
+  </joint>
+  <link name="link7" />
+  <joint name="joint7" type="revolute">
+    <origin rpy="1.5707963 0 0" xyz="0 -0.0235 0" />
+    <parent link="link6" />
+    <child link="link7" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" lower="-1.5707963" upper="1.5707963" velocity="5" />
+  </joint>
+  <link name="flange_link" />
+  <joint name="flange_joint" type="fixed">
+    <origin rpy="-1.5708 0 -1.5708" xyz="0.031 0 -0.0235" />
+    <parent link="link7" />
+    <child link="flange_link" />
+  </joint>
+</robot>
