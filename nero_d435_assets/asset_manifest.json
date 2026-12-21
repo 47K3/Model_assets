@@ -38,18 +38,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 8120,
-      "sha256": "6f09e9eeb7733490ef7239929dd1487618017c5ea9ecf7f9d299d9ff828c5fcd"
+      "bytes": 4377,
+      "sha256": "d359e4372c5de18a823572c7280c0cfd41e7535c388b93b24c0a00a064205ede"
     },
     {
       "path": "README.txt",
-      "bytes": 10577,
-      "sha256": "7674f1cd2db3163bede71e8ba0fc9f4827204c3166d4d8761835c66f101ed642"
+      "bytes": 4245,
+      "sha256": "a4a3ef5b350178e3403d98f4da27eb0a922bc8dfe091887f11afabd4361b5f7a"
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 4311,
-      "sha256": "ef067ebb508faa222ac6ab75b924c411accd9e76bbb7adfb863d095ec9273f83"
+      "bytes": 2623,
+      "sha256": "347c231d748dfa136ee95a8014adf9f2e518afdab60f2bd6fd17dbb80913c137"
     },
     {
       "path": "archived_parts/round_connector/cad/connector.cadir.fidelity.json",
@@ -1298,8 +1298,8 @@
     },
     {
       "path": "文件用途分类.csv",
-      "bytes": 1831,
-      "sha256": "560318bc0afa3721015a0f8afd8f75acd25c62fe57a311f9d17cc67e0926d39e"
+      "bytes": 1859,
+      "sha256": "dd8bb5842b7c219da46e651925b7de2d17eb8b30e931d0ab9bcfc11fa07ffb47"
     }
   ]
 }

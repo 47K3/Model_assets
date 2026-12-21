@@ -1,55 +1,27 @@
-# Model_assets：Go2 / Piper / D435 模型资产
+# Model_assets · Nero、Piper 与 Go2 模型资产
 
-本仓库提供两套可独立复制、使用的机器人模型资产，包含网格、模型描述、相机安装坐标、预览图和校验工具。
+| 模型与文档 | 基座 | 活动关节 | D435 |
+| --- | --- | --- | --- |
+| [Nero 七轴机械臂与双指夹爪](nero_d435_assets/README.md) | 固定 | 机械臂 7 + 夹爪 2 | 腕部 1 台 |
+| [Piper 六轴机械臂与双指夹爪](piper_d435_assets/README.md) | 固定 | 机械臂 6 + 夹爪 2 | 腕部 1 台 |
+| [Go2 四足机器人搭载 Piper](go2_piper_d435_assets/README.md) | 浮动 | 四足 12 + 机械臂 6 + 夹爪 2 | 头部、腕部各 1 台 |
 
-| 资产目录 | 模型组成 | 基座形式 | 活动关节 | D435 数量 |
-| --- | --- | --- | --- | --- |
-| `go2_piper_d435_assets` | Go2 四足机器人 + Piper 六轴机械臂 + 双指夹爪 + 腕部连接件 | 浮动基座 | 20：四足 12 + 机械臂 6 + 夹爪 2 | 2：头部、腕部 |
-| `piper_d435_assets` | Piper 六轴机械臂 + 双指夹爪 + 腕部连接件 | 固定底座 | 8：机械臂 6 + 夹爪 2 | 1：腕部 |
+**Nero 腕部 RGB 标定**　[定版参数](nero_d435_assets/config/camera_calibration.json) · [使用方法](nero_d435_assets/README.md#腕部-rgb-标定) · [精度记录](nero_d435_assets/VALIDATION.md#腕部-rgb-标定复测) · [采集工具](nero_handeye/README.md)
 
-两套资产均包含 URDF、MuJoCo MJCF、Gazebo SDF、Isaac Sim USD 和 Isaac Lab 配置参考。资产为描述文件和几何资源；站立、抓取、真实硬件驱动及 ROS 2 控制器需由使用项目接入。
+经三轮标定与联合补偿，`nero_d435_20261219_v1` 是这套 Nero、支架和 D435 在现有条件下取得的最高精度版本，适用于手动设零前采集的 1280 × 720 彩色图像离线定位。
 
 ## 1. 克隆仓库
 
 ```bash
-git clone https://github.com/JJLin00001/Model_assets.git
+git clone https://github.com/47K3/Model_assets.git
 cd Model_assets
 ```
 
-后续示例默认仓库克隆在 `~/Model_assets`。如果使用其他位置，请把命令中的 `~/Model_assets` 替换为实际路径。
-
-```text
-Model_assets/
-├── readme.md
-├── go2_piper_d435_assets/
-└── piper_d435_assets/
-```
-
-每套资产目录包含：
-
-```text
-<asset_package>/
-├── CMakeLists.txt             # ROS 2 ament_cmake 安装配置
-├── package.xml               # ROS 2 包信息
-├── urdf/                     # 相对网格路径版与 package:// 路径版 URDF
-├── meshes/                   # 包内网格及来源网格
-├── mujoco/                   # 机器人 MJCF 与带地面场景
-├── gazebo/                   # 模型 SDF 与静态预览 world
-├── isaac_sim/                # 自包含 USD、Isaac Lab 配置参考
-├── model.config              # Gazebo 模型入口
-├── README.md                 # 对应资产的详细说明
-├── preview.png               # MuJoCo 实际渲染预览
-├── validate.py               # 文件、资源与模型校验脚本
-├── VALIDATION.md             # 已完成的验证及范围
-├── joint_metadata.json       # 关节限位、夹爪约定
-├── asset_manifest.json       # 来源记录
-├── SHA256SUMS                # 文件校验哈希
-└── licenses/                 # 上游许可证与来源说明
-```
+下文第 2–11 节以 `~/Model_assets` 为例，介绍 **Piper 与 Go2 + Piper** 两套模型的使用方法。Nero 的 ROS 2 Humble、MuJoCo 与其他仿真入口见 [Nero 模型说明](nero_d435_assets/README.md#模型入口)。
 
 ## 2. 适配环境与验证范围
 
-当前开发机器为 **Ubuntu 24.04.3 LTS**，安装 **ROS 2 Jazzy**。各格式的验证范围如下，不能将格式可读取等同于完整仿真验收。
+Piper 与 Go2 + Piper 的验证环境为 Ubuntu 24.04.3 LTS 和 ROS 2 Jazzy。
 
 | 使用方式 | 环境 / 依赖 | 已验证范围 |
 | --- | --- | --- |
