@@ -27,14 +27,21 @@ class CalibrationTests(unittest.TestCase):
     def test_release_data(self):
         # Normalize Git's optional line-ending conversion on Windows.
         for name, expected in [
-            ("camera_calibration.json", "b21a825782b08d647ee1673f10389d9f36286d41e2f0dd23dd2bd5861204caec"),
+            ("camera_calibration.json", "9bdd90009b13246ec3cc752b577ed17d7e2ee4556739f6a4275e4c548bcd0579"),
             ("base_to_flange.urdf", "605db4afeb7eb863f0f04dfae6b4f921c721ec6da0205290c165c8a5182a9749"),
         ]:
             data = (HERE / name).read_bytes().replace(b"\r\n", b"\n")
             self.assertEqual(hashlib.sha256(data).hexdigest(), expected)
         cfg = cal.load_calibration()
         self.assertFalse(cfg["automatic_execution_allowed"])
-        self.assertFalse(cfg["post_rezero_verified"])
+        self.assertIs(cfg["post_rezero_verified"], True)
+        self.assertIs(cfg["hand_eye_validated"], True)
+        record = cfg["calibration_acceptance"]
+        self.assertEqual(record["status"], "accepted")
+        self.assertEqual(record["basis"], "user_declaration")
+        self.assertEqual(record["calibration_id"], cfg["calibration_id"])
+        self.assertEqual(record["use"], cfg["use"])
+        self.assertEqual(record["scope"], ["post_rezero", "hand_eye"])
         self.assertFalse(cfg["absolute_accuracy_verified"])
         self.assertIsNone(cfg["validation"]["consistency_pass"])
         self.assertEqual(cfg["validation"]["evaluation_mode"], "report_only")
@@ -54,6 +61,7 @@ class CalibrationTests(unittest.TestCase):
             self.skipTest("Optional replay dependencies are not installed")
         result = replay()
         expected = cal.load_calibration()["validation"]["post_rezero_recheck"]
+        self.assertEqual(result["calibration_acceptance"], cal.load_calibration()["calibration_acceptance"])
         self.assertIsNone(result["consistency_pass"])
         self.assertEqual(result["observed_frames"], 85)
         self.assertEqual([r["view"] for r in result["per_view"]], list(range(2, 15)))
@@ -75,6 +83,10 @@ class CalibrationTests(unittest.TestCase):
             res = json.loads(subprocess.check_output(command + args, cwd=directory))
             self.assert_xyz(res["point_base_m"], cal.pixel_to_base(Q, 800, 420, 0.4))
             self.assertEqual(res["package_version"], cal.__version__)
+            self.assertEqual(res["calibration_acceptance"], cal.load_calibration()["calibration_acceptance"])
+            self.assertIs(res["post_rezero_verified"], True)
+            self.assertIs(res["hand_eye_validated"], True)
+            self.assertIs(res["absolute_accuracy_verified"], False)
             self.assertFalse(res["automatic_execution_allowed"])
 
     def test_camera_pose_and_point(self):

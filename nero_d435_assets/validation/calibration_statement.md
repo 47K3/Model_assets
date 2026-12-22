@@ -1,6 +1,15 @@
 # Nero 腕部 D435 标定精度声明
 
-本声明适用于 [v1.0.0 正式版](https://github.com/47K3/Model_assets/releases/tag/nero-d435-calibration-v1.0.0) 中的 [`nero_d435_20261219_v1` 标定参数](../config/camera_calibration.json)。2026 年 12 月 22 日，在同一套 Nero、腕部支架和 D435 上，用 1280 × 720 原始彩色图像与同步七轴反馈做了两次静止观测，每次 30 帧。棋盘黑白图案实测为 219 × 153 mm，量距不含白纸留边。
+**设零后标定、手眼标定均已通过项目验收。** 使用者于 2026 年 12 月 22 日明确确认接受本套设备的 RGB 标定结果。v1.0.1 在 v1.0.0 的数值参数上新增验收记录。
+
+| 配置项 | 记录 | 含义 |
+| --- | --- | --- |
+| `calibration_acceptance.status` | `accepted` | 使用者确认通过，依据为 `user_declaration` |
+| `post_rezero_verified`、`hand_eye_validated` | 均为 `true` | 已接受设零后复测和手眼标定结果 |
+| `validation.consistency_pass` | `null` | 复测按 `report_only` 记录，无固定阈值判定 |
+| `absolute_accuracy_verified`、`automatic_execution_allowed` | 均为 `false` | 未独立测定同一点的三维绝对误差，不授权自动执行 |
+
+本声明适用于 [v1.0.1 正式版](https://github.com/47K3/Model_assets/releases/tag/nero-d435-calibration-v1.0.1) 中的 [`nero_d435_20261219_v1` 标定参数](../config/camera_calibration.json)。2026 年 12 月 22 日，在同一套 Nero、腕部支架和 D435 上，用 1280 × 720 原始彩色图像与同步七轴反馈做了两次静止观测，每次 30 帧。棋盘黑白图案实测为 219 × 153 mm，量距不含白纸留边。
 
 **两次摆放的读数不能合并为同一点的三维绝对误差。** 下表中的差值只描述本次现场对照。它们没有给出整个工作空间的精度上限，也不能保证实际夹爪落点。
 

@@ -4,10 +4,22 @@
   "method": "fixed_center_affine",
   "use": "offline_rgb_localization",
   "automatic_execution_allowed": false,
-  "hand_eye_validated": false,
+  "hand_eye_validated": true,
   "absolute_accuracy_verified": false,
   "joint_zero_reference": "before_manual_rezero_20261219",
-  "post_rezero_verified": false,
+  "post_rezero_verified": true,
+  "calibration_acceptance": {
+    "status": "accepted",
+    "basis": "user_declaration",
+    "date": "2026-12-22",
+    "scope": [
+      "post_rezero",
+      "hand_eye"
+    ],
+    "use": "offline_rgb_localization",
+    "calibration_id": "nero_d435_20261219_v1",
+    "source_config_sha256": "b21a825782b08d647ee1673f10389d9f36286d41e2f0dd23dd2bd5861204caec"
+  },
   "convention": "T_A_B maps column vectors from B into A. Translation in metres. Use K, D, joint compensation and T_flange_camera together.",
   "base_frame": "base_link",
   "flange_frame": "flange_link",

@@ -7,6 +7,7 @@ def main():
     manifest={'name':'nero_d435_assets','version':'0.1.4-local-review','publication_status':'HARDWARE_ACCEPTANCE_PENDING',
               'assembly_status':'NOMINAL_REFERENCE_BRACKET_FIT_PENDING_USER_ACCEPTANCE','conversion_status':'MULTI_SIM_FILES_GENERATED_ROUND_CONNECTOR_ARCHIVED',
               'hardware_connected':False,'kinematic_base':'new official Nero 7 arm joints plus 2 physical fingers',
+              'calibration_acceptance':json.loads((ROOT/'config/camera_calibration.json').read_text())['calibration_acceptance'],
               'default_pose':json.loads((ROOT/'joint_metadata.json').read_text())['default_pose'],
               'units':{'simulation':'meter','URDF_MJCF_SDF_angles':'radian','USD_angular_limits':'degree','source_cad_and_step':'millimeter'},
               'not_passed':['hardware mounting and screw fit','absolute accuracy and grasp placement after joint re-zeroing','Isaac Sim PhysX runtime','Isaac Lab runtime','Gazebo Sim runtime'],

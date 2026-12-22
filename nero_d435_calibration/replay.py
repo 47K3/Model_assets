@@ -63,9 +63,14 @@ def replay():
     centers, rotations = np.array(centers), np.array(rotations)
     delta = np.linalg.norm(centers[2:15] - centers[1], axis=1)
     angle = np.degrees(Rotation.from_matrix(rotations[2:15] @ rotations[1].T).magnitude())
-    return dict(calibration_id=CFG['calibration_id'], evaluation_mode='report_only',
-                consistency_pass=None, automatic_execution_allowed=False,
-                absolute_accuracy_verified=False,
+    return dict(calibration_id=CFG['calibration_id'],
+                calibration_acceptance=CFG['calibration_acceptance'],
+                post_rezero_verified=CFG['post_rezero_verified'],
+                hand_eye_validated=CFG['hand_eye_validated'],
+                evaluation_mode=CFG['validation']['evaluation_mode'],
+                consistency_pass=CFG['validation']['consistency_pass'],
+                automatic_execution_allowed=CFG['automatic_execution_allowed'],
+                absolute_accuracy_verified=CFG['absolute_accuracy_verified'],
                 observed_frames=len(px), reprojection_rms_px=rms(px),
                 rms_mm=rms(delta), max_mm=float(max(delta)), rms_deg=rms(angle),
                 return_mm=float(np.linalg.norm(centers[15]-centers[1])),

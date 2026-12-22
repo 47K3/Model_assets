@@ -4,15 +4,19 @@
 
 ## 腕部 RGB 标定
 
-[**下载标定包 v1.0.0 正式版**](https://github.com/47K3/Model_assets/releases/download/nero-d435-calibration-v1.0.0/nero_d435_calibration-1.0.0.zip) · [**定版参数 `nero_d435_20261219_v1`**](config/camera_calibration.json)
+[**下载标定包 v1.0.1 正式版**](https://github.com/47K3/Model_assets/releases/download/nero-d435-calibration-v1.0.1/nero_d435_calibration-1.0.1.zip) · [**定版参数 `nero_d435_20261219_v1`**](config/camera_calibration.json)
 
-本版采用这套 Nero、支架和 D435 的三轮标定与联合补偿结果。在下载目录运行 `python3 nero_d435_calibration-1.0.0.zip --demo` 即可查看示例，无需解压、安装 ROS 或运行标定检验。
+**设零后标定和手眼标定已通过项目验收。** 使用者于 2026 年 12 月 22 日确认。v1.0.1 新增可直接读取的验收记录，v1.0.0 的标定数值保持不变。[查看验收范围](validation/calibration_statement.md)
+
+程序可从配置文件或 [资产清单](asset_manifest.json) 读取 `calibration_acceptance.status = "accepted"`。清单中的 `HARDWARE_ACCEPTANCE_PENDING` 描述整机装配与运行验证进度，与上述两项标定验收分开记录。
+
+本版采用这套 Nero、支架和 D435 的三轮标定与联合补偿结果。在下载目录运行 `python3 nero_d435_calibration-1.0.1.zip --demo` 即可查看示例，无需解压、安装 ROS 或运行标定检验。
 
 手动设零前后的固定棋盘跨视角位置均方根误差（RMS）分别为 **2.113 mm** 和 **2.223 mm**。设零后最大偏移为 **3.337 mm**，旋转 RMS 为 **0.233°**。[留出验证与复测记录](VALIDATION.md#腕部-rgb-标定复测)
 
 **[标定精度声明](validation/calibration_statement.md)**　另做的两次静止观测中，视觉距离减去目测尺读数，X 向约为 **+1.5 mm**，Y 向约为 **−5.0 mm**。第一次观测的棋盘中心比名义桌面低约 **1.0 mm**。两次摆放不同，这些差值不能合成同一点的三维绝对误差。
 
-本版用于 **1280 × 720 彩色图像离线定位**。拟合数据采于 2026-12-19 手动设零前，12 月 22 日复测沿用同一组参数。可直接使用[独立标定包](https://github.com/47K3/Model_assets/tree/main/nero_d435_calibration)，无需先运行复测。结果仅报告误差。基座绝对定位精度和实际抓取落点尚未验证，自动执行保持关闭。
+本版用于 **1280 × 720 彩色图像离线定位**。拟合数据采于 2026-12-19 手动设零前，12 月 22 日复测沿用同一组参数。可直接使用[独立标定包](https://github.com/47K3/Model_assets/tree/main/nero_d435_calibration)，无需先运行复测。数值复测仍只报告误差。基座绝对定位精度和实际抓取落点尚未验证，自动执行保持关闭。
 
 ### 使用方法
 

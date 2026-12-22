@@ -1,13 +1,15 @@
-# Nero 腕部 D435 标定包 v1.0.0 正式版
+# Nero 腕部 D435 标定包 v1.0.1 正式版
 
-[**下载正式版 ZIP**](https://github.com/47K3/Model_assets/releases/download/nero-d435-calibration-v1.0.0/nero_d435_calibration-1.0.0.zip) · [标定参数 `nero_d435_20261219_v1`](camera_calibration.json)
+[**下载正式版 ZIP**](https://github.com/47K3/Model_assets/releases/download/nero-d435-calibration-v1.0.1/nero_d435_calibration-1.0.1.zip) · [标定参数 `nero_d435_20261219_v1`](camera_calibration.json)
 
 **[标定精度声明](https://github.com/47K3/Model_assets/blob/main/nero_d435_assets/validation/calibration_statement.md)**　现场两次静止观测的视觉量距与尺读数之差，X 向约 +1.5 mm，Y 向约 −5.0 mm。第一次棋盘中心相对名义桌面高度差约 −1.0 mm。两次摆放不同，不能将差值合成三维绝对误差或用作固定补偿。直接使用本包无需复测。
+
+**项目验收通过。** 2026 年 12 月 22 日，使用者确认接受本套设备的设零后标定和手眼标定。v1.0.1 记录这项结论，沿用 v1.0.0 的全部数值参数。验收范围为 RGB 离线定位，未涵盖三维绝对精度、夹持中心 TCP 或真机自动执行。
 
 在下载目录运行下面的示例。坐标转换只需 Python 3.8 或更高版本，无需解压、安装依赖、连接机械臂或重新标定。Windows 可将 `python3` 换成 `python`。
 
 ```bash
-python3 nero_d435_calibration-1.0.0.zip --q 0.1 -1.1 -0.2 1.7 -0.1 -0.15 1.4 --pixel 800 420 0.4
+python3 nero_d435_calibration-1.0.1.zip --q 0.1 -1.1 -0.2 1.7 -0.1 -0.15 1.4 --pixel 800 420 0.4
 ```
 
 示例使用模拟输入，结果 `point_base_m` 约为 `[-0.231114, 0.092149, 0.219499]` 米。使用时请把 `--q` 后的七个数换成同步反馈角（弧度），把 `--pixel` 后的三个数换成原始彩色像素 u、v 和对应的彩色光学 Z（米）。如果已经有彩色光学系三维坐标，改用 `--point X Y Z`，单位为米。
@@ -67,4 +69,4 @@ python3 nero_d435_calibration --replay
 
 每个视角 5 帧，02–14 相对 01 的中心位置 RMS 为 **2.223 mm**，最大偏移 **3.337 mm**，旋转 RMS **0.233°**。15 返回 01 和 16 返回 00 的偏移分别为 1.228 mm 和 0.433 mm。设零前的位置 RMS 为 2.113 mm。[完整记录与静止复查](https://github.com/47K3/Model_assets/blob/main/nero_d435_assets/VALIDATION.md#腕部-rgb-标定复测)
 
-配置中的 `validation.evaluation_mode` 为 `report_only`，`consistency_pass` 为 `null`，没有默认精度上限。退出码 0 表示计算完成。设零后验证、手眼验收和绝对精度声明保留为 `false`，本包读取时不要求这些声明为真。若下游程序要求已验证的标定，需另行核对它的导入条件。
+配置中的 `validation.evaluation_mode` 为 `report_only`，`consistency_pass` 为 `null`，没有默认精度上限。退出码 0 表示计算完成。程序从 `calibration_acceptance` 读取项目验收结论。设零后标定和手眼标定已由使用者确认通过，绝对精度仍未独立测定。

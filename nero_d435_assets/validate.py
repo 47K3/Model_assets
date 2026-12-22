@@ -59,6 +59,18 @@ def static(skip_hashes=False):
     robot = E.parse(ROOT / 'urdf/nero_d435.urdf').getroot()
     links, joints, children = metadata(robot)
     calibration = json.loads(local_file(ROOT / manifest['entries']['camera_calibration']).read_text())
+    record = calibration.get('calibration_acceptance')
+    check(isinstance(record, dict) and record == manifest.get('calibration_acceptance'),
+          'Manifest and calibration acceptance records differ')
+    check(record.get('status') == 'accepted' and record.get('basis') == 'user_declaration'
+          and record.get('scope') == ['post_rezero', 'hand_eye']
+          and record.get('use') == calibration['use'] == 'offline_rgb_localization'
+          and record.get('calibration_id') == calibration['calibration_id']
+          and calibration.get('post_rezero_verified') is True
+          and calibration.get('hand_eye_validated') is True,
+          'Invalid calibration acceptance scope or status')
+    check(calibration.get('automatic_execution_allowed') is False,
+          'Offline calibration cannot authorize automatic execution')
     for key in ('base_frame', 'flange_frame', 'camera_frame'):
         check(calibration[key] in links, f'Unknown calibration frame: {key}')
     source = calibration['provenance']
@@ -128,6 +140,12 @@ def static(skip_hashes=False):
                    'files_hashed': hashed, 'local_resource_references': references, 'links': len(links),
                    'physical_joints': 9, 'independent_commands': 8, 'default_pose': 'nero_home',
                    'camera_calibration': calibration['calibration_id'],
+                   'calibration_acceptance': calibration['calibration_acceptance']['status'],
+                   'acceptance_basis': calibration['calibration_acceptance']['basis'],
+                   'post_rezero_verified': calibration['post_rezero_verified'],
+                   'hand_eye_validated': calibration['hand_eye_validated'],
+                   'absolute_accuracy_verified': calibration['absolute_accuracy_verified'],
+                   'automatic_execution_allowed': calibration['automatic_execution_allowed'],
                    'publication_status': manifest['publication_status']}
 
 

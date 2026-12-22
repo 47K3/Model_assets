@@ -41,7 +41,8 @@ def main():
         args.q = cal["joint_compensation"]["center_rad"]
         args.pixel = [800.0, 420.0, 0.4]
     out = {k: cal[k] for k in ("calibration_id", "joint_zero_reference", "base_frame",
-                               "camera_frame", "automatic_execution_allowed")}
+                               "camera_frame", "automatic_execution_allowed",
+                               "post_rezero_verified", "hand_eye_validated", "calibration_acceptance")}
     out["package_version"] = __version__
     out["evaluation_mode"] = cal["validation"]["evaluation_mode"]
     out["absolute_accuracy_verified"] = cal["absolute_accuracy_verified"]

@@ -6,6 +6,18 @@
   "conversion_status": "MULTI_SIM_FILES_GENERATED_ROUND_CONNECTOR_ARCHIVED",
   "hardware_connected": false,
   "kinematic_base": "new official Nero 7 arm joints plus 2 physical fingers",
+  "calibration_acceptance": {
+    "status": "accepted",
+    "basis": "user_declaration",
+    "date": "2026-12-22",
+    "scope": [
+      "post_rezero",
+      "hand_eye"
+    ],
+    "use": "offline_rgb_localization",
+    "calibration_id": "nero_d435_20261219_v1",
+    "source_config_sha256": "b21a825782b08d647ee1673f10389d9f36286d41e2f0dd23dd2bd5861204caec"
+  },
   "default_pose": "nero_home",
   "units": {
     "simulation": "meter",
@@ -38,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5179,
-      "sha256": "e3b9ffa7d5cfe7ec74620eeacb32e9604a99b6c41f1aa55c1b445bfda1963d50"
+      "bytes": 5680,
+      "sha256": "8273be0a240fc51b6c4966f19dc71b33e08ffc039b4954023267123187bee7a3"
     },
     {
       "path": "README.txt",
@@ -48,8 +60,8 @@
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 4833,
-      "sha256": "613bf874635a6a4d0d99fe4d9dabb900c0090d71f058f77eb4dba638628c5c44"
+      "bytes": 5086,
+      "sha256": "e907b4180c9586ad21cc0235b4dc72661d8a7108e0288e3009b826dcd5000830"
     },
     {
       "path": "archived_parts/round_connector/cad/connector.cadir.fidelity.json",
@@ -223,13 +235,13 @@
     },
     {
       "path": "config/README.md",
-      "bytes": 600,
-      "sha256": "b7612dcd7ce34873ae44d659247dda9578293717fc95e01366b6e393948fbfd1"
+      "bytes": 896,
+      "sha256": "48816fd5da0ed464a5643891ffa1d221d588837edbc502bfdb4cce093f058f7f"
     },
     {
       "path": "config/camera_calibration.json",
-      "bytes": 4835,
-      "sha256": "b21a825782b08d647ee1673f10389d9f36286d41e2f0dd23dd2bd5861204caec"
+      "bytes": 5194,
+      "sha256": "9bdd90009b13246ec3cc752b577ed17d7e2ee4556739f6a4275e4c548bcd0579"
     },
     {
       "path": "config/camera_extrinsics_nominal.json",
@@ -1153,8 +1165,8 @@
     },
     {
       "path": "tools/finalize.py",
-      "bytes": 2105,
-      "sha256": "8f70775a63c1da053b7382e033b5e48604c1374d34577175b5b270dc3fd2151d"
+      "bytes": 2235,
+      "sha256": "84c0f5a58e4d8d51d2b50725c4ec6b53efb33405bf61c5a198cd597f45a23e8f"
     },
     {
       "path": "tools/process_mount_collision.py",
@@ -1188,8 +1200,8 @@
     },
     {
       "path": "validate.py",
-      "bytes": 17988,
-      "sha256": "031cadf346a73c59a6c37401ed267d08b3d87830720fd59696d1843a7b109834"
+      "bytes": 19355,
+      "sha256": "3ad73b826b1720f04b2a508cbfc46bbeeeed593526525e82928cc39f50c4d291"
     },
     {
       "path": "validation/actual_intersection.stl",
@@ -1208,8 +1220,8 @@
     },
     {
       "path": "validation/calibration_statement.md",
-      "bytes": 3401,
-      "sha256": "5776601fbf6cb2d4a0fc26eeafa39d07e919e7cb51caa0ebb7702e2d60eea51f"
+      "bytes": 4135,
+      "sha256": "c90305c61078ba7cea18b743cf53495d0dcae51be727ded903042bc518a67120"
     },
     {
       "path": "validation/classic_conversion.log",
@@ -1308,8 +1320,8 @@
     },
     {
       "path": "文件用途分类.csv",
-      "bytes": 2026,
-      "sha256": "7309a5f93f5e24a415c704b3cee7c549cd797fc948013ced6fdc619df634084c"
+      "bytes": 2051,
+      "sha256": "ba8b7fa275eb35c634720353455e5cc70b66b9f1ba8e3e556f11a624911922e5"
     }
   ]
 }
