@@ -1,19 +1,17 @@
 """Read-only NERO/D435 v1 RGB replay. Uses only the pinned local data files."""
 import hashlib
 import json
-from pathlib import Path
 
 import cv2
 import numpy as np
 from scipy.spatial.transform import Rotation
 
 if __package__:
-    from .calibration import base_from_camera, load_calibration
+    from .calibration import _resource, base_from_camera, load_calibration
 else:
-    from calibration import base_from_camera, load_calibration
+    from calibration import _resource, base_from_camera, load_calibration
 
 
-HERE = Path(__file__).resolve().parent
 CFG = load_calibration()
 SOURCE = CFG['provenance']
 CAM = CFG['camera']
@@ -46,7 +44,7 @@ def rms(values):
 
 
 def replay():
-    raw = (HERE / 'observations_20261222.json').read_bytes().replace(b'\r\n', b'\n')
+    raw = _resource('observations_20261222.json').replace(b'\r\n', b'\n')
     if hashlib.sha256(raw).hexdigest() != SOURCE['post_rezero_observations_sha256']:
         raise ValueError('复测数据与标定文件不匹配，请核对版本或文件完整性')
     series = json.loads(raw)

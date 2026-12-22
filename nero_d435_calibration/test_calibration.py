@@ -1,6 +1,10 @@
 """Offline regression checks against the published calibration and full URDF."""
 
 import hashlib
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -56,6 +60,22 @@ class CalibrationTests(unittest.TestCase):
         for key in ("rms_mm", "max_mm", "rms_deg", "reprojection_rms_px",
                     "return_mm", "home_return_mm", "table_z_rms_mm"):
             self.assertAlmostEqual(result[key], expected[key], delta=1e-4)
+
+    def test_direct_zip_with_standard_library(self):
+        if __package__:
+            from .build_release import build
+        else:
+            from build_release import build
+        with tempfile.TemporaryDirectory() as directory:
+            archive = build(directory)
+            command = [sys.executable, "-I", "-S", str(archive)]
+            version = subprocess.check_output(command + ["--version"], cwd=directory, text=True)
+            self.assertIn(cal.__version__, version)
+            args = ["--q", *map(str, Q), "--pixel", "800", "420", "0.4"]
+            res = json.loads(subprocess.check_output(command + args, cwd=directory))
+            self.assert_xyz(res["point_base_m"], cal.pixel_to_base(Q, 800, 420, 0.4))
+            self.assertEqual(res["package_version"], cal.__version__)
+            self.assertFalse(res["automatic_execution_allowed"])
 
     def test_camera_pose_and_point(self):
         transform = cal.base_from_camera(Q)

@@ -1,21 +1,28 @@
-# Nero 腕部 D435 标定包
+# Nero 腕部 D435 标定包 v1.0.0 正式版
 
-[定版参数 `nero_d435_20261219_v1`](camera_calibration.json) 是这套 Nero、支架和 D435 经三轮标定与联合补偿后，在现有条件下取得的最高精度版本。复制整个 `nero_d435_calibration` 目录即可使用。日常坐标转换只需 Python 3.8 及以上版本，无需 ROS、网格或第三方库。
+[**下载正式版 ZIP**](https://github.com/47K3/Model_assets/releases/download/nero-d435-calibration-v1.0.0/nero_d435_calibration-1.0.0.zip) · [标定参数 `nero_d435_20261219_v1`](camera_calibration.json)
+
+在下载目录运行下面的示例。坐标转换只需 Python 3.8 或更高版本，无需解压、安装依赖、连接机械臂或重新标定。Windows 可将 `python3` 换成 `python`。
+
+```bash
+python3 nero_d435_calibration-1.0.0.zip --q 0.1 -1.1 -0.2 1.7 -0.1 -0.15 1.4 --pixel 800 420 0.4
+```
+
+示例使用模拟输入，结果 `point_base_m` 约为 `[-0.231114, 0.092149, 0.219499]` 米。使用时请把 `--q` 后的七个数换成同步反馈角（弧度），把 `--pixel` 后的三个数换成原始彩色像素 u、v 和对应的彩色光学 Z（米）。如果已经有彩色光学系三维坐标，改用 `--point X Y Z`，单位为米。
 
 **直接使用**  输入本套设备同步的七轴反馈与 1280 × 720 原始彩色图像数据。无需运行标定或复测。参数在 2026-12-19 手动设零前拟合，12 月 22 日以同一组参数复测。本包仅用于离线计算，不连接机械臂，不下发指令。绝对定位和抓取落点尚未验证。
 
-## 快速运行
+## 在解压目录或源码中运行
 
-在本目录的上一级运行，Windows 可将 `python3` 换成 `python`。以下输入均为演示数据。
+需要在 Python 项目中调用时，将 ZIP 解压到单独的文件夹，复制其中的 `nero_d435_calibration` 目录。在该目录的上一级运行。以下输入均为演示数据。
 
 ```bash
 python3 nero_d435_calibration --demo
 python3 nero_d435_calibration --q 0.1 -1.1 -0.2 1.7 -0.1 -0.15 1.4 --pixel 800 420 0.4
 python3 nero_d435_calibration --q 0.1 -1.1 -0.2 1.7 -0.1 -0.15 1.4 --point 0.05 -0.03 0.4
-python3 -m unittest nero_d435_calibration.test_calibration
 ```
 
-只传 `--q` 即可得到 4×4 的 `T_base_camera`。指定 `--pixel` 或 `--point` 还会输出基座坐标 `point_base_m`。上面第二条命令的结果约为 `[-0.231114, 0.092149, 0.219499]` 米。
+只传 `--q` 即可得到 4×4 的 `T_base_camera`。指定 `--pixel` 或 `--point` 还会输出基座坐标 `point_base_m`。用 `--version` 可查看软件包版本。
 
 ## 在 Python 中调用
 

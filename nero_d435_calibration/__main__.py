@@ -4,13 +4,14 @@ import argparse
 import json
 
 if __package__:
-    from .calibration import base_from_camera, load_calibration, pixel_to_base, point_to_base
+    from .calibration import __version__, base_from_camera, load_calibration, pixel_to_base, point_to_base
 else:
-    from calibration import base_from_camera, load_calibration, pixel_to_base, point_to_base
+    from calibration import __version__, base_from_camera, load_calibration, pixel_to_base, point_to_base
 
 
 def main():
     parser = argparse.ArgumentParser(description="Nero D435 offline RGB localization and replay")
+    parser.add_argument("--version", action="version", version="nero_d435_calibration " + __version__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--demo", action="store_true", help="Use synthetic inputs")
     inputs.add_argument("--replay", action="store_true", help="Replay the 85 saved RGB observations")
@@ -41,6 +42,7 @@ def main():
         args.pixel = [800.0, 420.0, 0.4]
     out = {k: cal[k] for k in ("calibration_id", "joint_zero_reference", "base_frame",
                                "camera_frame", "automatic_execution_allowed")}
+    out["package_version"] = __version__
     out["evaluation_mode"] = cal["validation"]["evaluation_mode"]
     out["absolute_accuracy_verified"] = cal["absolute_accuracy_verified"]
     out["demo"] = args.demo

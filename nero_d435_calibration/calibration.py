@@ -2,12 +2,25 @@
 
 import json
 import math
+import pkgutil
 import xml.etree.ElementTree as ET
 from copy import deepcopy
 from pathlib import Path
 
-_HERE = Path(__file__).resolve().parent
-_CAL = json.loads((_HERE / "camera_calibration.json").read_bytes())
+__version__ = "1.0.0"
+
+
+def _resource(name):
+    """Use the same bundled data from a release ZIP, module or unpacked directory."""
+    if __package__:
+        raw = pkgutil.get_data(__package__, name)
+        if raw is None:
+            raise FileNotFoundError(name)
+        return raw
+    return Path(__file__).resolve().with_name(name).read_bytes()
+
+
+_CAL = json.loads(_resource("camera_calibration.json"))
 _CORR = _CAL["joint_compensation"]
 
 
@@ -45,7 +58,7 @@ def _origin(xyz, rpy):
 
 
 def _read_chain():
-    joints = ET.parse(_HERE / "base_to_flange.urdf").findall("joint")
+    joints = ET.fromstring(_resource("base_to_flange.urdf")).findall("joint")
     names = [f"joint{i}" for i in range(1, 8)]
     if _CORR["joint_names"] != names or [j.get("name") for j in joints] != names + ["flange_joint"]:
         raise ValueError("Calibration and URDF joint order must match")

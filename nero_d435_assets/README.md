@@ -4,7 +4,9 @@
 
 ## 腕部 RGB 标定
 
-经过三轮标定与联合补偿，[**定版参数 `nero_d435_20261219_v1`**](config/camera_calibration.json) 是这套 Nero、支架和 D435 在现有采集与复测条件下取得的最高精度版本。
+[**下载标定包 v1.0.0 正式版**](https://github.com/47K3/Model_assets/releases/download/nero-d435-calibration-v1.0.0/nero_d435_calibration-1.0.0.zip) · [**定版参数 `nero_d435_20261219_v1`**](config/camera_calibration.json)
+
+本版采用这套 Nero、支架和 D435 的三轮标定与联合补偿结果。在下载目录运行 `python3 nero_d435_calibration-1.0.0.zip --demo` 即可查看示例，无需解压、安装 ROS 或运行标定检验。
 
 手动设零前后的固定棋盘跨视角位置均方根误差（RMS）分别为 **2.113 mm** 和 **2.223 mm**。设零后最大偏移为 **3.337 mm**，旋转 RMS 为 **0.233°**。[留出验证与复测记录](VALIDATION.md#腕部-rgb-标定复测)
 
