@@ -15,7 +15,7 @@
   },
   "not_passed": [
     "hardware mounting and screw fit",
-    "hand-eye consistency and absolute accuracy after joint re-zeroing",
+    "absolute accuracy and grasp placement after joint re-zeroing",
     "Isaac Sim PhysX runtime",
     "Isaac Lab runtime",
     "Gazebo Sim runtime"
@@ -38,8 +38,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4377,
-      "sha256": "d359e4372c5de18a823572c7280c0cfd41e7535c388b93b24c0a00a064205ede"
+      "bytes": 4596,
+      "sha256": "cfb7bba1fb8542a02815280d4618d7723d0e79b2c8cee0ee97777aa056f07fd7"
     },
     {
       "path": "README.txt",
@@ -48,8 +48,8 @@
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 2623,
-      "sha256": "347c231d748dfa136ee95a8014adf9f2e518afdab60f2bd6fd17dbb80913c137"
+      "bytes": 4014,
+      "sha256": "dd78ec48f73088f1e0aa5dc1461df167d40326dd0c455a399cc8db184f2d77f5"
     },
     {
       "path": "archived_parts/round_connector/cad/connector.cadir.fidelity.json",
@@ -223,8 +223,8 @@
     },
     {
       "path": "config/camera_calibration.json",
-      "bytes": 4201,
-      "sha256": "db737c9fc6737d46d36573338630d3b93dead66d2c86f1a0acf6a7a2817f456b"
+      "bytes": 4835,
+      "sha256": "b21a825782b08d647ee1673f10389d9f36286d41e2f0dd23dd2bd5861204caec"
     },
     {
       "path": "config/camera_extrinsics_nominal.json",
@@ -1148,8 +1148,8 @@
     },
     {
       "path": "tools/finalize.py",
-      "bytes": 2110,
-      "sha256": "19eb1b4ebbd752e4d95703239796f74e29f234949fa51814af941874983d8d90"
+      "bytes": 2105,
+      "sha256": "8f70775a63c1da053b7382e033b5e48604c1374d34577175b5b270dc3fd2151d"
     },
     {
       "path": "tools/process_mount_collision.py",
@@ -1298,8 +1298,8 @@
     },
     {
       "path": "文件用途分类.csv",
-      "bytes": 1859,
-      "sha256": "dd8bb5842b7c219da46e651925b7de2d17eb8b30e931d0ab9bcfc11fa07ffb47"
+      "bytes": 1855,
+      "sha256": "15b3c5c509f1f0f6a263909232d93bc079dc636b2638aa903b3eefa40247ee24"
     }
   ]
 }

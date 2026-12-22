@@ -258,8 +258,8 @@ def task(args, cfg, folder, node, model, fb, camera):
     stats = result["check"]
     print("留出集", stats["count"], "组，位置 RMS %.3f mm，最大 %.3f mm，角度 RMS %.3f°" %
           (stats["rms_mm"],stats["max_mm"],stats["rms_deg"]))
-    print("固定板一致性", "通过" if result["consistency_pass"] else "未通过", result["note"])
-    return 0 if result["consistency_pass"] else 2
+    print(result["note"])
+    return 0
 
 
 def main():

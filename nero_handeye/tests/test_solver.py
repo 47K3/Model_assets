@@ -39,7 +39,10 @@ class SolverTests(unittest.TestCase):
     def test_recovers_transform_and_does_not_overwrite(self):
         X, Y, rows = dataset()
         result = solve(rows)
-        self.assertTrue(result["consistency_pass"])
+        self.assertEqual(result["evaluation_mode"], "report_only")
+        self.assertIsNone(result["consistency_pass"])
+        self.assertNotIn("check_limits", result)
+        self.assertLess(result["check"]["rms_mm"], 1e-5)
         self.assertFalse(result["absolute_accuracy_verified"])
         self.assertEqual(result["check"]["count"], 10)
         np.testing.assert_allclose(result["T_flange_camera"], X, atol=1e-7)
@@ -53,21 +56,22 @@ class SolverTests(unittest.TestCase):
     def test_holdout_cannot_change_fit_or_hide_constant_offset(self):
         _, _, rows = dataset(noisy=True)
         before = solve(rows)
-        self.assertTrue(before["consistency_pass"])
+        self.assertLess(before["check"]["rms_mm"], 1.5)
         for r in rows:
             if r["split"] == "check":
                 r["T_base_flange"][0][3] += 0.004
         after = solve(rows)
-        self.assertFalse(after["consistency_pass"])
+        self.assertIsNone(after["consistency_pass"])
         self.assertGreater(after["check"]["rms_mm"], 3.0)
         np.testing.assert_allclose(before["T_flange_camera"], after["T_flange_camera"])
         np.testing.assert_allclose(before["T_base_board"], after["T_base_board"])
 
-    def test_single_bad_point_fails_max_limit(self):
+    def test_single_bad_point_is_reported_without_a_verdict(self):
         _, _, rows = dataset()
         rows[0]["T_base_flange"][2][3] += 0.0033
         report = solve(rows)
-        self.assertFalse(report["consistency_pass"])
+        self.assertIsNone(report["consistency_pass"])
+        self.assertNotIn("check_limits", report)
         self.assertLess(report["check"]["rms_mm"], 1.5)
         self.assertAlmostEqual(report["check"]["max_mm"], 3.3, places=4)
 

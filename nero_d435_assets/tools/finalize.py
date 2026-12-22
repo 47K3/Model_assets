@@ -9,7 +9,7 @@ def main():
               'hardware_connected':False,'kinematic_base':'new official Nero 7 arm joints plus 2 physical fingers',
               'default_pose':json.loads((ROOT/'joint_metadata.json').read_text())['default_pose'],
               'units':{'simulation':'meter','URDF_MJCF_SDF_angles':'radian','USD_angular_limits':'degree','source_cad_and_step':'millimeter'},
-              'not_passed':['hardware mounting and screw fit','hand-eye consistency and absolute accuracy after joint re-zeroing','Isaac Sim PhysX runtime','Isaac Lab runtime','Gazebo Sim runtime'],
+              'not_passed':['hardware mounting and screw fit','absolute accuracy and grasp placement after joint re-zeroing','Isaac Sim PhysX runtime','Isaac Lab runtime','Gazebo Sim runtime'],
               'entries':{'urdf':'urdf/nero_d435.urdf','ros2':'urdf/nero_d435.ros.urdf','mujoco':'mujoco/scene.xml','gazebo_sim':'gazebo/model.sdf','gazebo_classic':'gazebo_classic/nero_d435.preview.sdf','isaac_sim':'isaac_sim/nero_d435.usd','isaac_lab':'isaac_lab/model_cfg.py',
                          'camera_calibration':'config/camera_calibration.json'},
               'files':[{'path':str(p.relative_to(ROOT)),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(files)]}

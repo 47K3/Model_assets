@@ -10,14 +10,29 @@ else:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Nero D435 offline RGB localization (pre-rezero)")
+    parser = argparse.ArgumentParser(description="Nero D435 offline RGB localization and replay")
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--demo", action="store_true", help="Use synthetic inputs")
+    inputs.add_argument("--replay", action="store_true", help="Replay the 85 saved RGB observations")
     inputs.add_argument("--q", type=float, nargs=7, metavar="RAD", help="joint1 to joint7")
     points = parser.add_mutually_exclusive_group()
     points.add_argument("--point", type=float, nargs=3, metavar=("X_M", "Y_M", "Z_M"))
     points.add_argument("--pixel", type=float, nargs=3, metavar=("U", "V", "COLOR_Z_M"))
     args = parser.parse_args()
+    if args.replay:
+        if args.point or args.pixel:
+            parser.error("Use --q for your own point or pixel")
+        try:
+            if __package__:
+                from .replay import replay
+            else:
+                from replay import replay
+            print(json.dumps(replay(), indent=2, allow_nan=False))
+        except ImportError as exc:
+            parser.error(f"复算需要 NumPy、SciPy 和 OpenCV，见 requirements-replay.txt。{exc}")
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        return
     cal = load_calibration()
     if args.demo:
         if args.point or args.pixel:
@@ -26,6 +41,8 @@ def main():
         args.pixel = [800.0, 420.0, 0.4]
     out = {k: cal[k] for k in ("calibration_id", "joint_zero_reference", "base_frame",
                                "camera_frame", "automatic_execution_allowed")}
+    out["evaluation_mode"] = cal["validation"]["evaluation_mode"]
+    out["absolute_accuracy_verified"] = cal["absolute_accuracy_verified"]
     out["demo"] = args.demo
     try:
         out["T_base_camera"] = base_from_camera(args.q)

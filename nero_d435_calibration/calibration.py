@@ -72,7 +72,7 @@ _ORIGINS = _read_chain()
 
 
 def base_from_camera(q_rad):
-    """Return the 4x4 color optical to base transform from raw pre-rezero feedback."""
+    """Return the 4x4 color-to-base transform using the original joint zero model."""
     q = _vector(q_rad, 7, "q_rad")
     transform = _ORIGINS[0]
     for i, angle in enumerate(q):

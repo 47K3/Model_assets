@@ -1,4 +1,4 @@
-"""Offline Nero D435 RGB localization for pre-rezero feedback."""
+"""Offline Nero D435 RGB localization with the original joint zero model."""
 
 from .calibration import base_from_camera, load_calibration, pixel_to_base, point_to_base
 

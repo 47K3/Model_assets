@@ -23,7 +23,7 @@ class CalibrationTests(unittest.TestCase):
     def test_release_data(self):
         # Normalize Git's optional line-ending conversion on Windows.
         for name, expected in [
-            ("camera_calibration.json", "db737c9fc6737d46d36573338630d3b93dead66d2c86f1a0acf6a7a2817f456b"),
+            ("camera_calibration.json", "b21a825782b08d647ee1673f10389d9f36286d41e2f0dd23dd2bd5861204caec"),
             ("base_to_flange.urdf", "605db4afeb7eb863f0f04dfae6b4f921c721ec6da0205290c165c8a5182a9749"),
         ]:
             data = (HERE / name).read_bytes().replace(b"\r\n", b"\n")
@@ -31,6 +31,31 @@ class CalibrationTests(unittest.TestCase):
         cfg = cal.load_calibration()
         self.assertFalse(cfg["automatic_execution_allowed"])
         self.assertFalse(cfg["post_rezero_verified"])
+        self.assertFalse(cfg["absolute_accuracy_verified"])
+        self.assertIsNone(cfg["validation"]["consistency_pass"])
+        self.assertEqual(cfg["validation"]["evaluation_mode"], "report_only")
+        self.assertNotIn("check_limits", cfg["validation"])
+        obs = (HERE / "observations_20261222.json").read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(hashlib.sha256(obs).hexdigest(), cfg["provenance"]["post_rezero_observations_sha256"])
+
+    def test_replay_if_installed(self):
+        try:
+            if __package__:
+                from .replay import replay
+            else:
+                from replay import replay
+        except ModuleNotFoundError as exc:
+            if exc.name not in {"numpy", "cv2", "scipy"}:
+                raise
+            self.skipTest("Optional replay dependencies are not installed")
+        result = replay()
+        expected = cal.load_calibration()["validation"]["post_rezero_recheck"]
+        self.assertIsNone(result["consistency_pass"])
+        self.assertEqual(result["observed_frames"], 85)
+        self.assertEqual([r["view"] for r in result["per_view"]], list(range(2, 15)))
+        for key in ("rms_mm", "max_mm", "rms_deg", "reprojection_rms_px",
+                    "return_mm", "home_return_mm", "table_z_rms_mm"):
+            self.assertAlmostEqual(result[key], expected[key], delta=1e-4)
 
     def test_camera_pose_and_point(self):
         transform = cal.base_from_camera(Q)

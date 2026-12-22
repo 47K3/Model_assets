@@ -1,8 +1,8 @@
 # Nero 腕部 D435 标定包
 
-[定版参数 `nero_d435_20261219_v1`](camera_calibration.json) 是这套 Nero、支架和 D435 经三轮标定与联合补偿后，在现有条件下取得的最高精度版本。复制整个 `nero_d435_calibration` 目录即可使用。只需 Python 3.8 及以上版本，无需 ROS、网格或第三方库。
+[定版参数 `nero_d435_20261219_v1`](camera_calibration.json) 是这套 Nero、支架和 D435 经三轮标定与联合补偿后，在现有条件下取得的最高精度版本。复制整个 `nero_d435_calibration` 目录即可使用。日常坐标转换只需 Python 3.8 及以上版本，无需 ROS、网格或第三方库。
 
-**适用范围**为 2026-12-19 手动设零前的同步关节反馈与 1280 × 720 RGB 图像。设零后的绝对定位和抓取落点尚未验证。本包只做离线计算，不连接机械臂或下发指令。
+**直接使用**  输入本套设备同步的七轴反馈与 1280 × 720 原始彩色图像数据。无需运行标定或复测。参数在 2026-12-19 手动设零前拟合，12 月 22 日以同一组参数复测。本包仅用于离线计算，不连接机械臂，不下发指令。绝对定位和抓取落点尚未验证。
 
 ## 快速运行
 
@@ -36,7 +36,7 @@ xyz_from_pixel = cal.pixel_to_base(q, 800, 420, 0.4)  # 原始 RGB 像素及其�
 
 ## 参数与复核
 
-[camera_calibration.json](camera_calibration.json) 与[原始定版文件](https://github.com/47K3/Model_assets/blob/f23653c6bbfff33a6d49c8b117c2ea4b2efac48a/nero_d435_assets/config/camera_calibration.json)一致。内参、畸变、关节补偿和手眼矩阵须配套使用，`T_flange_camera` 将彩色光学系的点变换到法兰系。
+[camera_calibration.json](camera_calibration.json) 中的内参、畸变、七轴补偿和手眼矩阵与[原始定版文件](https://github.com/47K3/Model_assets/blob/f23653c6bbfff33a6d49c8b117c2ea4b2efac48a/nero_d435_assets/config/camera_calibration.json)一致，请配套使用。`T_flange_camera` 将彩色光学系的点变换到法兰系。
 
 ```text
 q_eff = q + radians(bias_deg) + (q - center_rad) * slope_percent / 100
@@ -45,4 +45,17 @@ T_base_camera = FK(q_eff) @ T_flange_camera
 
 [base_to_flange.urdf](base_to_flange.urdf) 从[原始 URDF](https://github.com/47K3/Model_assets/blob/f23653c6bbfff33a6d49c8b117c2ea4b2efac48a/nero_d435_assets/urdf/nero_d435.ros.urdf)提取 `base_link` 到 `flange_link` 的运动学链，仅用于正运动学。[模型许可](NERO_MIT_LICENSE.txt)
 
-[固定棋盘复测](https://github.com/47K3/Model_assets/blob/f23653c6bbfff33a6d49c8b117c2ea4b2efac48a/nero_d435_assets/VALIDATION.md#腕部-rgb-标定复测)的位置 RMS 为 2.113 mm，最大偏移为 3.605 mm，旋转 RMS 为 0.260°。这些数值衡量跨视角一致性，复测三项均超出项目验收上限。
+## 复算设零后的记录（可选）
+
+普通定位不会读取复测数据。只有复算 85 帧观测才需要 NumPy、SciPy 和 OpenCV。若已有这三个库，直接运行第二行。缺少依赖时建议在独立虚拟环境运行第一行。
+
+```bash
+python3 -m pip install -r nero_d435_calibration/requirements-replay.txt
+python3 nero_d435_calibration --replay
+```
+
+[观测数据](observations_20261222.json)仅含视角编号、曝光时的关节反馈 `q_rad` 和按棋盘方向统一排列的 54 个原图角点 `uv_px`。程序校验数据摘要，使用 219 × 153 mm 棋盘的 9 × 6 内角点求解 PnP，然后应用随包补偿与正运动学。数据中没有照片、时间戳、设备序列号或控制指令。
+
+每个视角 5 帧，02–14 相对 01 的中心位置 RMS 为 **2.223 mm**，最大偏移 **3.337 mm**，旋转 RMS **0.233°**。15 返回 01 和 16 返回 00 的偏移分别为 1.228 mm 和 0.433 mm。设零前的位置 RMS 为 2.113 mm。[完整记录与静止复查](https://github.com/47K3/Model_assets/blob/main/nero_d435_assets/VALIDATION.md#腕部-rgb-标定复测)
+
+配置中的 `validation.evaluation_mode` 为 `report_only`，`consistency_pass` 为 `null`，没有默认精度上限。退出码 0 表示计算完成。设零后验证、手眼验收和绝对精度声明保留为 `false`，本包读取时不要求这些声明为真。若下游程序要求已验证的标定，需另行核对它的导入条件。

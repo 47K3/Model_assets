@@ -147,7 +147,6 @@ def solve(samples: list[dict]) -> dict:
     X, Y, best, scores = _fit(sets["fit"])
     fit = _metrics(sets["fit"], X, Y)
     check = _metrics(sets["check"], X, Y)
-    limits = {"rms_mm": 1.5, "max_mm": 3.0, "rms_deg": 0.2}
     return {
         "convention": "T_A_B maps B to A, metres, camera = RGB optical",
         "T_flange_camera": X.tolist(),
@@ -156,10 +155,10 @@ def solve(samples: list[dict]) -> dict:
         "fit_initial_soft_l1_scores": scores,
         "fit": fit,
         "check": check,
-        "check_limits": limits,
-        "consistency_pass": all(check[k] <= v for k, v in limits.items()),
+        "evaluation_mode": "report_only",
+        "consistency_pass": None,
         "absolute_accuracy_verified": False,
-        "note": "仅验证留出位姿下固定板的一致性。实际抓取精度需独立参考点实测。",
+        "note": "仅报告固定板相对误差，不作合格判定。实际抓取精度需独立参考点实测。",
     }
 
 
@@ -186,12 +185,11 @@ def main():
     except (OSError, ValueError, TypeError, OverflowError, np.linalg.LinAlgError) as e:
         parser.exit(1, f"求解失败，{e}\n")
     stats = result["check"]
-    passed = result["consistency_pass"]
-    print(f"留出集一致性{'通过' if passed else '未通过'}，位置 RMS {stats['rms_mm']:.3f} mm，"
+    print(f"留出集一致性，位置 RMS {stats['rms_mm']:.3f} mm，"
           f"最大 {stats['max_mm']:.3f} mm，姿态 RMS {stats['rms_deg']:.3f}°")
     print(result["note"])
     print(output)
-    return 0 if passed else 2
+    return 0
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@
 保守碰撞,仿真与规划,meshes/collision/mount_part_*.stl;meshes/collision/gripper_base_part_*.stl,m,凸分解并外扩保留安装空间
 机器人描述,URDF通用,urdf/nero_d435.urdf,m和rad,解析和资源检查通过但装配待验收
 机器人描述,ROS2与RViz,urdf/nero_d435.ros.urdf;launch/display.launch.py,m和rad,独立colcon构建通过
-腕部相机标定,1280×720彩色图像离线定位,config/camera_calibration.json,m、rad、度、百分比和像素,三轮标定后定版，设零前复测位置RMS为2.113 mm，设零后绝对精度未验证
+腕部相机标定,1280×720彩色图像离线定位,config/camera_calibration.json,m、rad、度、百分比和像素,设零前后位置RMS为2.113和2.223 mm，仅报告相对误差，绝对精度未验证
 分解显示,URDF查看器,urdf/nero_d435.exploded.urdf,m和rad,仅供观察结构
 物理仿真,MuJoCo,mujoco/scene.xml,m和rad,编译及16组FK对比通过
 物理仿真,Gazebo Sim,gazebo/model.sdf;gazebo/preview.sdf;gazebo/world.sdf,m和rad,模型及完整world已构建且引擎运行待验收

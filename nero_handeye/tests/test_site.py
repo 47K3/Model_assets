@@ -1,4 +1,5 @@
 import io
+from decimal import Decimal
 import json
 from contextlib import redirect_stdout
 import unittest
@@ -50,12 +51,17 @@ class Acceptance(unittest.TestCase):
             del old["square_mm"]
             self.assertEqual(json.loads(path.read_bytes()), dict(old, measured_pitch_mm=[21.9, 153/7]))
 
-    def test_3mm(self):
+    def test_point_report_and_explicit_limit(self):
         with TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
             p = Path(tmp)/"test.csv"
             for x, bound, code in [("2.9","0.1",0), ("2.901","0.1",1), ("2.8","",3), ("3.001","",1)]:
                 p.write_text(",".join(HEADER)+f"\nA,0,0,0,{x},0,0,{bound}\n",encoding="utf8")
-                self.assertEqual(verify(read_points(p)),code)
+                points = read_points(p)
+                self.assertEqual(verify(points), 0)
+                self.assertEqual(verify(points, Decimal("3")), code)
+            for limit in ("NaN", "Infinity", "-1", "0"):
+                with self.assertRaises(ValueError):
+                    verify(points, Decimal(limit))
             p.write_text(",".join(HEADER)+"\nA,0,0,0,nan,0,0,0.1\n",encoding="utf8")
             with self.assertRaises(ValueError):
                 read_points(p)

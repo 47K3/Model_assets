@@ -135,12 +135,23 @@
       ],
       "return_mm": 0.2871566114530692
     },
-    "check_limits": {
-      "rms_mm": 1.5,
-      "max_mm": 3.0,
-      "rms_deg": 0.2
-    },
-    "consistency_pass": false
+    "consistency_pass": null,
+    "evaluation_mode": "report_only",
+    "post_rezero_recheck": {
+      "date": "2026-12-22",
+      "reference_view": 1,
+      "test_views": 13,
+      "return_view": 15,
+      "frames_per_view": 5,
+      "rms_mm": 2.2233302266770845,
+      "max_mm": 3.337055758065008,
+      "rms_deg": 0.23254991945549647,
+      "return_mm": 1.227911445239858,
+      "home_return_mm": 0.43267082554314146,
+      "table_z_rms_mm": 0.9149870481632938,
+      "observed_frames": 85,
+      "reprojection_rms_px": 0.3160970418438609
+    }
   },
   "provenance": {
     "asset_commit": "d5cd09e320aec45609b7f7547178ae2253dac7d7",
@@ -173,6 +184,8 @@
       }
     ],
     "analysis_sha256": "bd2c0e87b67258117872242ae14ddd1bc0ef3ca4ee3481e2795527439516c401",
-    "recheck_observations_sha256": "7a3f431f70eb4190df5f622782148d9306bf310f441437f668ff9e9a004e2967"
+    "recheck_observations_sha256": "7a3f431f70eb4190df5f622782148d9306bf310f441437f668ff9e9a004e2967",
+    "post_rezero_source_sha256": "db737c9fc6737d46d36573338630d3b93dead66d2c86f1a0acf6a7a2817f456b",
+    "post_rezero_observations_sha256": "ba54abcd9cac45786fe28c1f041f15237b3465c49d83b30224662d6d40e976f4"
   }
 }

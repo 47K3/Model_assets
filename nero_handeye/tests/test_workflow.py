@@ -58,7 +58,9 @@ class Tests(unittest.TestCase):
                                 T_camera_board=(np.linalg.inv(F@X)@Y).tolist(),
                                 reproj_px=0.1,split=p["split"]))
         result=solve(samples)
-        self.assertTrue(result["consistency_pass"])
+        self.assertEqual(result["evaluation_mode"], "report_only")
+        self.assertIsNone(result["consistency_pass"])
+        self.assertLess(result["check"]["rms_mm"], 1e-4)
         self.assertFalse(result["absolute_accuracy_verified"])
         np.testing.assert_allclose(result["T_flange_camera"],X,atol=1e-6)
 

@@ -8,7 +8,7 @@
 
 **Nero 腕部 RGB 标定**　[直接使用（独立目录）](nero_d435_calibration/) · [定版参数](nero_d435_assets/config/camera_calibration.json) · [使用方法](nero_d435_assets/README.md#腕部-rgb-标定) · [精度记录](nero_d435_assets/VALIDATION.md#腕部-rgb-标定复测) · [采集工具](nero_handeye/README.md)
 
-经三轮标定与联合补偿，`nero_d435_20261219_v1` 是这套 Nero、支架和 D435 在现有条件下取得的最高精度版本，适用于手动设零前采集的 1280 × 720 彩色图像离线定位。
+`nero_d435_20261219_v1` 用于本套设备 1280 × 720 彩色图像的离线定位。复制独立目录即可使用，复测可选。手动设零前后固定棋盘的跨视角位置 RMS 分别为 2.113 mm 和 2.223 mm。绝对定位和实际抓取落点尚未验证。
 
 ## 1. 克隆仓库
 
