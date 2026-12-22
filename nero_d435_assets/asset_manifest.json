@@ -38,18 +38,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 4847,
-      "sha256": "0fb49e15f33155215eeedbd2d9debfe23abc865cc6b1da80beee92fa103a0e3e"
+      "bytes": 5179,
+      "sha256": "e3b9ffa7d5cfe7ec74620eeacb32e9604a99b6c41f1aa55c1b445bfda1963d50"
     },
     {
       "path": "README.txt",
-      "bytes": 4245,
-      "sha256": "a4a3ef5b350178e3403d98f4da27eb0a922bc8dfe091887f11afabd4361b5f7a"
+      "bytes": 4399,
+      "sha256": "a1fca6290e26c561d9bfedcbc4e45eaf47b29b18a64f8f84450802e2bb99539e"
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 4014,
-      "sha256": "dd78ec48f73088f1e0aa5dc1461df167d40326dd0c455a399cc8db184f2d77f5"
+      "bytes": 4833,
+      "sha256": "613bf874635a6a4d0d99fe4d9dabb900c0090d71f058f77eb4dba638628c5c44"
     },
     {
       "path": "archived_parts/round_connector/cad/connector.cadir.fidelity.json",
@@ -220,6 +220,11 @@
       "path": "assembly_input.json",
       "bytes": 2795,
       "sha256": "b65ac15d7aa1eda5f01445997a0e6a3b135405b4bec740a2421b7307891ac89d"
+    },
+    {
+      "path": "config/README.md",
+      "bytes": 600,
+      "sha256": "b7612dcd7ce34873ae44d659247dda9578293717fc95e01366b6e393948fbfd1"
     },
     {
       "path": "config/camera_calibration.json",
@@ -1202,6 +1207,11 @@
       "sha256": "667a3e47bfc9fb4658835499ef6fa0c9e63879f7c9934954b12c0137da14583f"
     },
     {
+      "path": "validation/calibration_statement.md",
+      "bytes": 3401,
+      "sha256": "5776601fbf6cb2d4a0fc26eeafa39d07e919e7cb51caa0ebb7702e2d60eea51f"
+    },
+    {
       "path": "validation/classic_conversion.log",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -1298,8 +1308,8 @@
     },
     {
       "path": "文件用途分类.csv",
-      "bytes": 1855,
-      "sha256": "15b3c5c509f1f0f6a263909232d93bc079dc636b2638aa903b3eefa40247ee24"
+      "bytes": 2026,
+      "sha256": "7309a5f93f5e24a415c704b3cee7c549cd797fc948013ced6fdc619df634084c"
     }
   ]
 }

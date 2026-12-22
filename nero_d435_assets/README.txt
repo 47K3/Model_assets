@@ -1,6 +1,7 @@
 Nero 与 D435 装配及转换说明
 
 模型入口和腕部 RGB 定版参数的用法见 README.md。复测结果见 VALIDATION.md。
+现场量尺与桌面高度对照见 validation/calibration_statement.md。两次棋盘摆放不同，各方向差值不能合成为三维绝对误差。
 
 装配依据
 支架来自 https://github.com/JJLin00001/Model_assets

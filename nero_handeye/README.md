@@ -87,6 +87,8 @@ python3 -m nero_handeye.solver sessions/采集目录/samples.json
 
 ## 4　何时可以使用外参
 
+使用现有 Nero 与 D435 正式版时，可直接读取[独立标定包](../nero_d435_calibration/README.md)。[标定精度声明](../nero_d435_assets/validation/calibration_statement.md)记录了两次不同摆放下的量尺结果。请勿将两次读数拼成同一参考点输入 `verify_points.py`。
+
 `result.json` 中 `T_flange_camera` 是 4×4 齐次变换，平移单位 m，将 RGB 光学坐标系的列向量转换到 `flange_link`。实际光学帧名称见本次记录。请勿直接覆盖相机本体关节、叠加名义外参或重复发布同一子帧。原始深度点还需通过本台相机的流间外参转到彩色光学坐标系。
 
 标定采用 `evaluation_mode = "report_only"`。留出集的位置 RMS、最大偏移和姿态 RMS 仅作记录，`consistency_pass` 为 `null`，不再输出 `check_limits`。查看 `check.per_pose` 可定位最差样本。正常完成返回 0，仅表示计算完成。采集或求解失败仍返回 1。工具不会自动安装外参。旧版结果中的布尔判定保留原意。

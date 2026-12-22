@@ -2,6 +2,8 @@
 
 [**下载正式版 ZIP**](https://github.com/47K3/Model_assets/releases/download/nero-d435-calibration-v1.0.0/nero_d435_calibration-1.0.0.zip) · [标定参数 `nero_d435_20261219_v1`](camera_calibration.json)
 
+**[标定精度声明](https://github.com/47K3/Model_assets/blob/main/nero_d435_assets/validation/calibration_statement.md)**　现场两次静止观测的视觉量距与尺读数之差，X 向约 +1.5 mm，Y 向约 −5.0 mm。第一次棋盘中心相对名义桌面高度差约 −1.0 mm。两次摆放不同，不能将差值合成三维绝对误差或用作固定补偿。直接使用本包无需复测。
+
 在下载目录运行下面的示例。坐标转换只需 Python 3.8 或更高版本，无需解压、安装依赖、连接机械臂或重新标定。Windows 可将 `python3` 换成 `python`。
 
 ```bash

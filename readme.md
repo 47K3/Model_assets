@@ -8,7 +8,7 @@
 
 **Nero 腕部 RGB 标定**　[下载 v1.0.0 正式版 ZIP](https://github.com/47K3/Model_assets/releases/download/nero-d435-calibration-v1.0.0/nero_d435_calibration-1.0.0.zip) · [直接使用](nero_d435_calibration/) · [定版参数](nero_d435_assets/config/camera_calibration.json) · [精度记录](nero_d435_assets/VALIDATION.md#腕部-rgb-标定复测) · [采集工具](nero_handeye/README.md)
 
-`nero_d435_20261219_v1` 用于本套设备 1280 × 720 彩色图像的离线定位。在下载目录运行 `python3 nero_d435_calibration-1.0.0.zip --demo` 即可查看示例，无需解压或复测。手动设零前后固定棋盘的跨视角位置 RMS 分别为 2.113 mm 和 2.223 mm。绝对定位和实际抓取落点尚未验证。
+`nero_d435_20261219_v1` 用于本套设备 1280 × 720 彩色图像的离线定位。在下载目录运行 `python3 nero_d435_calibration-1.0.0.zip --demo` 即可查看示例，无需解压或复测。手动设零前后固定棋盘的跨视角位置 RMS 分别为 2.113 mm 和 2.223 mm。两次量尺的读数、测点和使用范围见[标定精度声明](nero_d435_assets/validation/calibration_statement.md)。三维绝对定位和实际抓取落点尚未验证。
 
 ## 1. 克隆仓库
 
